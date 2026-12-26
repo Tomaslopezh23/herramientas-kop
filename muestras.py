@@ -15,7 +15,7 @@ for n, k in (('a', 3), ('b', 2)):
     for p in range(k): c.drawString(80, 700, f'Página {p + 1} de {n}'); c.showPage()
     c.save()
 F = 'ffmpeg -v error -y -f lavfi -i sine=440:d=6 '
-for x in ('-c:a aac m/a.m4a', '-c:a libopus m/a.opus', '-c:a libvorbis m/v.ogg'): subprocess.run(F + x, shell=True)
+for x in ('-c:a aac m/a.m4a', '-c:a libopus m/a.opus', '-ac 2 -c:a vorbis -strict -2 m/v.ogg'): subprocess.run(F + x, shell=True)
 subprocess.run('ffmpeg -v error -y -f lavfi -i testsrc=d=6:s=640x360 -f lavfi -i sine=330:d=6 -c:v libx264 -pix_fmt yuv420p -c:a aac m/v.mp4', shell=True)
 d = docx.Document(); d.core_properties.author = 'Ana Pérez'; d.add_paragraph('Hola'); d.save('m/d.docx')
 x = openpyxl.Workbook(); x.properties.creator = 'Ana Pérez'; x.active['A1'] = 1; x.save('m/d.xlsx')

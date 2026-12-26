@@ -12,6 +12,7 @@ jobs:
       - run: sudo safaridriver --enable
       - run: python3 muestras.py
       - run: python3 probar.py mac || true
+      - run: sw_vers; system_profiler SPDisplaysDataType | head -20
       - run: python3 probar.py iphone || true
       - if: always()
         run: |
