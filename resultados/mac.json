@@ -1,0 +1,469 @@
+[
+ {
+  "ruta": "/m4a-a-mp3",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 8.0,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
+  "sale": [
+   [
+    "a.mp3",
+    "MP3 6.1 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/mp4-a-mp3",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.9,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo v.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
+  "sale": [
+   [
+    "v.mp3",
+    "MP3 6.1 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/ogg-a-mp3",
+  "ok": false,
+  "falla": "[Errno 2] No such file or directory: 'm/v.ogg'"
+ },
+ {
+  "ruta": "/opus-a-mp3",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.4,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
+  "sale": [
+   [
+    "a.mp3",
+    "MP3 6.1 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/avif-a-jpg",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 3.9,
+  "texto": "No se pudo convertir No se pudo con t.avif: es demasiado grande para este dispositivo: prueba en un computador. Convertir otra",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/webp-a-jpg",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 3.8,
+  "texto": "No se pudo convertir No se pudo con t.webp: es demasiado grande para este dispositivo: prueba en un computador. Convertir otra",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/png-a-jpg",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 3.8,
+  "texto": "No se pudo convertir No se pudo con t.png: es demasiado grande para este dispositivo: prueba en un computador. Convertir otra",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/jfif-a-jpg",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.5,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu imagen está lista Es el mismo archivo, sin cambiarle nada: solo el nombre. Descargar Convertir otra",
+  "sale": [
+   [
+    "foto.jpg",
+    "JPEG 1600x1200, exif 0"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/svg-a-png",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 3.8,
+  "texto": "No se pudo convertir No se pudo con v.svg: es demasiado grande para este dispositivo: prueba en un computador. Convertir otra",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/heic-a-jpg",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.5,
+  "texto": "No se pudo convertir No se pudo convertir foto.heic: no se pudo abrir esta foto. Convertir otras fotos",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/heic-a-png",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.5,
+  "texto": "No se pudo convertir No se pudo convertir foto.heic: no se pudo abrir esta foto. Convertir otras fotos",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/heic-a-pdf",
+  "mete": "ok 2",
+  "fin": "error",
+  "s": 4.4,
+  "texto": "Tu foto 1 Agregar más Hoja Carta A4 Tamaño de la foto Hacer el PDF No se pudo con foto.heic: la foto está dañada o incompleta: pide que te la manden de nuevo.",
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/jpg-a-pdf",
+  "mete": "ok 2",
+  "fin": "listo",
+  "s": 7.6,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu PDF está listo 2 páginas · 210 kB Descargar el PDF Cambiar el orden o la hoja Empezar de nuevo",
+  "sale": [
+   [
+    "foto.pdf",
+    "PDF 2 paginas, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/jpg-a-pdf-30",
+  "mete": "ok 30",
+  "fin": "listo",
+  "s": 4.3,
+  "texto": "No se pudo armar el PDF 30 fotos no se pudieron abrir. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/pdf-a-jpg",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 36.6,
+  "texto": "No se pudo convertir 3 no se pudieron convertir. Elegir otras páginas Convertir otro PDF",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/unir-pdf",
+  "mete": "ok 2",
+  "fin": "listo",
+  "s": 7.4,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu PDF está listo 5 páginas Descargar el PDF Cambiar el orden Empezar de nuevo",
+  "sale": [
+   [
+    "a-unido.pdf",
+    "PDF 5 paginas, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/girar-pdf",
+  "mete": "ok 1",
+  "fin": "se quedó esperando",
+  "s": 63.7,
+  "texto": "Toca las páginas que están mal Girar todas a la izquierda Girar todas a la derecha 1 2 3 Agregar otro PDF Guardar el giro",
+  "errores": [],
+  "sobra": -8,
+  "ok": false
+ },
+ {
+  "ruta": "/numerar-pdf",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 22.1,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu PDF está listo 3 páginas Descargar el PDF Cambiar los números Empezar de nuevo",
+  "sale": [
+   [
+    "a-numerado.pdf",
+    "PDF 3 paginas, autor Ana Pérez"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/tabla-de-chatgpt-a-excel",
+  "fin": "listo",
+  "s": 4.6,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu Excel está listo 1 tabla Producto Precio Entrega Mesa 1.250 → 1250 03/04/2026 → 4 mar 2026 Silla 320,5 05/04/2026 → 4 may 2026 Hay 1 número que se puede leer de dos formas. ¿Cómo lo leemos? 1,234.5 1.234",
+  "sale": [
+   [
+    "tabla.xlsx",
+    "Excel A1:C3, autor openpyxl"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/chatgpt-a-word",
+  "fin": "listo",
+  "s": 4.7,
+  "texto": "Plan de la semana Este es el plan que pediste: Comprar madera Lijar la mesa Producto Precio Entrega Mesa 1.250 03/04/2026 Silla 320,5 05/04/2026 Pásasela a alguien que pelea con los asteriscos Verificado por Kop Tu documento está listo Descargar Word Descargar",
+  "sale": [
+   [
+    "plan-de-la-semana.docx",
+    "Word 5 parrafos 1 tablas, autor "
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/chatgpt-a-pdf",
+  "fin": "listo",
+  "s": 4.7,
+  "texto": "Plan de la semana Este es el plan que pediste: Comprar madera Lijar la mesa Producto Precio Entrega Mesa 1.250 03/04/2026 Silla 320,5 05/04/2026 Pásasela a alguien que pelea con los asteriscos Verificado por Kop Tu documento está listo Descargar PDF Descargar ",
+  "sale": [
+   [
+    "plan-de-la-semana.pdf",
+    "PDF 1 paginas, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/claude-a-word",
+  "fin": "listo",
+  "s": 4.6,
+  "texto": "Plan de la semana Este es el plan que pediste: Comprar madera Lijar la mesa Producto Precio Entrega Mesa 1.250 03/04/2026 Silla 320,5 05/04/2026 Pásasela a alguien que pelea con los asteriscos Verificado por Kop Tu documento está listo Descargar Word Descargar",
+  "sale": [
+   [
+    "plan-de-la-semana.docx",
+    "Word 5 parrafos 1 tablas, autor "
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/gemini-a-word",
+  "fin": "listo",
+  "s": 4.5,
+  "texto": "Plan de la semana Este es el plan que pediste: Comprar madera Lijar la mesa Producto Precio Entrega Mesa 1.250 03/04/2026 Silla 320,5 05/04/2026 Pásasela a alguien que pelea con los asteriscos Verificado por Kop Tu documento está listo Descargar Word Descargar",
+  "sale": [
+   [
+    "plan-de-la-semana.docx",
+    "Word 5 parrafos 1 tablas, autor "
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/markdown-a-word",
+  "fin": "listo",
+  "s": 4.6,
+  "texto": "Plan de la semana Este es el plan que pediste: Comprar madera Lijar la mesa Producto Precio Entrega Mesa 1.250 03/04/2026 Silla 320,5 05/04/2026 Pásasela a alguien que pelea con los asteriscos Verificado por Kop Tu documento está listo Descargar Word Descargar",
+  "sale": [
+   [
+    "plan-de-la-semana.docx",
+    "Word 5 parrafos 1 tablas, autor "
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-ia",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.1,
+  "texto": "Pásasela a alguien antes de que sea tarde Verificado por Kop Tu foto está lista Kop quitó: EXIF y GPS Descargar Probado en Instagram: limpia, la foto salió sin la etiqueta. Instagram puede cambiar sus métodos. Ver la prueba Ver lo que quitó Kop Limpiar otros a",
+  "sale": [
+   [
+    "gps.jpg",
+    "JPEG 1600x1200, exif 0"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-metadatos",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.2,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop DOCX Tu archivo está listo Kop quitó: Huella de código Autor Programa Miniatura Descargar Solo se quitaron datos internos: el contenido quedó exactamente igual. Ver lo que quitó Kop Limpiar otros archivos",
+  "sale": [
+   [
+    "d.docx",
+    "Word 1 parrafos 0 tablas, autor "
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-metadatos/pdf",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.3,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop PDF Tu archivo está listo Kop quitó: Huella de código Autor Descargar Solo se quitaron datos internos: el contenido quedó exactamente igual. Ver lo que quitó Kop Limpiar otros archivos",
+  "sale": [
+   [
+    "a.pdf",
+    "PDF 3 paginas, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-metadatos/word",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.3,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop DOCX Tu archivo está listo Kop quitó: Huella de código Autor Programa Miniatura Descargar Solo se quitaron datos internos: el contenido quedó exactamente igual. Ver lo que quitó Kop Limpiar otros archivos",
+  "sale": [
+   [
+    "d.docx",
+    "Word 1 parrafos 0 tablas, autor "
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-metadatos/excel",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.3,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop XLSX Tu archivo está listo Kop quitó: Huella de código Autor Programa Descargar Solo se quitaron datos internos: el contenido quedó exactamente igual. Ver lo que quitó Kop Limpiar otros archivos",
+  "sale": [
+   [
+    "d.xlsx",
+    "Excel A1:A1, autor openpyxl"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-metadatos/powerpoint",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.3,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop PPTX Tu archivo está listo Kop quitó: Huella de código Autor Programa Miniatura Descargar Solo se quitaron datos internos: el contenido quedó exactamente igual. Ver lo que quitó Kop Limpiar otros archivos",
+  "sale": [
+   [
+    "d.pptx",
+    "PowerPoint 1, autor "
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-metadatos/fotos",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.3,
+  "texto": "Pásasela a alguien antes de que sea tarde Verificado por Kop Tu foto está lista Kop quitó: EXIF y GPS Descargar Solo se quitaron los datos ocultos: los píxeles quedaron idénticos. Ver lo que quitó Kop Limpiar otros archivos",
+  "sale": [
+   [
+    "gps.jpg",
+    "JPEG 1600x1200, exif 0"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/ver-metadatos",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.0,
+  "texto": "gps.jpg Guarda 2 datos ocultos Dónde Ubicación 4.80000, -75.68333 Quien reciba el archivo puede ver este lugar. Con qué Cámara Marca Modelo Quitar estos datos Copiar los datos ¿La elegiste desde Fotos en un iPhone? El iPhone puede entregar una copia sin sus da",
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/ver-metadatos/pdf",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 3.9,
+  "texto": "a.pdf Guarda 7 datos ocultos Quién Autor Ana Pérez Cuándo Creado 26 de diciembre de 2026, 20:50 Modificado 26 de diciembre de 2026, 20:50 Con qué Creado con anonymous Convertido con ReportLab PDF Library - (opensource) Además Asunto unspecified Título untitled",
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/revisar-ia",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.0,
+  "texto": "gps.jpg No encontramos marcas de IA Eso no prueba que no se usó IA: las marcas se pueden borrar. Dónde Ubicación 4.80000, -75.68333 Quien reciba el archivo puede ver este lugar. Con qué Cámara Marca Modelo Quitar estos datos Copiar los datos ¿La elegiste desde",
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/revisar-ia/documentos",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.0,
+  "texto": "d.docx No encontramos marcas de IA Eso no prueba que no se usó IA: las marcas se pueden borrar. Quién Autor Ana Pérez Cuándo Creado 23 de diciembre de 2013 Modificado 23 de diciembre de 2013 Con qué Programa Microsoft Macintosh Word Plantilla Normal.dotm Ademá",
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ }
+]
