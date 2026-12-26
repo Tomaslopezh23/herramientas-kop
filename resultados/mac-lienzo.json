@@ -1,0 +1,6 @@
+{
+ "chico": "InvalidStateError: The object is in an invalid state.",
+ "grande": "InvalidStateError: The object is in an invalid state.",
+ "fuera": "EncodingError: The encoding operation (either encoded or decoding) failed.",
+ "cpu": "31365 48374 255,0,0,255"
+}
