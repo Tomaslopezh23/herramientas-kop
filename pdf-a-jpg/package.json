@@ -1,0 +1,19 @@
+{
+  "name": "kop-pdf-a-jpg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame un PDF y te doy cada página como una imagen JPG.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/pdf-a-jpg",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "pdf-a-jpg"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  }
+}

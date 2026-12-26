@@ -1,0 +1,19 @@
+{
+  "name": "kop-tabla-a-excel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pega una tabla de ChatGPT y te doy un Excel con cada dato en su celda.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/tabla-de-chatgpt-a-excel",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "tabla-a-excel"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "xlsx": "^0.20.3"
+  }
+}

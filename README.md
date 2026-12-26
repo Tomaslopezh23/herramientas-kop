@@ -20,10 +20,27 @@ El código abierto de las herramientas de [koptiva.com/herramientas](https://kop
 | [Foto para documento](https://koptiva.com/foto-para-documento) | Deja tu foto a la medida de un documento y revisa sus requisitos. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [Foto para visa](https://koptiva.com/foto-para-visa) | Deja tu foto en 5 × 5 cm para la visa de Estados Unidos, sin editarla. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [Foto 3×4](https://koptiva.com/foto-3x4) | Deja tu foto en 3 × 4 cm con fondo blanco, lista para imprimir. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
+| [Claude a Word](https://koptiva.com/claude-a-word) | Pega lo que te escribió Claude, o sube su archivo .md, y te doy un Word. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
+| [Gemini a Word](https://koptiva.com/gemini-a-word) | Pega lo que te respondió Gemini y te doy un Word bien hecho. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
+| [Girar PDF](https://koptiva.com/girar-pdf) | Dame un PDF torcido y te lo doy derecho, y se queda así. | [ver](./editar-pdf) |
+| [HEIC a PDF](https://koptiva.com/heic-a-pdf) | Dame las fotos HEIC de tu iPhone y te doy un solo PDF. | [ver](./fotos-a-pdf) |
+| [HEIC a PNG](https://koptiva.com/heic-a-png) | Dame una foto HEIC del iPhone y te la doy en PNG, sin compresión que la dañe. | [ver](https://github.com/Tomaslopezh23/heic-a-jpg) |
+| [JFIF a JPG](https://koptiva.com/jfif-a-jpg) | Dame un archivo .jfif y te lo devuelvo como .jpg, sin tocar la imagen. | [ver](./convertir-imagen) |
+| [JPG a PDF](https://koptiva.com/jpg-a-pdf) | Dame tus fotos y te doy un solo PDF, en el orden que quieras. | [ver](./fotos-a-pdf) |
+| [Markdown a Word](https://koptiva.com/markdown-a-word) | Dame un archivo .md y te doy un Word con estilos de verdad. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
+| [Numerar PDF](https://koptiva.com/numerar-pdf) | Dame un PDF y te lo doy con las páginas numeradas. | [ver](./editar-pdf) |
+| [OGG a MP3](https://koptiva.com/ogg-a-mp3) | Dame un audio OGG y te doy un MP3 que suena en todo. | [ver](./convertir-audio) |
+| [Opus a MP3](https://koptiva.com/opus-a-mp3) | Dame una nota de voz en Opus y te doy un MP3 que suena en todo. | [ver](./convertir-audio) |
+| [PDF a JPG](https://koptiva.com/pdf-a-jpg) | Dame un PDF y te doy cada página como una imagen JPG. | [ver](./pdf-a-jpg) |
+| [PNG a JPG](https://koptiva.com/png-a-jpg) | Dame una imagen PNG y te doy un JPG, casi siempre más liviano. | [ver](./convertir-imagen) |
 | [Revisar marcas de IA](https://koptiva.com/revisar-ia) | Dame una foto y te digo si el archivo declara que se usó IA. | [ver](./ver-metadatos) |
 | [Revisar marcas de IA en documentos](https://koptiva.com/revisar-ia/documentos) | Dame un PDF, Word, Excel o PowerPoint y te digo si el archivo dice que intervino una IA. | [ver](./ver-metadatos) |
+| [SVG a PNG](https://koptiva.com/svg-a-png) | Dame un SVG y te doy un PNG nítido, del tamaño que necesites. | [ver](./convertir-imagen) |
+| [Tabla de ChatGPT a Excel](https://koptiva.com/tabla-de-chatgpt-a-excel) | Pega una tabla de ChatGPT y te doy un Excel con cada dato en su celda. | [ver](./tabla-a-excel) |
+| [Unir PDF](https://koptiva.com/unir-pdf) | Dame varios PDF y te doy uno solo, en el orden que quieras. | [ver](./editar-pdf) |
 | [Ver metadatos](https://koptiva.com/ver-metadatos) | Dame un archivo y te digo qué datos lleva escondidos. | [ver](./ver-metadatos) |
 | [Ver metadatos de PDF](https://koptiva.com/ver-metadatos/pdf) | Dame un PDF y te digo quién lo hizo, cuándo y con qué programa. | [ver](./ver-metadatos) |
+| [WebP a JPG](https://koptiva.com/webp-a-jpg) | Dame una imagen WebP y te doy un JPG que abre en cualquier lado. | [ver](./convertir-imagen) |
 
 ## English
 

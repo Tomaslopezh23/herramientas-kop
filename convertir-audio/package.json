@@ -1,0 +1,22 @@
+{
+  "name": "kop-convertir-audio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame un audio OGG y te doy un MP3 que suena en todo.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/ogg-a-mp3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "convertir-audio"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "@mediabunny/mp3-encoder": "^1.66.8",
+    "@wasm-audio-decoders/ogg-vorbis": "^0.1.20",
+    "mediabunny": "^1.66.8",
+    "ogg-opus-decoder": "^1.7.5"
+  }
+}

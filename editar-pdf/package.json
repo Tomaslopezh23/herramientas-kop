@@ -1,0 +1,20 @@
+{
+  "name": "kop-editar-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame un PDF torcido y te lo doy derecho, y se queda así.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/girar-pdf",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "editar-pdf"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

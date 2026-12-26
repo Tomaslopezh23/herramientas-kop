@@ -1,0 +1,17 @@
+{
+  "name": "kop-convertir-imagen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame un archivo .jfif y te lo devuelvo como .jpg, sin tocar la imagen.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/jfif-a-jpg",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "convertir-imagen"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {}
+}
