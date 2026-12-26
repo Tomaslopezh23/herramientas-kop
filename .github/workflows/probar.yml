@@ -1,0 +1,19 @@
+name: Probar en iPhone y Safari
+on: { push: { branches: [prueba-iphone], paths: ["pedido.json", "*.py", ".github/**"] } }
+permissions: { contents: write }
+jobs:
+  probar:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip3 install --break-system-packages selenium pillow pypdf mutagen python-docx openpyxl python-pptx reportlab
+      - run: brew install ffmpeg
+      - run: sudo safaridriver --enable
+      - run: python3 muestras.py
+      - run: python3 probar.py mac || true
+      - run: python3 probar.py iphone || true
+      - if: always()
+        run: |
+          git config user.name kop; git config user.email kop@koptiva.com
+          git add -A resultados; git commit -m "resultados" || true; git pull --rebase; git push
