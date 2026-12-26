@@ -1,0 +1,22 @@
+{
+  "name": "kop-ver-metadatos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame una foto y te digo si el archivo declara que se usó IA.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/revisar-ia",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "ver-metadatos"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "exifr": "^7.1.3",
+    "heic-to": "^1.6.7",
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1"
+  }
+}

@@ -20,6 +20,7 @@ El código abierto de las herramientas de [koptiva.com/herramientas](https://kop
 | [Foto para documento](https://koptiva.com/foto-para-documento) | Deja tu foto a la medida de un documento y revisa sus requisitos. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [Foto para visa](https://koptiva.com/foto-para-visa) | Deja tu foto en 5 × 5 cm para la visa de Estados Unidos, sin editarla. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [Foto 3×4](https://koptiva.com/foto-3x4) | Deja tu foto en 3 × 4 cm con fondo blanco, lista para imprimir. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
+| [Revisar marcas de IA](https://koptiva.com/revisar-ia) | Dame una foto y te digo si el archivo declara que se usó IA. | [ver](./ver-metadatos) |
 
 ## English
 
