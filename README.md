@@ -1,0 +1,49 @@
+# Herramientas Kop
+
+**Koptiva: herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios.**
+
+El código abierto de las herramientas de [koptiva.com/herramientas](https://koptiva.com/herramientas) que corren en tu navegador: tus archivos no se suben a ningún servidor, y aquí puedes comprobarlo. Cada carpeta es un motor, el mismo que corre en koptiva.com.
+
+| Herramienta | Qué hace | Código |
+|---|---|---|
+| [Quitar marcas de IA](https://koptiva.com/quitar-ia) | Quita de una foto o un video las marcas que dicen que se usó IA, sin tocar la imagen. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Quitar metadatos](https://koptiva.com/quitar-metadatos) | Quita el autor, la empresa, el programa y otros datos ocultos de cualquier documento. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Quitar metadatos de PDF](https://koptiva.com/quitar-metadatos/pdf) | Quita el autor, las fechas y el programa que guarda un PDF, sin cambiar sus páginas. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Quitar metadatos de Word](https://koptiva.com/quitar-metadatos/word) | Quita de un Word el autor, la empresa y los nombres en los comentarios. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Quitar metadatos de Excel](https://koptiva.com/quitar-metadatos/excel) | Quita de un Excel el autor, la empresa y las propiedades ocultas. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Quitar metadatos de PowerPoint](https://koptiva.com/quitar-metadatos/powerpoint) | Quita de una presentación el autor, la empresa y la miniatura. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Quitar metadatos de fotos](https://koptiva.com/quitar-metadatos/fotos) | Quita de tus fotos la ubicación, la cámara y la fecha. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [HEIC a JPG](https://koptiva.com/heic-a-jpg) | Convierte las fotos HEIC del iPhone a JPG, una o muchas a la vez. | [ver](https://github.com/Tomaslopezh23/heic-a-jpg) |
+| [ChatGPT a Word](https://koptiva.com/chatgpt-a-word) | Pasa una respuesta de ChatGPT a un Word con títulos, listas y tablas de verdad. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
+| [ChatGPT a PDF](https://koptiva.com/chatgpt-a-pdf) | Pasa una respuesta de ChatGPT a un PDF limpio, sin asteriscos. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
+| [Audio a texto](https://koptiva.com/transcribir-audio) | Convierte grabaciones, clases, reuniones y notas de voz en texto. | corre en un servidor |
+| [Foto para documento](https://koptiva.com/foto-para-documento) | Deja tu foto a la medida de un documento y revisa sus requisitos. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
+| [Foto para visa](https://koptiva.com/foto-para-visa) | Deja tu foto en 5 × 5 cm para la visa de Estados Unidos, sin editarla. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
+| [Foto 3×4](https://koptiva.com/foto-3x4) | Deja tu foto en 3 × 4 cm con fondo blanco, lista para imprimir. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
+
+## English
+
+**Koptiva: free tools for photos, documents and audio, no account, no ads.**
+
+Open-source engines behind [koptiva.com/en/tools](https://koptiva.com/en/tools). They run entirely in the browser: your files are never uploaded.
+
+| Tool | What it does | Code |
+|---|---|---|
+| [Remove AI Marks](https://koptiva.com/quitar-ia) | Remove the marks that say AI was used from a photo or video, without touching the image. | [code](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Remove Metadata](https://koptiva.com/quitar-metadatos) | Remove the author, company, program and other hidden data from any document. | [code](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Remove PDF Metadata](https://koptiva.com/quitar-metadatos/pdf) | Remove the author, dates and program a PDF stores, without changing its pages. | [code](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Remove Word Metadata](https://koptiva.com/quitar-metadatos/word) | Remove the author, company and names in the comments from a Word file. | [code](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Remove Excel Metadata](https://koptiva.com/quitar-metadatos/excel) | Remove the author, company and hidden properties from an Excel file. | [code](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Remove PowerPoint Metadata](https://koptiva.com/quitar-metadatos/powerpoint) | Remove the author, company and thumbnail from a presentation. | [code](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Remove Photo Metadata](https://koptiva.com/quitar-metadatos/fotos) | Remove the location, camera and date from your photos. | [code](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [HEIC to JPG](https://koptiva.com/heic-a-jpg) | Convert HEIC photos from your iPhone to JPG, one or many at once. | [code](https://github.com/Tomaslopezh23/heic-a-jpg) |
+| [ChatGPT to Word](https://koptiva.com/chatgpt-a-word) | Turn a ChatGPT answer into a Word file with real headings, lists and tables. | [code](https://github.com/Tomaslopezh23/chatgpt-a-word) |
+| [ChatGPT to PDF](https://koptiva.com/chatgpt-a-pdf) | Turn a ChatGPT answer into a clean PDF, without asterisks. | [code](https://github.com/Tomaslopezh23/chatgpt-a-word) |
+| [Audio to Text](https://koptiva.com/transcribir-audio) | Turn recordings, classes, meetings and voice notes into text. | runs on a server |
+| [Passport Photo](https://koptiva.com/foto-para-documento) | Get your photo to the size of a document and check its requirements. | [code](https://github.com/Tomaslopezh23/foto-para-documento) |
+| [US Visa Photo](https://koptiva.com/foto-para-visa) | Get your photo to 5 × 5 cm for the United States visa, without editing it. | [code](https://github.com/Tomaslopezh23/foto-para-documento) |
+| [3x4 Photo](https://koptiva.com/foto-3x4) | Get your photo to 3 × 4 cm with a white background, ready to print. | [code](https://github.com/Tomaslopezh23/foto-para-documento) |
+
+## Licencia
+
+MIT © 2026 [Koptiva](https://koptiva.com), una empresa de software de Pereira, Colombia.
