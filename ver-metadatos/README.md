@@ -1,12 +1,15 @@
-# Revisar marcas de IA
+# Ver metadatos
 
 **Koptiva: herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios.**
 
-Es el motor de código abierto de **[koptiva.com/revisar-ia](https://koptiva.com/revisar-ia)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
+Es el motor de código abierto de **[koptiva.com/ver-metadatos](https://koptiva.com/ver-metadatos)**, **[koptiva.com/revisar-ia](https://koptiva.com/revisar-ia)**, **[koptiva.com/revisar-ia/documentos](https://koptiva.com/revisar-ia/documentos)**, **[koptiva.com/ver-metadatos/pdf](https://koptiva.com/ver-metadatos/pdf)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
 ## Qué hace
 
+- [Ver metadatos](https://koptiva.com/ver-metadatos): Dame un archivo y te digo qué datos lleva escondidos.
 - [Revisar marcas de IA](https://koptiva.com/revisar-ia): Dame una foto y te digo si el archivo declara que se usó IA.
+- [Revisar marcas de IA en documentos](https://koptiva.com/revisar-ia/documentos): Dame un PDF, Word, Excel o PowerPoint y te digo si el archivo dice que intervino una IA.
+- [Ver metadatos de PDF](https://koptiva.com/ver-metadatos/pdf): Dame un PDF y te digo quién lo hizo, cuándo y con qué programa.
 
 ## Qué no hace
 
@@ -14,7 +17,10 @@ Es el motor de código abierto de **[koptiva.com/revisar-ia](https://koptiva.com
 
 Y para quién no es:
 
+- Quien necesite un peritaje. Kop lee lo que dice el archivo, y esos datos se pueden cambiar.
 - Quien necesite validar la firma de las credenciales o un peritaje. Para la firma está contentcredentials.org/verify.
+- Quien quiera saber si un texto lo escribió una IA. Kop no lee ni juzga lo escrito, solo los datos del archivo.
+- Quien necesite probar de quién es un PDF. El autor es un campo de texto que cualquiera puede escribir.
 
 ## Cómo se usa
 

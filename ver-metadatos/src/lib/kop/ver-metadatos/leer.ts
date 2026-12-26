@@ -12,7 +12,8 @@ import { leerC2PA, unirApp11, type Manifiesto } from "./c2pa";
 
 export type Grupo = "quien" | "donde" | "cuando" | "con_que" | "otros";
 export const GRUPOS: Grupo[] = ["quien", "donde", "cuando", "con_que", "otros"];
-export type EstadoIa = "generada" | "editada" | "mencion" | "credenciales" | "ninguna";
+/** «imagen»: el documento no dice nada de sí mismo, pero trae adentro una imagen con marcas de IA. */
+export type EstadoIa = "generada" | "editada" | "mencion" | "imagen" | "credenciales" | "ninguna";
 export interface Dato { grupo: Grupo; codigo: string; valor: string }
 export interface Leido { tipo: Tipo; ia: { estado: EstadoIa; pruebas: { codigo: string; valor?: string }[] }; datos: Dato[] }
 export type CodigoLeer = "danado" | "zip" | "no_compatible" | "office_viejo" | "pdf_contrasena" | "pdf_ilegible" | "carga";
@@ -36,12 +37,16 @@ const NOMBRAN_IA: [string, RegExp][] = [
 /** La que pone Copilot en docMetadata/docMark.xml desde nov-2026: dice que participó, no cuánto. */
 const MARCA_COPILOT = "c2f089d2-d641-48cb-ae63-2130e4736fe2";
 
+/** Un autor que es una IA y no una persona: Copilot firma así los Word que descarga desde el chat («M365 Copilot»). */
+const AUTOR_IA = /^(?:(?:Microsoft|M365|Microsoft 365)\s+Copilot|Copilot|ChatGPT|OpenAI|(?:Google\s+)?Gemini)$/i;
+
 /** Lo que se va juntando de un archivo. */
 class Hallazgos {
   datos: Dato[] = [];
   fuentes: string[] = [];
   texto = "";
   credenciales: Manifiesto[] | null = null;
+  imagenesIa = 0;
   private vistos = new Set<string>();
   private sueltas = 0;
 
@@ -73,7 +78,8 @@ class Hallazgos {
       if (cred.some((x) => x.acciones.some((a) => a.startsWith("c2pa.watermarked")))) this.poner("otros", "c2pa_marca_agua", "si");
     }
     const pruebas: Leido["ia"]["pruebas"] = [];
-    let estado: EstadoIa = cred ? "credenciales" : "ninguna";
+    let estado: EstadoIa = this.imagenesIa ? "imagen" : cred ? "credenciales" : "ninguna";
+    if (this.imagenesIa) this.poner("otros", "imagenes_con_ia", this.imagenesIa);
     for (const [c, re] of NOMBRAN_IA) { const m = re.exec(this.texto); if (m) { pruebas.push({ codigo: `nombra_${c}`, valor: m[0] }); estado = "mencion"; } }
     if (this.fuentes.some((f) => f === "compositeWithTrainedAlgorithmicMedia" || f === "compositeSynthetic")) { pruebas.unshift({ codigo: "declara_editada" }); estado = "editada"; }
     if (this.fuentes.includes("trainedAlgorithmicMedia")) { pruebas.unshift({ codigo: "declara_generada" }); estado = "generada"; }
@@ -294,6 +300,17 @@ function deVideo(b: Uint8Array, h: Hallazgos): void {
   if (mvhd && !h.tiene("creado")) { const s = mvhd[0] === 1 ? be32(mvhd, 4) * 4294967296 + be32(mvhd, 8) : be32(mvhd, 4); if (s > 2082844800 && s < 6e9) h.poner("cuando", "creado", new Date((s - 2082844800) * 1000).toISOString()); }
 }
 
+/** ¿Esta imagen, metida en un documento, trae marcas de IA? Una rota no frena al documento. */
+async function imagenConIa(b: Uint8Array): Promise<boolean> {
+  try {
+    const tipo = detectar(b.subarray(0, 1024));
+    if (!/^(jpg|png|webp|gif)$/.test(tipo)) return false;
+    const h = new Hallazgos();
+    await cabeceras(b, tipo, h); xmps(b, h);
+    return /^(generada|editada|mencion)$/.test(h.cerrar(tipo).ia.estado);
+  } catch { return false; }
+}
+
 // ── PDF ─────────────────────────────────────────────────────────────────────
 const EN_PDF: Record<string, [Grupo, string]> = { Author: ["quien", "autor"], Company: ["quien", "empresa"], CreationDate: ["cuando", "creado"], ModDate: ["cuando", "modificado"], Creator: ["con_que", "creado_con"], Producer: ["con_que", "convertido_con"], Title: ["otros", "titulo"], Subject: ["otros", "asunto"], Keywords: ["otros", "palabras"] };
 async function fotoConDatos(b: Uint8Array, exifr: any): Promise<boolean> {
@@ -312,6 +329,7 @@ async function dePdf(b: Uint8Array, h: Hallazgos, libs: Libs): Promise<void> {
     const v = ctx.lookup(v0);
     if (!(v instanceof PDFString || v instanceof PDFHexString)) continue;
     const c = limpio(k.decodeText?.() ?? k.asString().slice(1)), t: string = v.decodeText();
+    if (/^\((anonymous|unspecified)\)$/.test(t)) continue; // relleno de ReportLab (así salen los PDF de ChatGPT): no es un dato
     h.mirar(t);
     if (/^(Creator|Producer)$/.test(c)) h.programa(t);
     const m = EN_PDF[c];
@@ -328,7 +346,7 @@ async function dePdf(b: Uint8Array, h: Hallazgos, libs: Libs): Promise<void> {
         h.credenciales = [...(h.credenciales ?? []), ...(m ?? [])];
       } continue; }
     if (String(o.dict.get(PDFName.of("Type"))) === "/Metadata") { let t = ""; try { t = utf8(decodePDFRawStream(o).decode()); } catch { /* cifrado o roto */ } deXmp(t, h); }
-    if (String(o.dict.get(PDFName.of("Filter"))).includes("DCTDecode") && (await fotoConDatos(o.contents, libs.exifr))) fotos++;
+    if (String(o.dict.get(PDFName.of("Filter"))).includes("DCTDecode")) { if (await fotoConDatos(o.contents, libs.exifr)) fotos++; if (await imagenConIa(o.contents)) h.imagenesIa++; }
   }
   if (fotos) h.poner("otros", "fotos_con_datos", fotos);
 }
@@ -370,7 +388,7 @@ async function deOffice(b: Uint8Array, h: Hallazgos, libs: Libs): Promise<void> 
       for (const m of x.matchAll(/(?:w:author|w15:author|displayName|<p\w*:(?:cmAuthor|author)\b[^>]*\bname)="([^"]+)"/g)) autores.add(sinEscapes(m[1]));
       for (const m of x.matchAll(/<author>([^<]+)<\/author>/g)) if (!/^tc=\{/.test(m[1])) autores.add(sinEscapes(m[1]));
     }
-    if (/(\/media|^Pictures)\/.*\.(jpe?g|png|heic|tiff?)$/i.test(n) && (await fotoConDatos(await zip.file(n).async("uint8array"), libs.exifr))) fotos++;
+    if (/(\/media|^Pictures)\/.*\.(jpe?g|png|webp|gif|heic|tiff?)$/i.test(n)) { const i: Uint8Array = await zip.file(n).async("uint8array"); if (await fotoConDatos(i, libs.exifr)) fotos++; if (await imagenConIa(i)) h.imagenesIa++; }
   }
   if (autores.size) h.poner("quien", "comentarios_de", [...autores].join(", "));
   if (fotos) h.poner("otros", "fotos_con_datos", fotos);
@@ -378,6 +396,7 @@ async function deOffice(b: Uint8Array, h: Hallazgos, libs: Libs): Promise<void> 
   const c2pa = zip.file("META-INF/content_credential.c2pa");
   if (c2pa) { h.credenciales = []; try { h.credenciales = leerC2PA(await c2pa.async("uint8array")) ?? []; } catch { /* roto: queda dicho que las tiene */ } }
   if ((await t("docMetadata/docMark.xml")).includes(MARCA_COPILOT)) { h.programa("Microsoft Copilot"); h.poner("con_que", "creado_con", "Microsoft Copilot"); }
+  for (const x of [et(core, "creator"), et(core, "lastModifiedBy"), et(odf, "initial-creator"), et(odf, "creator")]) if (AUTOR_IA.test(x.trim())) h.programa(x);
   h.mirar(core + app + propias + odf);
   h.programa(et(app, "Application"), et(odf, "generator"), /python-docx|python-pptx|openpyxl/.exec(et(core, "creator") + et(core, "description"))?.[0]);
 }

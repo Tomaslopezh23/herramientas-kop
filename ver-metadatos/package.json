@@ -2,10 +2,10 @@
   "name": "kop-ver-metadatos",
   "version": "1.0.0",
   "private": true,
-  "description": "Dame una foto y te digo si el archivo declara que se usó IA.",
+  "description": "Dame un archivo y te digo qué datos lleva escondidos.",
   "type": "module",
   "main": "dist/index.js",
-  "homepage": "https://koptiva.com/revisar-ia",
+  "homepage": "https://koptiva.com/ver-metadatos",
   "repository": {
     "type": "git",
     "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",

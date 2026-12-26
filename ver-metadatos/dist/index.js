@@ -603,6 +603,18 @@ function deVideo(b, h) {
     if (s > 2082844800 && s < 6e9) h.poner("cuando", "creado", new Date((s - 2082844800) * 1e3).toISOString());
   }
 }
+async function imagenConIa(b) {
+  try {
+    const tipo = detectar(b.subarray(0, 1024));
+    if (!/^(jpg|png|webp|gif)$/.test(tipo)) return false;
+    const h = new Hallazgos();
+    await cabeceras(b, tipo, h);
+    xmps(b, h);
+    return /^(generada|editada|mencion)$/.test(h.cerrar(tipo).ia.estado);
+  } catch {
+    return false;
+  }
+}
 async function fotoConDatos(b, exifr) {
   try {
     const e = await exifr.parse(b, ["Make", "Model", "Software", "Artist", "DateTimeOriginal"]);
@@ -626,6 +638,7 @@ async function dePdf(b, h, libs2) {
     const v = ctx.lookup(v0);
     if (!(v instanceof PDFString || v instanceof PDFHexString)) continue;
     const c = limpio(k.decodeText?.() ?? k.asString().slice(1)), t = v.decodeText();
+    if (/^\((anonymous|unspecified)\)$/.test(t)) continue;
     h.mirar(t);
     if (/^(Creator|Producer)$/.test(c)) h.programa(t);
     const m = EN_PDF[c];
@@ -658,7 +671,10 @@ async function dePdf(b, h, libs2) {
       }
       deXmp(t, h);
     }
-    if (String(o.dict.get(PDFName.of("Filter"))).includes("DCTDecode") && await fotoConDatos(o.contents, libs2.exifr)) fotos++;
+    if (String(o.dict.get(PDFName.of("Filter"))).includes("DCTDecode")) {
+      if (await fotoConDatos(o.contents, libs2.exifr)) fotos++;
+      if (await imagenConIa(o.contents)) h.imagenesIa++;
+    }
   }
   if (fotos) h.poner("otros", "fotos_con_datos", fotos);
 }
@@ -702,7 +718,11 @@ async function deOffice(b, h, libs2) {
       for (const m of x.matchAll(/(?:w:author|w15:author|displayName|<p\w*:(?:cmAuthor|author)\b[^>]*\bname)="([^"]+)"/g)) autores.add(sinEscapes(m[1]));
       for (const m of x.matchAll(/<author>([^<]+)<\/author>/g)) if (!/^tc=\{/.test(m[1])) autores.add(sinEscapes(m[1]));
     }
-    if (/(\/media|^Pictures)\/.*\.(jpe?g|png|heic|tiff?)$/i.test(n) && await fotoConDatos(await zip.file(n).async("uint8array"), libs2.exifr)) fotos++;
+    if (/(\/media|^Pictures)\/.*\.(jpe?g|png|webp|gif|heic|tiff?)$/i.test(n)) {
+      const i = await zip.file(n).async("uint8array");
+      if (await fotoConDatos(i, libs2.exifr)) fotos++;
+      if (await imagenConIa(i)) h.imagenesIa++;
+    }
   }
   if (autores.size) h.poner("quien", "comentarios_de", [...autores].join(", "));
   if (fotos) h.poner("otros", "fotos_con_datos", fotos);
@@ -718,6 +738,7 @@ async function deOffice(b, h, libs2) {
     h.programa("Microsoft Copilot");
     h.poner("con_que", "creado_con", "Microsoft Copilot");
   }
+  for (const x of [et(core, "creator"), et(core, "lastModifiedBy"), et(odf, "initial-creator"), et(odf, "creator")]) if (AUTOR_IA.test(x.trim())) h.programa(x);
   h.mirar(core + app + propias + odf);
   h.programa(et(app, "Application"), et(odf, "generator"), /python-docx|python-pptx|openpyxl/.exec(et(core, "creator") + et(core, "description"))?.[0]);
 }
@@ -750,7 +771,7 @@ async function leer(archivo, cargar2) {
     throw e?.codigo ? e : fallo("danado");
   }
 }
-var fallo, fecha, FUENTE, NOMBRAN_IA, MARCA_COPILOT, Hallazgos, c2paDe, ESCAPES, sinEscapes, XMP_TECNICO, XMP_VISTOS, TECNICO, AJUSTES, xp, comentario, OPCIONES_EXIF, num, EXIF_VISTOS, IPTC_VISTOS, CON_QUE, DE_VIDEO, EN_PDF;
+var fallo, fecha, FUENTE, NOMBRAN_IA, MARCA_COPILOT, AUTOR_IA, Hallazgos, c2paDe, ESCAPES, sinEscapes, XMP_TECNICO, XMP_VISTOS, TECNICO, AJUSTES, xp, comentario, OPCIONES_EXIF, num, EXIF_VISTOS, IPTC_VISTOS, CON_QUE, DE_VIDEO, EN_PDF;
 var init_leer = __esm({
   "src/lib/kop/ver-metadatos/leer.ts"() {
     "use strict";
@@ -774,12 +795,14 @@ var init_leer = __esm({
       ["copilot", /Copilot|Microsoft Designer|Bing Image Creator/i]
     ];
     MARCA_COPILOT = "c2f089d2-d641-48cb-ae63-2130e4736fe2";
+    AUTOR_IA = /^(?:(?:Microsoft|M365|Microsoft 365)\s+Copilot|Copilot|ChatGPT|OpenAI|(?:Google\s+)?Gemini)$/i;
     Hallazgos = class {
       constructor() {
         this.datos = [];
         this.fuentes = [];
         this.texto = "";
         this.credenciales = null;
+        this.imagenesIa = 0;
         this.vistos = /* @__PURE__ */ new Set();
         this.sueltas = 0;
       }
@@ -819,7 +842,8 @@ var init_leer = __esm({
           if (cred.some((x) => x.acciones.some((a) => a.startsWith("c2pa.watermarked")))) this.poner("otros", "c2pa_marca_agua", "si");
         }
         const pruebas = [];
-        let estado = cred ? "credenciales" : "ninguna";
+        let estado = this.imagenesIa ? "imagen" : cred ? "credenciales" : "ninguna";
+        if (this.imagenesIa) this.poner("otros", "imagenes_con_ia", this.imagenesIa);
         for (const [c, re] of NOMBRAN_IA) {
           const m = re.exec(this.texto);
           if (m) {

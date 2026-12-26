@@ -21,6 +21,9 @@ El código abierto de las herramientas de [koptiva.com/herramientas](https://kop
 | [Foto para visa](https://koptiva.com/foto-para-visa) | Deja tu foto en 5 × 5 cm para la visa de Estados Unidos, sin editarla. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [Foto 3×4](https://koptiva.com/foto-3x4) | Deja tu foto en 3 × 4 cm con fondo blanco, lista para imprimir. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [Revisar marcas de IA](https://koptiva.com/revisar-ia) | Dame una foto y te digo si el archivo declara que se usó IA. | [ver](./ver-metadatos) |
+| [Revisar marcas de IA en documentos](https://koptiva.com/revisar-ia/documentos) | Dame un PDF, Word, Excel o PowerPoint y te digo si el archivo dice que intervino una IA. | [ver](./ver-metadatos) |
+| [Ver metadatos](https://koptiva.com/ver-metadatos) | Dame un archivo y te digo qué datos lleva escondidos. | [ver](./ver-metadatos) |
+| [Ver metadatos de PDF](https://koptiva.com/ver-metadatos/pdf) | Dame un PDF y te digo quién lo hizo, cuándo y con qué programa. | [ver](./ver-metadatos) |
 
 ## English
 
