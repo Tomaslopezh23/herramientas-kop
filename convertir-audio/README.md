@@ -1,11 +1,13 @@
-# OGG a MP3
+# M4A a MP3
 
 **Koptiva: herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios.**
 
-Es el motor de código abierto de **[koptiva.com/ogg-a-mp3](https://koptiva.com/ogg-a-mp3)**, **[koptiva.com/opus-a-mp3](https://koptiva.com/opus-a-mp3)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
+Es el motor de código abierto de **[koptiva.com/m4a-a-mp3](https://koptiva.com/m4a-a-mp3)**, **[koptiva.com/mp4-a-mp3](https://koptiva.com/mp4-a-mp3)**, **[koptiva.com/ogg-a-mp3](https://koptiva.com/ogg-a-mp3)**, **[koptiva.com/opus-a-mp3](https://koptiva.com/opus-a-mp3)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
 ## Qué hace
 
+- [M4A a MP3](https://koptiva.com/m4a-a-mp3): Dame una grabación M4A del iPhone y te doy un MP3.
+- [MP4 a MP3](https://koptiva.com/mp4-a-mp3): Dame un video y te doy solo el audio, en MP3.
 - [OGG a MP3](https://koptiva.com/ogg-a-mp3): Dame un audio OGG y te doy un MP3 que suena en todo.
 - [Opus a MP3](https://koptiva.com/opus-a-mp3): Dame una nota de voz en Opus y te doy un MP3 que suena en todo.
 
@@ -15,6 +17,8 @@ Es el motor de código abierto de **[koptiva.com/ogg-a-mp3](https://koptiva.com/
 
 Y para quién no es:
 
+- Para canciones de Apple Music u otras con protección.
+- Para descargar música o videos de YouTube, TikTok u otras páginas.
 - Para editar audio profesional: conviene WAV.
 - Para mejorar el sonido o quitar ruido.
 

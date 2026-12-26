@@ -2,10 +2,10 @@
   "name": "kop-convertir-audio",
   "version": "1.0.0",
   "private": true,
-  "description": "Dame un audio OGG y te doy un MP3 que suena en todo.",
+  "description": "Dame una grabación M4A del iPhone y te doy un MP3.",
   "type": "module",
   "main": "dist/index.js",
-  "homepage": "https://koptiva.com/ogg-a-mp3",
+  "homepage": "https://koptiva.com/m4a-a-mp3",
   "repository": {
     "type": "git",
     "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",

@@ -27,7 +27,9 @@ El código abierto de las herramientas de [koptiva.com/herramientas](https://kop
 | [HEIC a PNG](https://koptiva.com/heic-a-png) | Dame una foto HEIC del iPhone y te la doy en PNG, sin compresión que la dañe. | [ver](https://github.com/Tomaslopezh23/heic-a-jpg) |
 | [JFIF a JPG](https://koptiva.com/jfif-a-jpg) | Dame un archivo .jfif y te lo devuelvo como .jpg, sin tocar la imagen. | [ver](./convertir-imagen) |
 | [JPG a PDF](https://koptiva.com/jpg-a-pdf) | Dame tus fotos y te doy un solo PDF, en el orden que quieras. | [ver](./fotos-a-pdf) |
+| [M4A a MP3](https://koptiva.com/m4a-a-mp3) | Dame una grabación M4A del iPhone y te doy un MP3. | [ver](./convertir-audio) |
 | [Markdown a Word](https://koptiva.com/markdown-a-word) | Dame un archivo .md y te doy un Word con estilos de verdad. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
+| [MP4 a MP3](https://koptiva.com/mp4-a-mp3) | Dame un video y te doy solo el audio, en MP3. | [ver](./convertir-audio) |
 | [Numerar PDF](https://koptiva.com/numerar-pdf) | Dame un PDF y te lo doy con las páginas numeradas. | [ver](./editar-pdf) |
 | [OGG a MP3](https://koptiva.com/ogg-a-mp3) | Dame un audio OGG y te doy un MP3 que suena en todo. | [ver](./convertir-audio) |
 | [Opus a MP3](https://koptiva.com/opus-a-mp3) | Dame una nota de voz en Opus y te doy un MP3 que suena en todo. | [ver](./convertir-audio) |
