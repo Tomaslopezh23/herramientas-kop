@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip3 install --break-system-packages selenium pillow pypdf mutagen python-docx openpyxl python-pptx reportlab
-      - run: brew install ffmpeg
+      - run: brew install ffmpeg vorbis-tools
       - run: sudo safaridriver --enable
       - run: python3 muestras.py
       - run: python3 probar.py mac || true

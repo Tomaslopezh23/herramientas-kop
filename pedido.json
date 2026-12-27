@@ -1,8 +1,32 @@
 [
 {
-"ruta": "/m4a-a-mp3",
+"ruta": "/ar/heic-to-jpg",
+"foto": 1
+},
+{
+"ruta": "/ja/heic-to-jpg",
+"foto": 1
+},
+{
+"ruta": "/th/passport-photo",
+"foto": 1
+},
+{
+"ruta": "/ru/udalit-metki-ii",
+"foto": 1
+},
+{
+"ruta": "/ar/tools",
+"foto": 1
+},
+{
+"ruta": "/pl/zdjecie-do-dokumentow",
+"foto": 1
+},
+{
+"ruta": "/opus-a-mp3",
 "f": [
-"a.m4a"
+"a.opus"
 ]
 },
 {
@@ -12,9 +36,17 @@
 ]
 },
 {
-"ruta": "/girar-pdf",
+"ruta": "/ogg-a-mp3",
+"n": "-libvorbis",
 "f": [
-"a.pdf"
+"w.ogg"
+]
+},
+{
+"ruta": "/ogg-a-mp3",
+"n": "-opus",
+"f": [
+"o.ogg"
 ]
 }
 ]

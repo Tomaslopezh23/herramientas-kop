@@ -41,7 +41,11 @@ def una(nav, x):
     for _ in range(60):
         if J("return !!document.querySelector('.qia .etapa')"): break
         time.sleep(.5)
-    time.sleep(3); J(ESPIA)
+    time.sleep(3)
+    if x.get('foto'):
+        nav.save_screenshot(f"resultados/{cual}/foto-{x['ruta'].strip('/').replace('/', '-')}.png"); s = J('return document.documentElement.scrollWidth-innerWidth')
+        return {**r, 'ok': s <= 1, 'sobra': s}
+    J(ESPIA)
     if x.get('pegar'): J(PEGAR, x['pegar'])
     else:
         fs = [[f, base64.b64encode(open('m/' + f, 'rb').read()).decode(), TIPO.get(f.rsplit('.', 1)[-1], 'application/octet-stream')] for f in x.get('f', [])]
