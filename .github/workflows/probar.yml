@@ -13,7 +13,11 @@ jobs:
       - run: python3 muestras.py
       - run: python3 probar.py mac || true
       - run: sw_vers; system_profiler SPDisplaysDataType | head -20
-      - run: python3 probar.py iphone || true
+      - name: Encender el iPhone antes de abrir Safari
+        run: |
+          U=$(xcrun simctl list devices available | grep -E 'iPhone 1[5-9]' | head -1 | grep -oE '[0-9A-F-]{36}'); xcrun simctl list devices available | grep iPhone | head -4
+          xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b; open -a Simulator; sleep 20; sudo pkill -x Safari || true
+      - run: rm -f resultados/iphone.json; python3 probar.py iphone || true
       - if: always()
         run: |
           git config user.name kop; git config user.email kop@koptiva.com
