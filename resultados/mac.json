@@ -1,12 +1,285 @@
 [
  {
-  "ruta": "/foto-para-documento",
-  "ok": true,
-  "sobra": -8
+  "ruta": "/carrusel-continuo-instagram",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.0,
+  "texto": "No se pudo No se pudo con ancha.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
  },
  {
-  "ruta": "/foto-para-visa",
-  "ok": true,
-  "sobra": -8
+  "ruta": "/dividir-foto-en-cuadricula",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.0,
+  "texto": "No se pudo No se pudo con alta.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/foto-completa-instagram",
+  "mete": "ok 3",
+  "fin": "error",
+  "s": 5.0,
+  "texto": "Abriendo… No se pudo con ancha.jpg: es demasiado grande para este dispositivo: prueba en un computador.",
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/foto-completa-instagram-20",
+  "mete": "ok 20",
+  "fin": "listo",
+  "s": 4.9,
+  "texto": "No se pudo 20 fotos no se pudieron abrir. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/recortar-foto-en-circulo",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.1,
+  "texto": "No se pudo No se pudo con alta.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/vista-previa-instagram",
+  "mete": "ok 4",
+  "fin": "listo",
+  "s": 4.6,
+  "texto": "No se pudo 4 fotos no se pudieron abrir. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/portada-para-reels",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.3,
+  "texto": "No se pudo No se pudo con alta.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/portadas-para-historias-destacadas",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 9.8,
+  "texto": "No se pudo 5 fotos no se pudieron abrir. Cambiar algo Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/collage-para-historias",
+  "mete": "ok 4",
+  "fin": "listo",
+  "s": 4.6,
+  "texto": "No se pudo 4 fotos no se pudieron abrir. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/tira-de-fotos",
+  "mete": "ok 4",
+  "fin": "error",
+  "s": 4.8,
+  "texto": "Tu tira 1 Color A color Blanco y negro Color de fondo Blanco Negro Crema Texto de abajo Abriendo… Agregar más Usar la cámara 3 fotos no se pudieron abrir.",
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/letras-para-copiar-y-pegar",
+  "copia": [
+   "𝗡̃𝗮𝗻𝗱𝘂́ 𝗖𝗮𝗳𝗲́ 𝟮𝟲"
+  ],
+  "errores": [],
+  "sobra": -8,
+  "texto": "Toca un estilo para copiarlo 𝗡̃𝗮𝗻𝗱𝘂́ 𝗖𝗮𝗳𝗲́ 𝟮𝟲 Copiado 𝐍̃𝐚𝐧𝐝𝐮́ 𝐂𝐚𝐟𝐞́ 𝟐𝟔 Negrita de libro · 27 de 150 de la bio 𝓝̃𝓪𝓷𝓭𝓾́ 𝓒𝓪𝓯𝓮́ 26 Cursiva gruesa · 25 de 150 de la bio 𝒩̃𝒶𝓃𝒹𝓊́ 𝒞𝒶𝒻ℯ́ 26 Cursiva fina · 24 de 150 de la bio 𝘕̃𝘢𝘯𝘥𝘶́ 𝘊𝘢𝘧𝘦́ 26 Inclinada · 25 de 150 de la",
+  "ok": true
+ },
+ {
+  "ruta": "/espacios-para-instagram",
+  "copia": [
+   "Hola\n⠀\nAbrimos hoy⠀⠀⠀con promo a $45.000\n⠀\nEscríbenos"
+  ],
+  "errores": [],
+  "sobra": -8,
+  "texto": "Tu texto está listo Ver Sin arreglar Con Kop Hola ⠀ Abrimos hoy⠀⠀⠀con promo a $45.000 ⠀ Escríbenos 53 de 2.200 caracteres Copiado Copiar un solo espacio invisible Copiar sin espacios invisibles Lo que se lee antes de «más» Pantalla angosta Hola… más Pantalla m",
+  "ok": true
+ },
+ {
+  "ruta": "/ordenar-hashtags",
+  "copia": [
+   "#Café #cafe #año #ano #ventas"
+  ],
+  "errores": [],
+  "sobra": -8,
+  "texto": "Tus grupos están listos 7 hashtags. Toca uno para quitarlo. #Café #cafe #año #ano #ventas #tienda #pereira Quitamos los repetidos: #Café. Solo números, no sirven: 2026. Un hashtag necesita al menos una letra. Se parecen, pero no son iguales: #Café y #cafe Deja",
+  "ok": true
+ },
+ {
+  "ruta": "/poner-precio-a-fotos",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.5,
+  "texto": "No se pudo No se pudo con f1.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/cedula-en-una-hoja",
+  "mete": "ok 2",
+  "fin": "listo",
+  "s": 4.3,
+  "texto": "No se pudo 2 fotos no se pudieron abrir. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/reducir-foto-a-100-kb",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.5,
+  "texto": "No se pudo No se pudo con alta.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/reducir-pdf-a-1-mb",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 14.6,
+  "texto": "Pásasela a alguien que hace trámites No llegó a tu límite Convertir cada hoja en imagen Baja más, pero el texto ya no se podrá buscar ni copiar. 9,6 MB 9,6 MB Llegamos a 9,6 MB y tu límite es 2 MB. Casi todo es texto, o sus fotos ya venían comprimidas. Descarg",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/quitar-hdr-a-una-foto",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.3,
+  "texto": "No se pudo No se pudo con f1.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/enderezar-fotos",
+  "mete": "ok 2",
+  "fin": "listo",
+  "s": 4.3,
+  "texto": "No se pudo 2 fotos no se pudieron abrir. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/donde-poner-texto-en-una-foto",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.7,
+  "texto": "No se pudo No se pudo con alta.jpg: es demasiado grande para este dispositivo: prueba en un computador. Probar con otra",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/probar-logo-sobre-fondos",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.2,
+  "texto": "No se pudo No se pudo con logo.png: es demasiado grande para este dispositivo: prueba en un computador. Probar con otra",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/comparar-dos-fotos",
+  "mete": "ok 2",
+  "fin": "listo",
+  "s": 4.3,
+  "texto": "No se pudo No se pudo con f1.jpg: es demasiado grande para este dispositivo: prueba en un computador. Probar con otra",
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/elegir-la-mejor-foto",
+  "mete": "ok 4",
+  "fin": "listo",
+  "s": 4.5,
+  "texto": "No se pudo No se pudo con f1.jpg: es demasiado grande para este dispositivo: prueba en un computador. Probar con otra",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/revisar-medidas-de-fotos",
+  "mete": "ok 3",
+  "fin": "listo",
+  "s": 5.3,
+  "texto": "Pásasela a alguien que trabaja con fotos Tus fotos, revisadas 3 fotos por arreglar ¿Para qué son? 4:5 3:4 Cuadrado Historia Mis medidas Mínimo 1080 píxeles de ancho. f1.jpg Otra proporción 1600 × 1200 · 397 kB Impresa a 300 puntos por pulgada: 13,5 × 10,2 cm l",
+  "sale": [
+   [
+    "fotos-revisadas.csv",
+    "csv 216"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
  }
 ]
