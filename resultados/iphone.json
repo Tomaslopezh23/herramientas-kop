@@ -1,0 +1,39 @@
+[
+ {
+  "ruta": "/m4a-a-mp3",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 15.6,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 146 kB Guardar el MP3 Convertir otro",
+  "sale": [
+   [
+    "a.mp3",
+    "MP3 6.1 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/ogg-a-mp3",
+  "ok": false,
+  "falla": "Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception\n"
+ },
+ {
+  "ruta": "/girar-pdf",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 18.9,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu PDF está listo 3 páginas Guardar el PDF Cambiar el giro Empezar de nuevo",
+  "sale": [
+   [
+    "a-girado.pdf",
+    "PDF 3 paginas, autor Ana Pérez"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ }
+]

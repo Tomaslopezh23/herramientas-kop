@@ -3,7 +3,7 @@
   "ruta": "/m4a-a-mp3",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 6.3,
+  "s": 5.6,
   "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
   "sale": [
    [
@@ -19,7 +19,7 @@
   "ruta": "/ogg-a-mp3",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 5.1,
+  "s": 5.0,
   "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo v.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
   "sale": [
    [
@@ -32,21 +32,10 @@
   "ok": true
  },
  {
-  "ruta": "/png-a-jpg",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 3.9,
-  "texto": "No se pudo convertir No se pudo con t.png: es demasiado grande para este dispositivo: prueba en un computador. Convertir otra",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false
- },
- {
   "ruta": "/girar-pdf",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 37.8,
+  "s": 13.7,
   "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu PDF está listo 3 páginas Descargar el PDF Cambiar el giro Empezar de nuevo",
   "sale": [
    [
