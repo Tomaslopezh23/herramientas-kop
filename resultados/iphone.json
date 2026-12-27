@@ -1,11 +1,111 @@
 [
  {
-  "ruta": "/carrusel-continuo-instagram",
+  "ruta": "/webp-a-jpg",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 10.5,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu imagen está lista Antes 26 kB · Ahora 225 kB Guardar Convertir otra",
+  "sale": [
+   [
+    "t.jpg",
+    "JPEG 1600x1200, 225 KB, exif 1"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-ia",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 12.1,
+  "texto": "Pásasela a alguien antes de que sea tarde Verificado por Kop Tu foto está lista Kop quitó: EXIF y GPS Guardar en la galería Probado en Instagram: limpia, la foto salió sin la etiqueta. Instagram puede cambiar sus métodos. Ver la prueba Ver lo que quitó Kop Lim",
+  "sale": [
+   [
+    "gps.jpg",
+    "JPEG 1600x1200, 126 KB, exif 0"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-foto-en-circulo",
   "mete": "ok 1",
   "sobra_antes": 0,
   "fin": "listo",
-  "s": 16.6,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop +2 Tus 5 láminas están listas Súbelas en orden, de la 01 a la 05. Guardar las 5 láminas Cambiar algo Una por una Empezar de nuevo",
+  "s": 12.8,
+  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tu foto está lista Guardar la cuadrada Guardar el círculo sin fondo (PNG) La cuadrada es la que se sube como perfil. La redonda sirve para diseños y firmas. Letras para copiar y pegar Escribe algo y te lo do",
+  "sale": [
+   [
+    "alta-perfil.jpg",
+    "JPEG 1080x1080, 231 KB, exif 1"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/poner-precio-a-fotos",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 12.8,
+  "texto": "Pásasela a alguien que vende Verificado por Kop Tus piezas están listas Guardar la pieza Corregir algo Empezar de nuevo",
+  "sale": [
+   [
+    "Camisa azul-publicacion.jpg",
+    "JPEG 1080x1350, 366 KB, exif 1"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/reducir-pdf-a-1-mb",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 17.9,
+  "texto": "Pásasela a alguien que hace trámites Verificado por Kop Tu PDF está listo 9,6 MB 535 kB Guardar el archivo Cambiar el límite Empezar de nuevo",
+  "sale": [
+   [
+    "pesado-ligero.pdf",
+    "PDF 5 paginas, 534 KB, autor anonymous"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/en/crop-image-to-circle",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 11.8,
+  "texto": "Send it to someone who posts photos Verified by Kop Your photo is ready Save the square one Save the circle with no background (PNG) The square one is what you upload as your profile photo. The round one is for designs and signatures. Change something Start ov",
+  "sale": [
+   [
+    "alta-perfil.jpg",
+    "JPEG 1080x1080, 231 KB, exif 1"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/pt/carrossel-continuo-instagram",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 11.3,
+  "texto": "Mande para alguém que envia fotos Verificado por Kop +2 Seus 5 slides estão prontos Envie na ordem, do 01 ao 05. Salvar os 5 slides Letras para copiar e colar Escreva algo e a gente te dá em 26 estilos para copiar e colar. Espaços para Instagram Manda seu text",
   "sale": [
    [
     "ancha-01.jpg",
@@ -26,502 +126,6 @@
    [
     "ancha-05.jpg",
     "JPEG 1080x1350, 448 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/dividir-foto-en-cuadricula",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 14.1,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop +6 Tus 9 piezas están listas Sube primero la «subir-01» y sigue el número. Al terminar, la foto queda armada. Guardar las 9 piezas Cambiar algo Una por una Empezar de nuevo",
-  "sale": [
-   [
-    "alta-subir-01.jpg",
-    "JPEG 1080x1440, 259 KB, exif 1"
-   ],
-   [
-    "alta-subir-02.jpg",
-    "JPEG 1080x1440, 271 KB, exif 1"
-   ],
-   [
-    "alta-subir-03.jpg",
-    "JPEG 1080x1440, 346 KB, exif 1"
-   ],
-   [
-    "alta-subir-04.jpg",
-    "JPEG 1080x1440, 492 KB, exif 1"
-   ],
-   [
-    "alta-subir-05.jpg",
-    "JPEG 1080x1440, 387 KB, exif 1"
-   ],
-   [
-    "alta-subir-06.jpg",
-    "JPEG 1080x1440, 338 KB, exif 1"
-   ],
-   [
-    "alta-subir-07.jpg",
-    "JPEG 1080x1440, 503 KB, exif 1"
-   ],
-   [
-    "alta-subir-08.jpg",
-    "JPEG 1080x1440, 498 KB, exif 1"
-   ],
-   [
-    "alta-subir-09.jpg",
-    "JPEG 1080x1440, 308 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/foto-completa-instagram",
-  "mete": "ok 3",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 15.6,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tus 3 fotos están listas Guardar las 3 Cambiar algo Una por una Empezar de nuevo",
-  "sale": [
-   [
-    "ancha-completa.jpg",
-    "JPEG 1080x1350, 106 KB, exif 1"
-   ],
-   [
-    "alta-completa.jpg",
-    "JPEG 1080x1350, 267 KB, exif 1"
-   ],
-   [
-    "lado-completa.jpg",
-    "JPEG 1080x1350, 295 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/foto-completa-instagram-20",
-  "mete": "ok 20",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 32.4,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop +17 Tus 20 fotos están listas Guardar las 20 Cambiar algo Una por una Empezar de nuevo",
-  "sale": [
-   [
-    "IMG_1000-completa.jpg",
-    "JPEG 1080x1350, 201 KB, exif 1"
-   ],
-   [
-    "IMG_1001-completa.jpg",
-    "JPEG 1080x1350, 199 KB, exif 1"
-   ],
-   [
-    "IMG_1002-completa.jpg",
-    "JPEG 1080x1350, 206 KB, exif 1"
-   ],
-   [
-    "IMG_1003-completa.jpg",
-    "JPEG 1080x1350, 198 KB, exif 1"
-   ],
-   [
-    "IMG_1004-completa.jpg",
-    "JPEG 1080x1350, 205 KB, exif 1"
-   ],
-   [
-    "IMG_1005-completa.jpg",
-    "JPEG 1080x1350, 202 KB, exif 1"
-   ],
-   [
-    "IMG_1006-completa.jpg",
-    "JPEG 1080x1350, 199 KB, exif 1"
-   ],
-   [
-    "IMG_1007-completa.jpg",
-    "JPEG 1080x1350, 208 KB, exif 1"
-   ],
-   [
-    "IMG_1008-completa.jpg",
-    "JPEG 1080x1350, 209 KB, exif 1"
-   ],
-   [
-    "IMG_1009-completa.jpg",
-    "JPEG 1080x1350, 207 KB, exif 1"
-   ],
-   [
-    "IMG_1010-completa.jpg",
-    "JPEG 1080x1350, 205 KB, exif 1"
-   ],
-   [
-    "IMG_1011-completa.jpg",
-    "JPEG 1080x1350, 206 KB, exif 1"
-   ],
-   [
-    "IMG_1012-completa.jpg",
-    "JPEG 1080x1350, 207 KB, exif 1"
-   ],
-   [
-    "IMG_1013-completa.jpg",
-    "JPEG 1080x1350, 205 KB, exif 1"
-   ],
-   [
-    "IMG_1014-completa.jpg",
-    "JPEG 1080x1350, 207 KB, exif 1"
-   ],
-   [
-    "IMG_1015-completa.jpg",
-    "JPEG 1080x1350, 198 KB, exif 1"
-   ],
-   [
-    "IMG_1016-completa.jpg",
-    "JPEG 1080x1350, 200 KB, exif 1"
-   ],
-   [
-    "IMG_1017-completa.jpg",
-    "JPEG 1080x1350, 202 KB, exif 1"
-   ],
-   [
-    "IMG_1018-completa.jpg",
-    "JPEG 1080x1350, 208 KB, exif 1"
-   ],
-   [
-    "IMG_1019-completa.jpg",
-    "JPEG 1080x1350, 205 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/recortar-foto-en-circulo",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 13.4,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tu foto está lista Guardar la cuadrada Guardar el círculo sin fondo (PNG) La cuadrada es la que se sube como perfil. La redonda sirve para diseños y firmas. Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "alta-perfil.jpg",
-    "JPEG 1080x1080, 231 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/vista-previa-instagram",
-  "mete": "ok 4",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 12.8,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Así queda tu perfil Guardar la vista Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "perfil.jpg",
-    "JPEG 818x724, 91 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/portada-para-reels",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 12.9,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tu portada está lista Guardar la portada Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "alta-portada.jpg",
-    "JPEG 1080x1920, 370 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/portadas-para-historias-destacadas",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 13.1,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop +2 Tus 5 portadas están listas Guardar las 5 portadas Cambiar algo Una por una Empezar de nuevo",
-  "sale": [
-   [
-    "01-Precios.png",
-    "PNG 1080x1920, 110 KB, exif 1"
-   ],
-   [
-    "02-Envíos.png",
-    "PNG 1080x1920, 158 KB, exif 1"
-   ],
-   [
-    "03-Horario.png",
-    "PNG 1080x1920, 169 KB, exif 1"
-   ],
-   [
-    "04-Opiniones.png",
-    "PNG 1080x1920, 124 KB, exif 1"
-   ],
-   [
-    "05-Ubicación.png",
-    "PNG 1080x1920, 96 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/collage-para-historias",
-  "mete": "ok 4",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 13.5,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tu collage está listo Guardar el collage Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "collage.jpg",
-    "JPEG 1080x1920, 586 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/tira-de-fotos",
-  "mete": "ok 4",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 13.3,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tu tira está lista Guardar la tira Guardar dos en una hoja de 10 × 15 Para imprimir: pide 10 × 15 cm sin bordes y corta por la línea. Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "tira.jpg",
-    "JPEG 591x1772, 248 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/letras-para-copiar-y-pegar",
-  "copia": [
-   "𝗡̃𝗮𝗻𝗱𝘂́ 𝗖𝗮𝗳𝗲́ 𝟮𝟲"
-  ],
-  "errores": [],
-  "sobra": 0,
-  "texto": "Toca un estilo para copiarlo 𝗡̃𝗮𝗻𝗱𝘂́ 𝗖𝗮𝗳𝗲́ 𝟮𝟲 Copiado 𝐍̃𝐚𝐧𝐝𝐮́ 𝐂𝐚𝐟𝐞́ 𝟐𝟔 Negrita de libro · 27 de 150 de la bio 𝓝̃𝓪𝓷𝓭𝓾́ 𝓒𝓪𝓯𝓮́ 26 Cursiva gruesa · 25 de 150 de la bio 𝒩̃𝒶𝓃𝒹𝓊́ 𝒞𝒶𝒻ℯ́ 26 Cursiva fina · 24 de 150 de la bio 𝘕̃𝘢𝘯𝘥𝘶́ 𝘊𝘢𝘧𝘦́ 26 Inclinada · 25 de 150 de la",
-  "ok": true
- },
- {
-  "ruta": "/espacios-para-instagram",
-  "copia": [
-   "Hola\n⠀\nAbrimos hoy⠀⠀⠀con promo a $45.000\n⠀\nEscríbenos"
-  ],
-  "errores": [],
-  "sobra": 0,
-  "texto": "Tu texto está listo Ver Sin arreglar Con Kop Hola ⠀ Abrimos hoy⠀⠀⠀con promo a $45.000 ⠀ Escríbenos 53 de 2.200 caracteres Copiado Copiar un solo espacio invisible Copiar sin espacios invisibles Lo que se lee antes de «más» Pantalla angosta Hola… más Pantalla m",
-  "ok": true
- },
- {
-  "ruta": "/ordenar-hashtags",
-  "copia": [
-   "#Café #cafe #año #ano #ventas"
-  ],
-  "errores": [],
-  "sobra": 0,
-  "texto": "Tus grupos están listos 7 hashtags. Toca uno para quitarlo. #Café #cafe #año #ano #ventas #tienda #pereira Quitamos los repetidos: #Café. Solo números, no sirven: 2026. Un hashtag necesita al menos una letra. Se parecen, pero no son iguales: #Café y #cafe Deja",
-  "ok": true
- },
- {
-  "ruta": "/poner-precio-a-fotos",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 13.1,
-  "texto": "Pásasela a alguien que vende Verificado por Kop Tus piezas están listas Guardar la pieza Corregir algo Empezar de nuevo",
-  "sale": [
-   [
-    "Camisa azul-publicacion.jpg",
-    "JPEG 1080x1350, 366 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/cedula-en-una-hoja",
-  "mete": "ok 2",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 12.6,
-  "texto": "Pásasela a alguien que hace trámites Verificado por Kop Tu hoja está lista Guardar el PDF Al imprimir, elige «tamaño real» o «100 %». Con «ajustar a la página» cambia la medida. Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "documento.pdf",
-    "PDF 1 paginas, 243 KB, autor None"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/reducir-foto-a-100-kb",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 15.2,
-  "texto": "Pásasela a alguien que hace trámites Verificado por Kop Tu foto está lista 3 MB 98 kB También bajamos sus medidas a 1036 × 1382 píxeles. Compara el mismo pedazo, ampliado AntesDespués Mirar otra parte Guardar el archivo Cambiar el límite Empezar de nuevo",
-  "sale": [
-   [
-    "alta-ligera.jpg",
-    "JPEG 1036x1382, 97 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/reducir-pdf-a-1-mb",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 16.3,
-  "texto": "Pásasela a alguien que hace trámites Verificado por Kop Tu PDF está listo 9,6 MB 2 MB Guardar el archivo Cambiar el límite Empezar de nuevo",
-  "sale": [
-   [
-    "pesado-ligero.pdf",
-    "PDF 5 paginas, 1976 KB, autor anonymous"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/quitar-hdr-a-una-foto",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 12.8,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tu foto está lista Guardar la foto Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "f1-lista.jpg",
-    "JPEG 1080x810, 245 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/enderezar-fotos",
-  "mete": "ok 2",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 14.1,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tus 2 fotos están derechas Guardar las 2 Cambiar algo Una por una Empezar de nuevo",
-  "sale": [
-   [
-    "lado-derecha.jpg",
-    "JPEG 3000x4000, 3813 KB, exif 1"
-   ],
-   [
-    "f1-derecha.jpg",
-    "JPEG 1600x1200, 580 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/donde-poner-texto-en-una-foto",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 7.0,
-  "texto": "Pásasela a alguien que trabaja con fotos Estas son las mejores zonas 123 1 Negro Contraste 5,7 · Se lee bien 2 Negro Contraste 4,3 · Se lee, justo 3 Negro Contraste 4 · Se lee, justo Escribe un texto para probar Probar con un color de tu marca Probarlo Guardar",
-  "sale": [
-   [
-    "alta-texto.jpg",
-    "JPEG 3000x4000, 3590 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/probar-logo-sobre-fondos",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 5.6,
-  "texto": "Pásasela a alguien que trabaja con fotos Así se ve tu logo Tu archivo sí es transparente. 0 % Se pierde · #FFFFFF 96 % Se ve · #111111 0 % Se pierde · #F3E8DC 90 % Se ve · #D9480F 94 % Se ve · #1D4ED8 Es el porcentaje del dibujo que se distingue de lo que tien",
-  "sale": [
-   [
-    "logo-pruebas.png",
-    "PNG 1240x1010, 80 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/comparar-dos-fotos",
-  "mete": "ok 2",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 10.1,
-  "texto": "Pásasela a alguien que trabaja con fotos Esto fue lo que cambió 2 zonas cambiaron Cómo verlas Una encima de otra Lado a lado PrimeraSegunda Mirar la zona 1 Mirar la zona 2 El mismo punto, ampliado Primera Segunda Medidas 1600 × 1200 1600 × 1200 Peso 397 kB 403",
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/elegir-la-mejor-foto",
-  "mete": "ok 4",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 10.8,
-  "texto": "Pásasela a alguien que trabaja con fotos Esta es tu ganadora Puesto 1 Puesto 2 Puesto 3 Puesto 4 Revisar que no falte nadie Cuántas guardar 1 Guardar la primera Probar con otra",
-  "sale": [
-   [
-    "01-f2.jpg",
-    "JPEG 1600x2000, 592 KB, exif 0"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/revisar-medidas-de-fotos",
-  "mete": "ok 3",
-  "fin": "listo",
-  "s": 7.3,
-  "texto": "Pásasela a alguien que trabaja con fotos Tus fotos, revisadas 3 fotos por arreglar ¿Para qué son? 4:5 3:4 Cuadrado Historia Mis medidas Mínimo 1080 píxeles de ancho. f1.jpg Otra proporción 1600 × 1200 · 397 kB Impresa a 300 puntos por pulgada: 13,5 × 10,2 cm l",
-  "sale": [
-   [
-    "fotos-revisadas.csv",
-    "csv 253"
    ]
   ],
   "errores": [],
