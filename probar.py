@@ -68,20 +68,26 @@ def una(nav, x):
     nav.save_screenshot(f"resultados/{cual}/{x['ruta'].strip('/').replace('/', '-')}{x.get('n', '')}.png")
     r['ok'] = bool(e == 'listo' and (x.get('sin_archivo') or r.get('sale')) and r['sobra'] <= 1 and 'NO ABRE' not in str(r.get('sale')))
     return r
-R = []; nav = abrir()
+def insistir():
+    for i in range(4):
+        try: return abrir()
+        except Exception as e: print('no abrió, otra vez:', str(e)[:120]); time.sleep(20)
+    raise SystemExit('el navegador no abrió')
+R = []; nav = insistir()
 # ¿El navegador de esta máquina sabe dibujar? Si no, lo que falle con imágenes no es culpa de la herramienta.
 LIENZO = '''const fin=arguments[0];(async()=>{const o={};for(const [n,w,h,op] of [['chico',50,50,{}],['grande',1600,1200,{}],['cpu',1600,1200,{willReadFrequently:true}]]){try{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',op);g.fillStyle='#f00';g.fillRect(0,0,w,h);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));o[n]=(b?b.size:null)+' '+c.toDataURL('image/png').length+' '+[...g.getImageData(1,1,1,1).data]}catch(e){o[n]=String(e)}}
 try{const c=new OffscreenCanvas(1600,1200);c.getContext('2d').fillRect(0,0,9,9);o.fuera=(await c.convertToBlob({type:'image/jpeg'})).size}catch(e){o.fuera=String(e)}fin(o)})()'''
-nav.get('https://example.com'); L = nav.execute_async_script(LIENZO); print('lienzo', L); json.dump(L, open(f'resultados/{cual}-lienzo.json', 'w'), indent=1)
+nav.get('https://example.com'); L = nav.execute_async_script(LIENZO); print('lienzo', L); json.dump(L, open(f'resultados/{cual}-lienzo.json', 'w'), indent=1); SIN_LIENZO = 'Error' in str(L.get('chico'))
 for x in P:
     for intento in (1, 2):
         try:
-            nav = nav or abrir(); r = una(nav, x); break
+            nav = nav or insistir(); r = una(nav, x); break
         except Exception as e:
             r = {'ruta': x['ruta'] + x.get('n', ''), 'ok': False, 'falla': (str(e) or traceback.format_exc())[:300]}
             try: nav.quit()
             except Exception: pass
             nav = None; time.sleep(5)
+    if SIN_LIENZO and not r['ok']: r['ojo'] = 'esta máquina no sabe dibujar imágenes: míralo en el iPhone'
     print('OK' if r['ok'] else 'MAL', json.dumps(r, ensure_ascii=False), flush=True); R.append(r)
     json.dump(R, open(f'resultados/{cual}.json', 'w'), ensure_ascii=False, indent=1)
 if nav: print(nav.capabilities.get('browserVersion'), nav.capabilities.get('safari:deviceName')); nav.quit()
