@@ -2,10 +2,10 @@
   "name": "kop-convertir-imagen",
   "version": "1.0.0",
   "private": true,
-  "description": "Dame un archivo .jfif y te lo devuelvo como .jpg, sin tocar la imagen.",
+  "description": "Dame una imagen AVIF y te doy un JPG que abre en cualquier lado.",
   "type": "module",
   "main": "dist/index.js",
-  "homepage": "https://koptiva.com/jfif-a-jpg",
+  "homepage": "https://koptiva.com/avif-a-jpg",
   "repository": {
     "type": "git",
     "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",

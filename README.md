@@ -20,6 +20,7 @@ El código abierto de las herramientas de [koptiva.com/herramientas](https://kop
 | [Foto para documento](https://koptiva.com/foto-para-documento) | Deja tu foto a la medida de un documento y revisa sus requisitos. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [Foto para visa](https://koptiva.com/foto-para-visa) | Deja tu foto en 5 × 5 cm para la visa de Estados Unidos, sin editarla. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [Foto 3×4](https://koptiva.com/foto-3x4) | Deja tu foto en 3 × 4 cm con fondo blanco, lista para imprimir. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
+| [AVIF a JPG](https://koptiva.com/avif-a-jpg) | Dame una imagen AVIF y te doy un JPG que abre en cualquier lado. | [ver](./convertir-imagen) |
 | [Claude a Word](https://koptiva.com/claude-a-word) | Pega lo que te escribió Claude, o sube su archivo .md, y te doy un Word. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
 | [Gemini a Word](https://koptiva.com/gemini-a-word) | Pega lo que te respondió Gemini y te doy un Word bien hecho. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
 | [Girar PDF](https://koptiva.com/girar-pdf) | Dame un PDF torcido y te lo doy derecho, y se queda así. | [ver](./editar-pdf) |
@@ -63,7 +64,7 @@ Open-source engines behind [koptiva.com/en/tools](https://koptiva.com/en/tools).
 | [ChatGPT to Word](https://koptiva.com/chatgpt-a-word) | Turn a ChatGPT answer into a Word file with real headings, lists and tables. | [code](https://github.com/Tomaslopezh23/chatgpt-a-word) |
 | [ChatGPT to PDF](https://koptiva.com/chatgpt-a-pdf) | Turn a ChatGPT answer into a clean PDF, without asterisks. | [code](https://github.com/Tomaslopezh23/chatgpt-a-word) |
 | [Audio to Text](https://koptiva.com/transcribir-audio) | Turn recordings, classes, meetings and voice notes into text. | runs on a server |
-| [Passport Photo](https://koptiva.com/foto-para-documento) | Get your photo to the size of a document and check its requirements. | [code](https://github.com/Tomaslopezh23/foto-para-documento) |
+| [Passport Photo](https://koptiva.com/foto-para-documento) | Size your photo for a document and check its requirements. | [code](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [US Visa Photo](https://koptiva.com/foto-para-visa) | Get your photo to 5 × 5 cm for the United States visa, without editing it. | [code](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [3x4 Photo](https://koptiva.com/foto-3x4) | Get your photo to 3 × 4 cm with a white background, ready to print. | [code](https://github.com/Tomaslopezh23/foto-para-documento) |
 
