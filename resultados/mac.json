@@ -1,96 +1,12 @@
 [
  {
-  "ruta": "/ar/heic-to-jpg",
+  "ruta": "/foto-para-documento",
   "ok": true,
   "sobra": -8
  },
  {
-  "ruta": "/ja/heic-to-jpg",
+  "ruta": "/foto-para-visa",
   "ok": true,
   "sobra": -8
- },
- {
-  "ruta": "/th/passport-photo",
-  "ok": true,
-  "sobra": -8
- },
- {
-  "ruta": "/ru/udalit-metki-ii",
-  "ok": true,
-  "sobra": -8
- },
- {
-  "ruta": "/ar/tools",
-  "ok": true,
-  "sobra": -8
- },
- {
-  "ruta": "/pl/zdjecie-do-dokumentow",
-  "ok": true,
-  "sobra": -8
- },
- {
-  "ruta": "/opus-a-mp3",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 5.0,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
-  "sale": [
-   [
-    "a.mp3",
-    "MP3 6.1 s"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/ogg-a-mp3",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.9,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo v.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
-  "sale": [
-   [
-    "v.mp3",
-    "MP3 6.1 s"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/ogg-a-mp3-libvorbis",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.4,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo w.mp3 0:06 · 145 kB Descargar el MP3 Convertir otro",
-  "sale": [
-   [
-    "w.mp3",
-    "MP3 6.0 s"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/ogg-a-mp3-opus",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.9,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo o.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
-  "sale": [
-   [
-    "o.mp3",
-    "MP3 6.1 s"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
  }
 ]
