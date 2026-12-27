@@ -1,1 +1,163 @@
-[{"ruta":"/foto-para-documento","foto":1},{"ruta":"/foto-para-visa","foto":1}]
+[
+{
+"ruta": "/carrusel-continuo-instagram",
+"f": [
+"ancha.jpg"
+]
+},
+{
+"ruta": "/dividir-foto-en-cuadricula",
+"f": [
+"alta.jpg"
+]
+},
+{
+"ruta": "/foto-completa-instagram",
+"f": [
+"ancha.jpg",
+"alta.jpg",
+"lado.jpg"
+]
+},
+{
+"ruta": "/foto-completa-instagram",
+"n": "-20",
+"grandes": 20,
+"espera": 150
+},
+{
+"ruta": "/recortar-foto-en-circulo",
+"f": [
+"alta.jpg"
+]
+},
+{
+"ruta": "/vista-previa-instagram",
+"f": [
+"f1.jpg",
+"f2.jpg",
+"f3.jpg",
+"f4.jpg"
+]
+},
+{
+"ruta": "/portada-para-reels",
+"f": [
+"alta.jpg"
+]
+},
+{
+"ruta": "/portadas-para-historias-destacadas",
+"boton": 1
+},
+{
+"ruta": "/collage-para-historias",
+"f": [
+"f1.jpg",
+"f2.jpg",
+"f3.jpg",
+"f4.jpg"
+]
+},
+{
+"ruta": "/tira-de-fotos",
+"f": [
+"f1.jpg",
+"f2.jpg",
+"f3.jpg",
+"f4.jpg"
+]
+},
+{
+"ruta": "/letras-para-copiar-y-pegar",
+"pegar": "Ñandú Café 26",
+"texto": 1
+},
+{
+"ruta": "/espacios-para-instagram",
+"pegar": "Hola\n\nAbrimos hoy   con promo a $45.000\n\nEscríbenos",
+"texto": 1
+},
+{
+"ruta": "/ordenar-hashtags",
+"pegar": "#Café #cafe #CAFÉ #año #ano #2026 #ventas #tienda #pereira",
+"texto": 1
+},
+{
+"ruta": "/poner-precio-a-fotos",
+"f": [
+"f1.jpg"
+],
+"llenar": 1
+},
+{
+"ruta": "/cedula-en-una-hoja",
+"f": [
+"tarjeta1.jpg",
+"tarjeta2.jpg"
+]
+},
+{
+"ruta": "/reducir-foto-a-100-kb",
+"f": [
+"alta.jpg"
+]
+},
+{
+"ruta": "/reducir-pdf-a-1-mb",
+"f": [
+"pesado.pdf"
+]
+},
+{
+"ruta": "/quitar-hdr-a-una-foto",
+"f": [
+"f1.jpg"
+]
+},
+{
+"ruta": "/enderezar-fotos",
+"f": [
+"lado.jpg",
+"f1.jpg"
+]
+},
+{
+"ruta": "/donde-poner-texto-en-una-foto",
+"f": [
+"alta.jpg"
+]
+},
+{
+"ruta": "/probar-logo-sobre-fondos",
+"f": [
+"logo.png"
+]
+},
+{
+"ruta": "/comparar-dos-fotos",
+"f": [
+"f1.jpg",
+"f3.jpg"
+],
+"sin_archivo": 1
+},
+{
+"ruta": "/elegir-la-mejor-foto",
+"f": [
+"f1.jpg",
+"f2.jpg",
+"f3.jpg",
+"f4.jpg"
+],
+"duelo": 1
+},
+{
+"ruta": "/revisar-medidas-de-fotos",
+"f": [
+"f1.jpg",
+"logo.png",
+"alta.jpg"
+]
+}
+]

@@ -22,4 +22,23 @@ subprocess.run('oggenc -Q -o m/w.ogg m/w.wav', shell=True) if not subprocess.run
 d = docx.Document(); d.core_properties.author = 'Ana Pérez'; d.add_paragraph('Hola'); d.save('m/d.docx')
 x = openpyxl.Workbook(); x.properties.creator = 'Ana Pérez'; x.active['A1'] = 1; x.save('m/d.xlsx')
 p = pptx.Presentation(); p.core_properties.author = 'Ana Pérez'; p.slides.add_slide(p.slide_layouts[0]); p.save('m/d.pptx')
+# hk9: una foto ancha, dos tarjetas inventadas sobre una mesa, un logo sin fondo y un PDF pesado
+from PIL import ImageFont, ImageFilter
+def F(t): return ImageFont.load_default(size=t)
+def esc(w, h, s):
+    a = Image.linear_gradient('L').resize((w, h)); b = Image.radial_gradient('L').resize((w, h)); im = Image.merge('RGB', (a, b, a.transpose(Image.ROTATE_180))); im = Image.blend(im, Image.effect_noise((w, h), 40).convert('RGB'), .12); d = ImageDraw.Draw(im); random.seed(s)
+    for _ in range(9): x, y, q = random.randrange(w), random.randrange(h), h // 10; d.ellipse([x - q, y - q, x + q, y + q], fill=tuple(random.randrange(90, 256) for _ in range(3)))
+    return im
+an = esc(5200, 1300, 1); ImageDraw.Draw(an).text((1350, 150), 'FELIZ VERANO', font=F(190), fill='white'); an.save('m/ancha.jpg', quality=92)
+ve = esc(3000, 4000, 2); ve.save('m/alta.jpg', quality=94)
+for k in range(1, 5): esc(1600, 1200 if k % 2 else 2000, k).save(f'm/f{k}.jpg', quality=90)
+z = Image.Exif(); z[0x112] = 6; esc(4000, 3000, 5).save('m/lado.jpg', quality=92, exif=z)
+lo = Image.new('RGBA', (900, 400), (0, 0, 0, 0)); ImageDraw.Draw(lo).text((60, 90), 'LUNA', font=F(260), fill=(255, 255, 255, 255)); lo.save('m/logo.png')
+for k, (t, col, ang) in enumerate((('EJEMPLO', (236, 228, 205), 7), ('ATRAS', (225, 232, 238), -12)), 1):
+    c0 = Image.new('RGBA', (1370, 864), col + (255,)); d = ImageDraw.Draw(c0); d.rectangle([40, 40, 1330, 150], fill=(30, 60, 120)); d.text((70, 55), t, font=F(70), fill='white'); d.rectangle([80, 220, 420, 700], fill=(200, 190, 170))
+    for j in range(5): d.text((480, 230 + j * 95), f'DATO INVENTADO {j + 1}', font=F(48), fill=(30, 30, 40))
+    c0 = c0.rotate(ang, expand=True, resample=Image.BICUBIC); me = Image.new('RGB', (2400, 1800), (96, 70, 52)); me.paste(c0, ((2400 - c0.width) // 2, (1800 - c0.height) // 2), c0); me.save(f'm/tarjeta{k}.jpg', quality=92)
+c = canvas.Canvas('m/pesado.pdf', pagesize=(612, 792))
+for k in range(5): esc(2600, 1900, k).save(f'm/_t{k}.jpg', quality=95); c.drawString(60, 740, f'Pagina {k + 1}'); c.drawImage(f'm/_t{k}.jpg', 60, 300, 480, 350); c.showPage()
+c.save()
 print(sorted(os.listdir('m')))
