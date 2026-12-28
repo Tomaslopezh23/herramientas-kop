@@ -50,7 +50,7 @@ async function duracionDe(b) {
     e.dispose();
   }
 }
-async function aMp3(file, { avance, kbps = KBPS, sinCodecs = false, tope = TOPE_MEMORIA } = {}) {
+async function aMp3(file, { desde, hasta, avance, kbps = KBPS, sinCodecs = false, tope = TOPE_MEMORIA } = {}) {
   if (!file.size) fallar("vacio");
   const M = await cargarMediabunny(), input = abrirEntrada(M, file);
   try {
@@ -63,11 +63,14 @@ async function aMp3(file, { avance, kbps = KBPS, sinCodecs = false, tope = TOPE_
     if (!p) fallar(await input.getPrimaryVideoTrack().catch(() => null) ? "sin_audio" : "danado");
     const pista = p, et = await input.getMetadataTags().catch(() => ({}));
     const tags = { title: et.title, artist: et.artist, album: et.album };
-    const segundos = await dura(pista).catch(() => fallar("danado"));
+    const todo = await dura(pista).catch(() => fallar("danado")), tramo = desde !== void 0 || hasta !== void 0 ? { a: Math.max(0, desde ?? 0), z: Math.min(todo, hasta ?? todo) } : null;
+    const segundos = tramo ? tramo.z - tramo.a : todo;
+    if (tramo && !(segundos >= 0.2)) fallar("muy_corto");
     const target = new M.BufferTarget(), output = new M.Output({ format: new M.Mp3OutputFormat(), target }), audio = { codec: "mp3", bitrate: kbps * 1e3 };
     const directo = !sinCodecs && typeof AudioDecoder !== "undefined" && await pista.canDecode().catch(() => false);
     if (directo) {
-      const c = await M.Conversion.init({ input, output, video: { discard: true }, audio: (t) => t.id === pista.id ? { ...audio, numberOfChannels: Math.min(2, pista.numberOfChannels), sampleRate: 44100 } : { discard: true }, tags, showWarnings: false });
+      const ini = tramo ? Math.max(0, await pista.getFirstTimestamp()) : 0;
+      const c = await M.Conversion.init({ input, output, ...tramo ? { trim: { start: ini + tramo.a, end: ini + tramo.z } } : {}, video: { discard: true }, audio: (t) => t.id === pista.id ? { ...audio, numberOfChannels: Math.min(2, pista.numberOfChannels), sampleRate: 44100 } : { discard: true }, tags, showWarnings: false });
       if (!c.isValid) fallar("audio_no_compatible");
       if (avance) c.onProgress = avance;
       try {
@@ -81,8 +84,18 @@ async function aMp3(file, { avance, kbps = KBPS, sinCodecs = false, tope = TOPE_
       output.setMetadataTags(tags);
       await output.start();
       try {
-        let t = 0;
-        for await (const { canales, n, hz, parte } of pedazos(M, file, input, pista, segundos, tope)) {
+        let t = 0, va = 0;
+        for await (const p2 of pedazos(M, file, input, pista, todo, tope)) {
+          const { hz, parte } = p2, i0 = va;
+          let { canales, n } = p2;
+          va += n;
+          if (tramo) {
+            const a = Math.max(0, Math.round(tramo.a * hz) - i0), z = Math.min(n, Math.round(tramo.z * hz) - i0);
+            if (z <= 0) break;
+            if (a >= z) continue;
+            canales = canales.map((c) => c.subarray(a, z));
+            n = z - a;
+          }
           const data = new Float32Array(n * canales.length);
           canales.forEach((c, i) => data.set(c.subarray(0, n), i * n));
           const muestra = new M.AudioSample({ data, format: "f32-planar", numberOfChannels: canales.length, sampleRate: hz, timestamp: t });
@@ -113,14 +126,24 @@ async function soloAudio(M, input, ogg) {
     return null;
   }
 }
+var libres = { opus: [], vorbis: [] };
+async function tomar(codec) {
+  const d = libres[codec].pop();
+  if (d) {
+    await d.reset();
+    return d;
+  }
+  const n = codec === "opus" ? new (await cargarOpus()).OggOpusDecoder() : new (await cargarVorbis()).OggVorbisDecoder();
+  await n.ready;
+  return n;
+}
 async function* pedazos(M, file, input, pista, segundos, tope) {
   const canales = Math.min(2, pista.numberOfChannels), codec = pista.codec;
   if (codec === "opus" || codec === "vorbis") {
     const ini = new Uint8Array(await file.slice(0, 4).arrayBuffer()), esOgg = String.fromCharCode(...ini) === "OggS";
     const b2 = esOgg ? file : await soloAudio(M, input, true);
     if (!b2) return fallar("audio_no_compatible");
-    const d = codec === "opus" ? new (await cargarOpus()).OggOpusDecoder() : new (await cargarVorbis()).OggVorbisDecoder();
-    await d.ready;
+    const d = await tomar(codec);
     try {
       const PASO = 1 << 18;
       let hubo = false;
@@ -132,7 +155,7 @@ async function* pedazos(M, file, input, pista, segundos, tope) {
       }
       if (!hubo) fallar("danado");
     } finally {
-      d.free();
+      libres[codec].push(d);
     }
     return;
   }

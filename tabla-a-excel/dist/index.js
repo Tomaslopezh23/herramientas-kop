@@ -14,6 +14,7 @@ async function sinLanzar(f, otro) {
 }
 
 // src/lib/kop/tabla-a-excel/tablas.ts
+var masAncha = (t) => t.reduce((m, f) => Math.max(m, f.length), 0);
 var esRaya = (l) => l.includes("-") && l.includes("|") && /^\s*\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?\s*$/.test(l);
 var celdas = (l) => l.trim().replace(/^\||(?<!\\)\|$/g, "").split(/(?<!\\)\|/).map((c) => limpiar(c.trim().replace(/\\\|/g, "|")));
 var limpiar = (c) => c.replace(/<br\s*\/?>/gi, "\n").replace(/\*\*(.+?)\*\*|__(.+?)__/g, "$1$2").replace(/(?<![\w*])[*_](?!\s)(.+?)(?<!\s)[*_](?![\w*])/g, "$1").replace(/~~(.+?)~~/g, "$1").replace(/`([^`]*)`/g, "$1").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").trim();
@@ -73,7 +74,11 @@ function valor(s, lectura = {}) {
   return { v, t: "n", z: mon ? `"${mon}"#,##0${cola}` : cuerpo.includes(mil) || escrito !== cuerpo ? "#,##0" + cola : "0" + cola, ...mas };
 }
 function valores(t, lectura = {}) {
-  const n = Math.max(...t.map((f) => f.length)), texto = Array.from({ length: n }, (_, k) => t.slice(1).some((f) => /^0\d+$/.test((f[k] ?? "").trim())));
+  const texto = Array.from({ length: masAncha(t) }, (_, k) => t.some((f, r) => {
+    if (!r) return false;
+    const s = (f[k] ?? "").trim();
+    return /^0\d+$/.test(s) || !!lectura.soloClaras && s.includes("/") && valor(s, lectura).dudosa === "fecha";
+  }));
   return t.map((f, r) => f.map((s, k) => r === 0 || texto[k] ? { v: s, t: "s" } : valor(s, lectura)));
 }
 function decimalDe(ts) {
@@ -98,13 +103,13 @@ async function tablasAExcel(tablas, { nombre = "Tabla", ...lectura } = {}) {
   const wb = X.utils.book_new(), hojas = tablas.map((t) => valores(t, lectura));
   let dudosas = 0;
   hojas.forEach((filas, i) => {
-    const ws = {}, n = Math.max(...filas.map((f) => f.length));
+    const ws = {}, n = masAncha(filas);
     filas.forEach((f, r) => f.forEach((c, k) => {
       if (c.dudosa) dudosas++;
       if (c.v !== "") ws[X.utils.encode_cell({ r, c: k })] = { v: typeof c.v === "string" ? c.v.slice(0, 32767) : c.v, t: c.t, ...c.z ? { z: c.z } : {} };
     }));
     ws["!ref"] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: filas.length - 1, c: n - 1 } });
-    ws["!cols"] = Array.from({ length: n }, (_, k) => ({ wch: Math.min(60, Math.max(8, ...tablas[i].map((f) => (f[k] ?? "").length + 2))) }));
+    ws["!cols"] = Array.from({ length: n }, (_, k) => ({ wch: Math.min(60, tablas[i].reduce((m, f) => Math.max(m, (f[k] ?? "").length + 2), 8)) }));
     X.utils.book_append_sheet(wb, ws, `${nombre} ${i + 1}`.replace(/[\\/?*[\]:]/g, " ").slice(0, 31));
   });
   return { blob: new Blob([X.write(wb, { type: "array", bookType: "xlsx" })], { type: TIPO }), dudosas, hojas };

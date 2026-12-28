@@ -8,7 +8,10 @@
 export interface Celda { v: string | number; t: "n" | "s"; z?: string; dudosa?: "numero" | "fecha" }
 export type Tabla = string[][];
 /** Cómo leer lo dudoso. `dia`: ¿03/04 es 3 de abril? Si no se dice, se va con el decimal (con coma, día primero). */
-export interface Lectura { decimal?: "." | ","; dia?: boolean }
+/** hk10 · `soloClaras`: una fecha dudosa se queda como texto, y con ella toda su columna (así lo pide el CSV hasta que la persona diga cuál es el día). */
+export interface Lectura { decimal?: "." | ","; dia?: boolean; soloClaras?: boolean }
+/** El más ancho. Sin Math.max(...lista): con cientos de miles de filas se queda sin pila. */
+export const masAncha = (t: { length: number }[]) => t.reduce((m, f) => Math.max(m, f.length), 0);
 
 const esRaya = (l: string) => l.includes("-") && l.includes("|") && /^\s*\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?\s*$/.test(l);
 const celdas = (l: string) => l.trim().replace(/^\||(?<!\\)\|$/g, "").split(/(?<!\\)\|/).map((c) => limpiar(c.trim().replace(/\\\|/g, "|")));
@@ -72,7 +75,7 @@ export function valor(s: string, lectura: Lectura | "." | "," = {}): Celda {
 
 /** Todas las celdas con su valor. La primera fila son los títulos; una columna con un código que empieza en cero va entera como texto. */
 export function valores(t: Tabla, lectura: Lectura = {}): Celda[][] {
-  const n = Math.max(...t.map((f) => f.length)), texto = Array.from({ length: n }, (_, k) => t.slice(1).some((f) => /^0\d+$/.test((f[k] ?? "").trim())));
+  const texto = Array.from({ length: masAncha(t) }, (_, k) => t.some((f, r) => { if (!r) return false; const s = (f[k] ?? "").trim(); return /^0\d+$/.test(s) || (!!lectura.soloClaras && s.includes("/") && valor(s, lectura).dudosa === "fecha"); }));
   return t.map((f, r) => f.map((s, k): Celda => (r === 0 || texto[k] ? { v: s, t: "s" } : valor(s, lectura))));
 }
 

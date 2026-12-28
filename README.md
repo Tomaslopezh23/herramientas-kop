@@ -21,28 +21,51 @@ El código abierto de las herramientas de [koptiva.com/herramientas](https://kop
 | [Foto para visa](https://koptiva.com/foto-para-visa) | Deja tu foto en 5 × 5 cm para la visa de Estados Unidos, sin editarla. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [Foto 3×4](https://koptiva.com/foto-3x4) | Deja tu foto en 3 × 4 cm con fondo blanco, lista para imprimir. | [ver](https://github.com/Tomaslopezh23/foto-para-documento) |
 | [AVIF a JPG](https://koptiva.com/avif-a-jpg) | Dame una imagen AVIF y te doy un JPG que abre en cualquier lado. | [ver](./convertir-imagen) |
+| [Carrusel continuo](https://koptiva.com/carrusel-continuo-instagram) | Dame una foto ancha y te doy las láminas del carrusel, en orden y sin corte. | [ver](./ajustar-foto) |
+| [Cédula en una sola hoja](https://koptiva.com/cedula-en-una-hoja) | Dame las fotos de los dos lados y te doy una hoja lista para imprimir. | [ver](./documento-en-hoja) |
 | [Claude a Word](https://koptiva.com/claude-a-word) | Pega lo que te escribió Claude, o sube su archivo .md, y te doy un Word. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
+| [Collage para historias](https://koptiva.com/collage-para-historias) | Dame de 2 a 6 fotos y te doy un collage del tamaño de una historia. | [ver](./ajustar-foto) |
+| [Comparar dos fotos](https://koptiva.com/comparar-dos-fotos) | Dame dos fotos y te muestro qué cambió entre una y otra. | [ver](./mirar-fotos) |
+| [Elegir la mejor foto](https://koptiva.com/elegir-la-mejor-foto) | Dame tus fotos y te las muestro de a dos hasta que quede la ganadora. | [ver](./mirar-fotos) |
+| [Enderezar fotos](https://koptiva.com/enderezar-fotos) | Dame tus fotos torcidas o de lado y te las doy derechas. | [ver](./luz-de-la-foto) |
+| [Espacios para Instagram](https://koptiva.com/espacios-para-instagram) | Dame tu texto y te lo doy con los espacios que Instagram no borra. | [ver](./texto-para-copiar) |
+| [Dividir foto en cuadrícula](https://koptiva.com/dividir-foto-en-cuadricula) | Dame una foto y te doy las piezas para armarla en tu perfil, en orden de subida. | [ver](./ajustar-foto) |
+| [Foto en círculo](https://koptiva.com/recortar-foto-en-circulo) | Dame una foto o un logo y te lo doy listo para el círculo del perfil. | [ver](./ajustar-foto) |
+| [Reducir foto a un peso exacto](https://koptiva.com/reducir-foto-a-100-kb) | Dame una foto y el peso máximo y te la doy por debajo. | [ver](./peso-exacto) |
+| [Quitar HDR a una foto](https://koptiva.com/quitar-hdr-a-una-foto) | Dame una foto que brilla de más o se ve oscura y te la doy normal. | [ver](./luz-de-la-foto) |
+| [Foto completa sin recortar](https://koptiva.com/foto-completa-instagram) | Dame tus fotos y te las doy enteras, con el formato de Instagram. | [ver](./ajustar-foto) |
+| [Fotos con precio y catálogo](https://koptiva.com/poner-precio-a-fotos) | Dame tus fotos con nombre y precio y te doy publicaciones, historias y un catálogo. | [ver](./fotos-con-precio) |
 | [Gemini a Word](https://koptiva.com/gemini-a-word) | Pega lo que te respondió Gemini y te doy un Word bien hecho. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
 | [Girar PDF](https://koptiva.com/girar-pdf) | Dame un PDF torcido y te lo doy derecho, y se queda así. | [ver](./editar-pdf) |
 | [HEIC a PDF](https://koptiva.com/heic-a-pdf) | Dame las fotos HEIC de tu iPhone y te doy un solo PDF. | [ver](./fotos-a-pdf) |
 | [HEIC a PNG](https://koptiva.com/heic-a-png) | Dame una foto HEIC del iPhone y te la doy en PNG, sin compresión que la dañe. | [ver](https://github.com/Tomaslopezh23/heic-a-jpg) |
 | [JFIF a JPG](https://koptiva.com/jfif-a-jpg) | Dame un archivo .jfif y te lo devuelvo como .jpg, sin tocar la imagen. | [ver](./convertir-imagen) |
 | [JPG a PDF](https://koptiva.com/jpg-a-pdf) | Dame tus fotos y te doy un solo PDF, en el orden que quieras. | [ver](./fotos-a-pdf) |
+| [Letras para copiar y pegar](https://koptiva.com/letras-para-copiar-y-pegar) | Escribe algo y te lo doy en 26 estilos para copiar y pegar. | [ver](./texto-para-copiar) |
+| [Probar un logo sobre fondos](https://koptiva.com/probar-logo-sobre-fondos) | Dame tu logo y te muestro en qué fondos se ve y en cuáles desaparece. | [ver](./mirar-fotos) |
 | [M4A a MP3](https://koptiva.com/m4a-a-mp3) | Dame una grabación M4A del iPhone y te doy un MP3. | [ver](./convertir-audio) |
 | [Markdown a Word](https://koptiva.com/markdown-a-word) | Dame un archivo .md y te doy un Word con estilos de verdad. | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
 | [MP4 a MP3](https://koptiva.com/mp4-a-mp3) | Dame un video y te doy solo el audio, en MP3. | [ver](./convertir-audio) |
 | [Numerar PDF](https://koptiva.com/numerar-pdf) | Dame un PDF y te lo doy con las páginas numeradas. | [ver](./editar-pdf) |
 | [OGG a MP3](https://koptiva.com/ogg-a-mp3) | Dame un audio OGG y te doy un MP3 que suena en todo. | [ver](./convertir-audio) |
 | [Opus a MP3](https://koptiva.com/opus-a-mp3) | Dame una nota de voz en Opus y te doy un MP3 que suena en todo. | [ver](./convertir-audio) |
+| [Ordenar hashtags](https://koptiva.com/ordenar-hashtags) | Dame tus hashtags y te los doy limpios, sin repetidos y en grupos de cinco. | [ver](./texto-para-copiar) |
 | [PDF a JPG](https://koptiva.com/pdf-a-jpg) | Dame un PDF y te doy cada página como una imagen JPG. | [ver](./pdf-a-jpg) |
+| [Reducir PDF a un peso exacto](https://koptiva.com/reducir-pdf-a-1-mb) | Dame un PDF y el peso máximo y te lo doy por debajo, si se puede sin dañarlo. | [ver](./peso-exacto) |
 | [PNG a JPG](https://koptiva.com/png-a-jpg) | Dame una imagen PNG y te doy un JPG, casi siempre más liviano. | [ver](./convertir-imagen) |
+| [Portada para Reels](https://koptiva.com/portada-para-reels) | Dame una foto y un título y te doy la portada del Reel, sin que el perfil la corte. | [ver](./ajustar-foto) |
+| [Portadas para destacadas](https://koptiva.com/portadas-para-historias-destacadas) | Dame los nombres de tus destacadas y te doy todas las portadas iguales. | [ver](./ajustar-foto) |
 | [Revisar marcas de IA](https://koptiva.com/revisar-ia) | Dame una foto y te digo si el archivo declara que se usó IA. | [ver](./ver-metadatos) |
 | [Revisar marcas de IA en documentos](https://koptiva.com/revisar-ia/documentos) | Dame un PDF, Word, Excel o PowerPoint y te digo si el archivo dice que intervino una IA. | [ver](./ver-metadatos) |
+| [Revisar medidas de fotos](https://koptiva.com/revisar-medidas-de-fotos) | Dame tus fotos y te digo cuáles no cumplen, antes de publicarlas. | [ver](./mirar-fotos) |
 | [SVG a PNG](https://koptiva.com/svg-a-png) | Dame un SVG y te doy un PNG nítido, del tamaño que necesites. | [ver](./convertir-imagen) |
 | [Tabla de ChatGPT a Excel](https://koptiva.com/tabla-de-chatgpt-a-excel) | Pega una tabla de ChatGPT y te doy un Excel con cada dato en su celda. | [ver](./tabla-a-excel) |
+| [Dónde poner texto en una foto](https://koptiva.com/donde-poner-texto-en-una-foto) | Dame una foto y te muestro dónde se lee mejor un texto y de qué color. | [ver](./mirar-fotos) |
+| [Tira de fotos de cabina](https://koptiva.com/tira-de-fotos) | Dame de 2 a 4 fotos y te doy una tira como las de cabina. | [ver](./ajustar-foto) |
 | [Unir PDF](https://koptiva.com/unir-pdf) | Dame varios PDF y te doy uno solo, en el orden que quieras. | [ver](./editar-pdf) |
 | [Ver metadatos](https://koptiva.com/ver-metadatos) | Dame un archivo y te digo qué datos lleva escondidos. | [ver](./ver-metadatos) |
 | [Ver metadatos de PDF](https://koptiva.com/ver-metadatos/pdf) | Dame un PDF y te digo quién lo hizo, cuándo y con qué programa. | [ver](./ver-metadatos) |
+| [Vista previa del perfil](https://koptiva.com/vista-previa-instagram) | Dame tus próximas fotos y te muestro cómo quedará tu perfil. | [ver](./ajustar-foto) |
 | [WebP a JPG](https://koptiva.com/webp-a-jpg) | Dame una imagen WebP y te doy un JPG que abre en cualquier lado. | [ver](./convertir-imagen) |
 
 ## English

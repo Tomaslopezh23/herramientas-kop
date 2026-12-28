@@ -2,7 +2,7 @@
 // compara celda por celda. Lanza Fallo("sin_tablas") si no hay ninguna.
 
 import { fallar } from "../fallo";
-import { valores, type Celda, type Lectura, type Tabla } from "./tablas";
+import { masAncha, valores, type Celda, type Lectura, type Tabla } from "./tablas";
 
 export const cargarXlsx = () => import("xlsx");
 export interface Libro { blob: Blob; dudosas: number; hojas: Celda[][][] }
@@ -15,13 +15,13 @@ export async function tablasAExcel(tablas: Tabla[], { nombre = "Tabla", ...lectu
   const wb = X.utils.book_new(), hojas = tablas.map((t) => valores(t, lectura));
   let dudosas = 0;
   hojas.forEach((filas, i) => {
-    const ws: Record<string, unknown> = {}, n = Math.max(...filas.map((f) => f.length));
+    const ws: Record<string, unknown> = {}, n = masAncha(filas);
     filas.forEach((f, r) => f.forEach((c, k) => {
       if (c.dudosa) dudosas++;
       if (c.v !== "") ws[X.utils.encode_cell({ r, c: k })] = { v: typeof c.v === "string" ? c.v.slice(0, 32767) : c.v, t: c.t, ...(c.z ? { z: c.z } : {}) };
     }));
     ws["!ref"] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: filas.length - 1, c: n - 1 } });
-    ws["!cols"] = Array.from({ length: n }, (_, k) => ({ wch: Math.min(60, Math.max(8, ...tablas[i].map((f) => (f[k] ?? "").length + 2))) }));
+    ws["!cols"] = Array.from({ length: n }, (_, k) => ({ wch: Math.min(60, tablas[i].reduce((m, f) => Math.max(m, (f[k] ?? "").length + 2), 8)) }));
     X.utils.book_append_sheet(wb, ws, `${nombre} ${i + 1}`.replace(/[\\/?*[\]:]/g, " ").slice(0, 31));
   });
   return { blob: new Blob([X.write(wb, { type: "array", bookType: "xlsx" })], { type: TIPO }), dudosas, hojas };

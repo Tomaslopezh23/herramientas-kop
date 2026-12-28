@@ -1,0 +1,21 @@
+{
+  "name": "kop-fotos-con-precio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame tus fotos con nombre y precio y te doy publicaciones, historias y un catálogo.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/poner-precio-a-fotos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "fotos-con-precio"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "pdf-lib": "^1.17.1"
+  }
+}

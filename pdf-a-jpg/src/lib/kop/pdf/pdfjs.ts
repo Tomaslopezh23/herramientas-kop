@@ -77,8 +77,9 @@ export async function medidas(f: File): Promise<{ ancho: number; alto: number }[
 let cola: Promise<unknown> = Promise.resolve();
 const enFila = <T,>(f: () => Promise<T>): Promise<T> => { const p = cola.then(f, f); cola = p.catch(() => undefined); return p; };
 
-/** Dibuja una página (desde 1). `escala`: 1 es un píxel por punto; `ancho` la calcula sola. Suelta su memoria al salir. */
-export const dibujar = (f: File, n: number, o: { escala?: number; ancho?: number; calidad?: number; vigente?: () => boolean }): Promise<{ blob: Blob; w: number; h: number } | null> => enFila(async () => {
+interface AlDibujar { escala?: number; ancho?: number; vigente?: () => boolean }
+/** hk10 · Dibuja una página (desde 1) y le entrega el lienzo a `usar`; al salir lo suelta. `escala`: 1 es un píxel por punto; `ancho` la calcula sola. */
+export const enLienzo = <T,>(f: File, n: number, o: AlDibujar, usar: (c: HTMLCanvasElement) => T | Promise<T>): Promise<T | null> => enFila(async () => {
   if (o.vigente && !o.vigente()) return null;
   const { doc } = await abrirPdf(f), p = await doc.getPage(n);
   const uno = p.getViewport({ scale: 1 });
@@ -91,6 +92,9 @@ export const dibujar = (f: File, n: number, o: { escala?: number; ancho?: number
     x.fillStyle = "#fff";
     x.fillRect(0, 0, c.width, c.height);
     await p.render({ canvasContext: x, canvas: c, viewport: v }).promise;
-    return { blob: await aBlob(c, "image/jpeg", o.calidad ?? 0.9), w: c.width, h: c.height };
+    return await usar(c);
   } finally { soltarLienzo(c); p.cleanup(); }
 });
+/** Una página como JPG. */
+export const dibujar = (f: File, n: number, o: AlDibujar & { calidad?: number }): Promise<{ blob: Blob; w: number; h: number } | null> =>
+  enLienzo(f, n, o, async (c) => ({ blob: await aBlob(c, "image/jpeg", o.calidad ?? 0.9), w: c.width, h: c.height }));

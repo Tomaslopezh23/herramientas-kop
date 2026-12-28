@@ -150,7 +150,7 @@ var enFila = (f) => {
   cola = p.catch(() => void 0);
   return p;
 };
-var dibujar = (f, n, o) => enFila(async () => {
+var enLienzo = (f, n, o, usar) => enFila(async () => {
   if (o.vigente && !o.vigente()) return null;
   const { doc } = await abrirPdf(f), p = await doc.getPage(n);
   const uno = p.getViewport({ scale: 1 });
@@ -163,12 +163,13 @@ var dibujar = (f, n, o) => enFila(async () => {
     x.fillStyle = "#fff";
     x.fillRect(0, 0, c.width, c.height);
     await p.render({ canvasContext: x, canvas: c, viewport: v }).promise;
-    return { blob: await aBlob(c, "image/jpeg", o.calidad ?? 0.9), w: c.width, h: c.height };
+    return await usar(c);
   } finally {
     soltarLienzo(c);
     p.cleanup();
   }
 });
+var dibujar = (f, n, o) => enLienzo(f, n, o, async (c) => ({ blob: await aBlob(c, "image/jpeg", o.calidad ?? 0.9), w: c.width, h: c.height }));
 
 // src/lib/kop/pdf-a-jpg/motor.ts
 var PPP = 200;
