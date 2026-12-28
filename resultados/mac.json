@@ -1,10 +1,10 @@
 [
  {
-  "ruta": "/quitar-fondo-a-firma",
+  "ruta": "/en/remove-signature-background",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 5.7,
-  "texto": "No se pudo No se pudo con firma.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "s": 5.5,
+  "texto": "It didn't work Signature 10 KB to 20 KB Give me your signature and I'll give it back as a JPG at the exact file size the form asks for. Split PDF by Size Give me a heavy PDF and I'll give it back in parts of 5 MB at most, or whatever size you ask for. Split PD",
   "sale": [],
   "errores": [],
   "sobra": -8,
@@ -12,178 +12,11 @@
   "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
  },
  {
-  "ruta": "/firma-10-a-20-kb",
+  "ruta": "/en/scan-qr-code-from-image",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 4.0,
-  "texto": "No se pudo No se pudo con firma.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/dividir-pdf-por-tamano",
-  "mete": "ok 1",
-  "sobra_antes": -8,
-  "fin": "listo",
-  "s": 9.5,
-  "texto": "Pásasela a alguien que envía documentos Verificado por Kop Tus 3 partes están listas pesado10-parte-01.pdf Páginas 1 a 6 · 4,1 MB Descargar pesado10-parte-02.pdf Páginas 7 a 11 · 4,2 MB Descargar pesado10-parte-03.pdf Página 12 · 1,4 MB Descargar Descargar las",
-  "sale": [
-   [
-    "pesado10-parte-01.pdf",
-    "PDF 6 paginas, 4102 KB, autor None"
-   ],
-   [
-    "pesado10-parte-02.pdf",
-    "PDF 5 paginas, 4180 KB, autor None"
-   ],
-   [
-    "pesado10-parte-03.pdf",
-    "PDF 1 paginas, 1410 KB, autor None"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/dividir-pdf",
-  "mete": "ok 1",
-  "sobra_antes": -8,
-  "fin": "listo",
-  "s": 8.5,
-  "texto": "Pásasela a alguien que envía documentos Verificado por Kop Tus PDF están listos pesado10-parte-01.pdf 1 página · 292 kB Descargar el PDF Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "pesado10-parte-01.pdf",
-    "PDF 1 paginas, 291 KB, autor None"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/separar-paginas-dobles-pdf",
-  "mete": "ok 1",
-  "sobra_antes": -8,
-  "fin": "listo",
-  "s": 56.4,
-  "texto": "Pásasela a alguien que escanea libros Verificado por Kop Tu PDF está listo libro-separado.pdf 9 páginas · 1,3 MB Descargar el PDF Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "libro-separado.pdf",
-    "PDF 9 paginas, 1252 KB, autor anonymous"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/separar-paginas-dobles-pdf-foto",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 19.0,
-  "texto": "Ninguna hoja se va a cortar. No se pudo con doble.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/imprimir-imagen-tamano-exacto",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.2,
-  "texto": "No se pudo No se pudo con f1.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/varias-fotos-3x4-en-una-hoja",
-  "mete": "ok 2",
-  "fin": "listo",
-  "s": 4.1,
-  "texto": "No se pudo 2 fotos no se pudieron abrir. Empezar de nuevo",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/imprimir-imagen-en-varias-hojas",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.1,
-  "texto": "No se pudo No se pudo con grande.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/etiqueta-de-envio-a-10x15",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.0,
-  "texto": "No se pudo No se pudo con guia.pdf: no es un PDF o está dañado: pide que te lo manden de nuevo. Empezar de nuevo",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/extraer-imagenes-de-powerpoint",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.9,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tus imágenes están listas 3 imágenes Quitar todas Diapositivas 1, 2 Diapositiva 2 Diapositiva 3 Descargar las 3 Empezar de nuevo",
-  "sale": [
-   [
-    "charla-diapositiva-01-01.jpg",
-    "JPEG 1600x2000, 743 KB, exif 0"
-   ],
-   [
-    "charla-diapositiva-02-02.jpg",
-    "JPEG 1600x1200, 511 KB, exif 0"
-   ],
-   [
-    "charla-diapositiva-03-03.png",
-    "PNG 300x200, 1 KB, exif 0"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/extraer-imagenes-de-un-gif",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.0,
-  "texto": "No se pudo No se pudo con anima.gif: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/leer-qr-de-una-imagen",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.9,
-  "texto": "No encontramos el QR No se pudo con captura.png: es demasiado grande para este dispositivo: prueba en un computador. Leer otro",
+  "s": 4.6,
+  "texto": "We couldn't find the QR code Couldn't process {captura.png}: {it's too large for this device: try it on a computer}. Read another",
   "copia": [],
   "errores": [],
   "sobra": -8,
@@ -191,31 +24,16 @@
   "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
  },
  {
-  "ruta": "/leer-qr-de-una-imagen-dos",
+  "ruta": "/pt/cortar-audio",
   "mete": "ok 1",
+  "sobra_antes": -8,
   "fin": "listo",
-  "s": 5.6,
-  "texto": "No encontramos el QR No se pudo con dosqr.png: es demasiado grande para este dispositivo: prueba en un computador. Leer otro",
-  "copia": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/abrir-winmail-dat",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.0,
-  "texto": "Pásasela a alguien que la necesite Esto venía adentro PDF contrato.pdf 3 kB Descargar JPG foto.jpg 50 kB Descargar Descargar los 2 Ver el mensaje Abrir otro",
+  "s": 8.9,
+  "texto": "Passe para quem precisar Verificado por Kop Seu áudio está pronto nota-recorte.mp3 0:12 · 290 kB Baixar o MP3 Mudar algo Começar de novo",
   "sale": [
    [
-    "contrato.pdf",
-    "PDF 3 paginas, 3 KB, autor anonymous"
-   ],
-   [
-    "foto.jpg",
-    "JPEG 1124x1124, 49 KB, exif 0"
+    "nota-recorte.mp3",
+    "MP3 12.0 s"
    ]
   ],
   "errores": [],
@@ -223,12 +41,12 @@
   "ok": true
  },
  {
-  "ruta": "/csv-a-excel",
+  "ruta": "/en/csv-to-excel",
   "mete": "ok 1",
   "sobra_antes": -8,
   "fin": "listo",
-  "s": 8.1,
-  "texto": "Pásasela a alguien que usa Excel Verificado por Kop Tu Excel está listo 3 filas y 4 columnas · 17 kB Descargar el Excel Cambiar algo Empezar de nuevo",
+  "s": 7.7,
+  "texto": "Pass it on to someone who uses Excel Verified by Kop Your Excel file is ready 3 rows and 4 columns · 17 kB Download the Excel file Change something Start over",
   "sale": [
    [
     "punto.xlsx",
@@ -240,16 +58,16 @@
   "ok": true
  },
  {
-  "ruta": "/quitar-fondo-negro-pdf",
+  "ruta": "/pt/dividir-pdf",
   "mete": "ok 1",
   "sobra_antes": -8,
   "fin": "listo",
-  "s": 7.2,
-  "texto": "Pásasela a alguien que imprime apuntes Tu PDF está listo 1 página cambiada Descargar el PDF Cambiar algo Empezar de nuevo",
+  "s": 8.9,
+  "texto": "Mande para alguém que envia documentos Verificado por Kop Seus PDFs estão prontos pesado10-parte-01.pdf 1 página · 292 kB Baixar o PDF Mudar algo Começar de novo",
   "sale": [
    [
-    "oscuro-fondo-blanco.pdf",
-    "PDF 3 paginas, 641 KB, autor anonymous"
+    "pesado10-parte-01.pdf",
+    "PDF 1 paginas, 291 KB, autor None"
    ]
   ],
   "errores": [],
@@ -257,11 +75,11 @@
   "ok": true
  },
  {
-  "ruta": "/cambiar-tamano-de-foto",
-  "mete": "ok 2",
+  "ruta": "/en/passport-photos-on-4x6-sheet",
+  "mete": "ok 1",
   "fin": "listo",
-  "s": 4.0,
-  "texto": "No se pudo 2 fotos no se pudieron abrir. Empezar de nuevo",
+  "s": 4.1,
+  "texto": "It didn't work Couldn't process {f1.jpg}: {it's too large for this device: try it on a computer}. Start over",
   "sale": [],
   "errores": [],
   "sobra": -8,
@@ -269,11 +87,11 @@
   "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
  },
  {
-  "ruta": "/cambiar-tamano-de-foto-doce",
-  "mete": "ok 12",
+  "ruta": "/pt/etiqueta-de-envio-10x15",
+  "mete": "ok 1",
   "fin": "listo",
-  "s": 4.5,
-  "texto": "No se pudo 12 fotos no se pudieron abrir. Empezar de nuevo",
+  "s": 3.9,
+  "texto": "Não foi possível Não deu certo com {guia.pdf}: {não é um PDF ou está danificado: peça para te enviarem de novo}. Começar de novo",
   "sale": [],
   "errores": [],
   "sobra": -8,
@@ -281,120 +99,15 @@
   "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
  },
  {
-  "ruta": "/recortar-audio",
-  "mete": "ok 1",
-  "sobra_antes": -8,
-  "fin": "listo",
-  "s": 8.6,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Descargar el MP3 Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "nota-recorte.mp3",
-    "MP3 12.0 s"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/recortar-audio-m4a",
-  "mete": "ok 1",
-  "sobra_antes": -8,
-  "fin": "listo",
-  "s": 8.7,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Descargar el MP3 Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "nota-recorte.mp3",
-    "MP3 12.0 s"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/recortar-audio-mp3",
-  "mete": "ok 1",
-  "sobra_antes": -8,
-  "fin": "listo",
-  "s": 8.4,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 289 kB Descargar el MP3 Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "nota-recorte.mp3",
-    "MP3 12.0 s"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/recortar-audio-wav",
-  "mete": "ok 1",
-  "sobra_antes": -8,
-  "fin": "listo",
-  "s": 8.1,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Descargar el MP3 Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "nota-recorte.mp3",
-    "MP3 12.0 s"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/recortar-audio-larga",
-  "mete": "ok 1",
-  "sobra_antes": -8,
-  "fin": "listo",
-  "s": 24.6,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo larga-recorte.mp3 10:00 · 14,4 MB Descargar el MP3 Cambiar algo Empezar de nuevo",
-  "sale": [
-   [
-    "larga-recorte.mp3",
-    "mp3 14402 KB, empieza b'\\xff\\xfb\\xb0\\xc4\\x00'"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/opus-a-mp3",
+  "ruta": "/firma-10-a-20-kb",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 5.2,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
-  "sale": [
-   [
-    "a.mp3",
-    "MP3 6.1 s"
-   ]
-  ],
+  "s": 3.8,
+  "texto": "No se pudo Firma sin fondo Dame la foto de tu firma en papel y te la doy sin fondo, lista para Word. Dividir PDF por tamaño Dame un PDF pesado y te lo doy en partes de máximo 5 MB, o del tamaño que pidas. Dividir PDF Dame un PDF y dime qué páginas quieres, y t",
+  "sale": [],
   "errores": [],
   "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/m4a-a-mp3",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.7,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
-  "sale": [
-   [
-    "a.mp3",
-    "MP3 6.1 s"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
  }
 ]
