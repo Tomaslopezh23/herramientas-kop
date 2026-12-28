@@ -1,45 +1,169 @@
 [
-{
-"ruta": "/webp-a-jpg",
-"f": [
-"t.webp"
-]
-},
-{
-"ruta": "/quitar-ia",
-"f": [
-"gps.jpg"
-]
-},
-{
-"ruta": "/recortar-foto-en-circulo",
-"f": [
-"alta.jpg"
-]
-},
-{
-"ruta": "/poner-precio-a-fotos",
-"f": [
-"f1.jpg"
-],
-"llenar": 1
-},
-{
-"ruta": "/reducir-pdf-a-1-mb",
-"f": [
-"pesado.pdf"
-]
-},
-{
-"ruta": "/en/crop-image-to-circle",
-"f": [
-"alta.jpg"
-]
-},
-{
-"ruta": "/pt/carrossel-continuo-instagram",
-"f": [
-"ancha.jpg"
-]
-}
+ {
+  "ruta": "/quitar-fondo-a-firma",
+  "f": [
+   "firma.jpg"
+  ]
+ },
+ {
+  "ruta": "/firma-10-a-20-kb",
+  "f": [
+   "firma.jpg"
+  ]
+ },
+ {
+  "ruta": "/dividir-pdf-por-tamano",
+  "f": [
+   "pesado10.pdf"
+  ]
+ },
+ {
+  "ruta": "/dividir-pdf",
+  "f": [
+   "pesado10.pdf"
+  ]
+ },
+ {
+  "ruta": "/separar-paginas-dobles-pdf",
+  "f": [
+   "libro.pdf"
+  ]
+ },
+ {
+  "ruta": "/separar-paginas-dobles-pdf",
+  "f": [
+   "doble.jpg"
+  ],
+  "n": "-foto"
+ },
+ {
+  "ruta": "/imprimir-imagen-tamano-exacto",
+  "f": [
+   "f1.jpg"
+  ]
+ },
+ {
+  "ruta": "/varias-fotos-3x4-en-una-hoja",
+  "f": [
+   "f1.jpg",
+   "f2.jpg"
+  ]
+ },
+ {
+  "ruta": "/imprimir-imagen-en-varias-hojas",
+  "f": [
+   "grande.jpg"
+  ]
+ },
+ {
+  "ruta": "/etiqueta-de-envio-a-10x15",
+  "f": [
+   "guia.pdf"
+  ]
+ },
+ {
+  "ruta": "/extraer-imagenes-de-powerpoint",
+  "f": [
+   "charla.pptx"
+  ]
+ },
+ {
+  "ruta": "/extraer-imagenes-de-un-gif",
+  "f": [
+   "anima.gif"
+  ]
+ },
+ {
+  "ruta": "/leer-qr-de-una-imagen",
+  "f": [
+   "captura.png"
+  ],
+  "copiar": 1
+ },
+ {
+  "ruta": "/leer-qr-de-una-imagen",
+  "f": [
+   "dosqr.png"
+  ],
+  "copiar": 1,
+  "n": "-dos"
+ },
+ {
+  "ruta": "/abrir-winmail-dat",
+  "f": [
+   "winmail.dat"
+  ]
+ },
+ {
+  "ruta": "/csv-a-excel",
+  "f": [
+   "punto.csv"
+  ]
+ },
+ {
+  "ruta": "/quitar-fondo-negro-pdf",
+  "f": [
+   "oscuro.pdf"
+  ]
+ },
+ {
+  "ruta": "/cambiar-tamano-de-foto",
+  "f": [
+   "f1.jpg",
+   "f2.jpg"
+  ]
+ },
+ {
+  "ruta": "/cambiar-tamano-de-foto",
+  "grandes": 12,
+  "n": "-doce",
+  "espera": 150
+ },
+ {
+  "ruta": "/recortar-audio",
+  "f": [
+   "nota.ogg"
+  ]
+ },
+ {
+  "ruta": "/recortar-audio",
+  "f": [
+   "nota.m4a"
+  ],
+  "n": "-m4a"
+ },
+ {
+  "ruta": "/recortar-audio",
+  "f": [
+   "nota.mp3"
+  ],
+  "n": "-mp3"
+ },
+ {
+  "ruta": "/recortar-audio",
+  "f": [
+   "nota.wav"
+  ],
+  "n": "-wav"
+ },
+ {
+  "ruta": "/recortar-audio",
+  "f": [
+   "larga.opus"
+  ],
+  "n": "-larga",
+  "espera": 170
+ },
+ {
+  "ruta": "/opus-a-mp3",
+  "f": [
+   "a.opus"
+  ]
+ },
+ {
+  "ruta": "/m4a-a-mp3",
+  "f": [
+   "a.m4a"
+  ]
+ }
 ]

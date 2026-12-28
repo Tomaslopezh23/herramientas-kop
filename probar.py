@@ -22,7 +22,7 @@ const d=new DataTransfer();F.forEach(f=>d.items.add(f));i.files=d.files;i.dispat
 LLENAR = """const p=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;[...document.querySelectorAll('.fase.preparar .campo')].slice(0,2).forEach((c,i)=>{p.call(c,['Camisa azul','$45.000'][i]);c.dispatchEvent(new Event('input',{bubbles:true}))})"""
 PEGAR = """const d=new DataTransfer();d.setData('text/plain',arguments[0]);const e=new ClipboardEvent('paste',{bubbles:true,cancelable:true});Object.defineProperty(e,'clipboardData',{value:d});document.dispatchEvent(e)"""
 SACAR = """const fin=arguments[0];(async()=>{const o=[];for(const f of window.__s){const h=f.size>9e6?f.slice(0,64):f;const u=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(h)});o.push([f.name,f.size,u])}fin(o)})().catch(e=>fin(String(e)))"""
-TIPO = {'jpg': 'image/jpeg', 'jfif': 'image/jpeg', 'png': 'image/png', 'webp': 'image/webp', 'avif': 'image/avif', 'heic': 'image/heic', 'svg': 'image/svg+xml', 'pdf': 'application/pdf', 'mp4': 'video/mp4', 'm4a': 'audio/x-m4a', 'ogg': 'audio/ogg', 'opus': 'audio/ogg'}
+TIPO = {'jpg': 'image/jpeg', 'jfif': 'image/jpeg', 'png': 'image/png', 'webp': 'image/webp', 'avif': 'image/avif', 'heic': 'image/heic', 'svg': 'image/svg+xml', 'pdf': 'application/pdf', 'mp4': 'video/mp4', 'm4a': 'audio/x-m4a', 'ogg': 'audio/ogg', 'opus': 'audio/ogg', 'mp3': 'audio/mpeg', 'wav': 'audio/wav', 'gif': 'image/gif', 'csv': 'text/csv', 'dat': 'application/ms-tnef'}
 def comprobar(n, tam, b):
     d = base64.b64decode(b); e = n.rsplit('.', 1)[-1].lower()
     if tam > len(d): return f'{e} {tam // 1000} KB, empieza {d[:5]!r}'
@@ -63,7 +63,7 @@ def una(nav, x):
         nav.save_screenshot(f"resultados/{cual}/{x['ruta'].strip('/').replace('/', '-')}.png"); r['ok'] = bool(c and c[0].strip() and r['sobra'] <= 1); return r
     fin = time.time() + x.get('espera', 60); prep = False
     while time.time() < fin:
-        e = J("const q=s=>document.querySelector(s);return q('.fase.listo')?'listo':q('.qia .etapa .aviso.error, .qia .etapa .error')?'error':q('.fase.preparar .btn:not(:disabled)')?'preparar':''")
+        e = J("const q=s=>document.querySelector(s);const h=q('.fase.preparar label.hoja-pdf input, .fase.preparar button.hoja-pdf');if(q('.fase.preparar .btn:disabled')&&!q('.fase.preparar .btn:not(:disabled)')&&h&&!window.__m){window.__m=1;h.click()}return q('.fase.listo')?'listo':q('.qia .etapa .aviso.error, .qia .etapa .error')?'error':q('.fase.preparar .btn:not(:disabled)')?'preparar':''")
         if e in ('listo', 'error'): break
         if e == 'preparar' and not prep:
             time.sleep(2)
@@ -79,7 +79,9 @@ def una(nav, x):
             if not J("const b=document.querySelector('.duelo button');b&&b.click();return !!b"): break
             time.sleep(.4)
         time.sleep(1); r['texto'] = ' '.join(J("return document.querySelector('.qia .etapa').innerText").split())[:260]
-    if e == 'listo' and not x.get('sin_archivo'):
+    if e == 'listo' and x.get('copiar'):
+        J("(document.querySelector('.qia .etapa .btn')||{click(){}}).click()"); time.sleep(1); r['copia'] = J('return window.__c')
+    if e == 'listo' and not x.get('sin_archivo') and not x.get('copiar'):
         J("(document.querySelector('.fase.listo .btn')||{click(){}}).click()")
         for _ in range(20):
             if J('return window.__s.length'): break
@@ -88,7 +90,7 @@ def una(nav, x):
         r['sale'] = [[n, comprobar(n, t, b)] for n, t, b in o] if isinstance(o, list) else o
     r['errores'] = J('return window.__err'); r['sobra'] = J('return document.documentElement.scrollWidth-innerWidth')
     nav.save_screenshot(f"resultados/{cual}/{x['ruta'].strip('/').replace('/', '-')}{x.get('n', '')}.png")
-    r['ok'] = bool(e == 'listo' and (x.get('sin_archivo') or r.get('sale')) and r['sobra'] <= 1 and r.get('sobra_antes', 0) <= 1 and 'NO ABRE' not in str(r.get('sale')))
+    r['ok'] = bool(e == 'listo' and (x.get('sin_archivo') or r.get('sale') or r.get('copia')) and r['sobra'] <= 1 and r.get('sobra_antes', 0) <= 1 and 'NO ABRE' not in str(r.get('sale')))
     return r
 def insistir():
     for i in range(4):
