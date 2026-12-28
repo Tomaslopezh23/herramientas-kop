@@ -1,14 +1,14 @@
 [
  {
-  "ruta": "/webp-a-jpg",
+  "ruta": "/quitar-fondo-a-firma",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 10.5,
-  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu imagen está lista Antes 26 kB · Ahora 225 kB Guardar Convertir otra",
+  "s": 13.1,
+  "texto": "Pásasela a alguien que firma documentos Verificado por Kop Tu firma está lista Firma Color de la tinta Original Negra Azul Limpieza 60 % Más trazos Más limpia Guardar la firma Empezar de nuevo",
   "sale": [
    [
-    "t.jpg",
-    "JPEG 1600x1200, 225 KB, exif 1"
+    "firma-sin-fondo.png",
+    "PNG 1028x459, 120 KB, exif 1"
    ]
   ],
   "errores": [],
@@ -16,32 +16,16 @@
   "ok": true
  },
  {
-  "ruta": "/quitar-ia",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 12.1,
-  "texto": "Pásasela a alguien antes de que sea tarde Verificado por Kop Tu foto está lista Kop quitó: EXIF y GPS Guardar en la galería Probado en Instagram: limpia, la foto salió sin la etiqueta. Instagram puede cambiar sus métodos. Ver la prueba Ver lo que quitó Kop Lim",
-  "sale": [
-   [
-    "gps.jpg",
-    "JPEG 1600x1200, 126 KB, exif 0"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/recortar-foto-en-circulo",
+  "ruta": "/firma-10-a-20-kb",
   "mete": "ok 1",
   "sobra_antes": 0,
   "fin": "listo",
-  "s": 12.8,
-  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tu foto está lista Guardar la cuadrada Guardar el círculo sin fondo (PNG) La cuadrada es la que se sube como perfil. La redonda sirve para diseños y firmas. Letras para copiar y pegar Escribe algo y te lo do",
+  "s": 11.2,
+  "texto": "Pásasela a alguien que firma documentos Verificado por Kop Tu firma está lista 19,8 KB 968 × 645 píxeles · Pediste entre 10 y 20 KB Guardar la firma Cambiar algo Empezar de nuevo",
   "sale": [
    [
-    "alta-perfil.jpg",
-    "JPEG 1080x1080, 231 KB, exif 1"
+    "firma-firma.jpg",
+    "JPEG 968x645, 19 KB, exif 1"
    ]
   ],
   "errores": [],
@@ -49,83 +33,513 @@
   "ok": true
  },
  {
-  "ruta": "/poner-precio-a-fotos",
+  "ruta": "/dividir-pdf-por-tamano",
   "mete": "ok 1",
   "sobra_antes": 0,
   "fin": "listo",
-  "s": 12.8,
-  "texto": "Pásasela a alguien que vende Verificado por Kop Tus piezas están listas Guardar la pieza Corregir algo Empezar de nuevo",
+  "s": 13.6,
+  "texto": "Pásasela a alguien que envía documentos Verificado por Kop Tus 3 partes están listas pesado10-parte-01.pdf Páginas 1 a 6 · 4,1 MB Guardar pesado10-parte-02.pdf Páginas 7 a 11 · 4,2 MB Guardar pesado10-parte-03.pdf Página 12 · 1,4 MB Guardar Guardar las 3 parte",
   "sale": [
    [
-    "Camisa azul-publicacion.jpg",
-    "JPEG 1080x1350, 366 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/reducir-pdf-a-1-mb",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 17.9,
-  "texto": "Pásasela a alguien que hace trámites Verificado por Kop Tu PDF está listo 9,6 MB 535 kB Guardar el archivo Cambiar el límite Empezar de nuevo",
-  "sale": [
-   [
-    "pesado-ligero.pdf",
-    "PDF 5 paginas, 534 KB, autor anonymous"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/en/crop-image-to-circle",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 11.8,
-  "texto": "Send it to someone who posts photos Verified by Kop Your photo is ready Save the square one Save the circle with no background (PNG) The square one is what you upload as your profile photo. The round one is for designs and signatures. Change something Start ov",
-  "sale": [
-   [
-    "alta-perfil.jpg",
-    "JPEG 1080x1080, 231 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/pt/carrossel-continuo-instagram",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 11.3,
-  "texto": "Mande para alguém que envia fotos Verificado por Kop +2 Seus 5 slides estão prontos Envie na ordem, do 01 ao 05. Salvar os 5 slides Letras para copiar e colar Escreva algo e a gente te dá em 26 estilos para copiar e colar. Espaços para Instagram Manda seu text",
-  "sale": [
-   [
-    "ancha-01.jpg",
-    "JPEG 1080x1350, 441 KB, exif 1"
+    "pesado10-parte-01.pdf",
+    "PDF 6 paginas, 4102 KB, autor None"
    ],
    [
-    "ancha-02.jpg",
-    "JPEG 1080x1350, 452 KB, exif 1"
+    "pesado10-parte-02.pdf",
+    "PDF 5 paginas, 4180 KB, autor None"
    ],
    [
-    "ancha-03.jpg",
-    "JPEG 1080x1350, 477 KB, exif 1"
+    "pesado10-parte-03.pdf",
+    "PDF 1 paginas, 1410 KB, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/dividir-pdf",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 12.3,
+  "texto": "Pásasela a alguien que envía documentos Verificado por Kop Tus PDF están listos pesado10-parte-01.pdf 1 página · 292 kB Guardar el PDF Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "pesado10-parte-01.pdf",
+    "PDF 1 paginas, 291 KB, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/separar-paginas-dobles-pdf",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 12.5,
+  "texto": "Pásasela a alguien que escanea libros Verificado por Kop Tu PDF está listo libro-separado.pdf 9 páginas · 1,3 MB Guardar el PDF Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "libro-separado.pdf",
+    "PDF 9 paginas, 1252 KB, autor anonymous"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/separar-paginas-dobles-pdf-foto",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 11.2,
+  "texto": "Pásasela a alguien que escanea libros Verificado por Kop Tu PDF está listo doble-separado.pdf 2 páginas · 251 kB Guardar el PDF Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "doble-separado.pdf",
+    "PDF 2 paginas, 251 KB, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/imprimir-imagen-tamano-exacto",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 10.9,
+  "texto": "Pásasela a alguien que imprime en casa Verificado por Kop Tu hoja está lista Sale 1 hoja Guardar el PDF Al imprimir, elige «Tamaño real». Después mide la línea de 5 cm del pie: si mide 5, salió bien. Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "f1-para-imprimir.pdf",
+    "PDF 1 paginas, 360 KB, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/varias-fotos-3x4-en-una-hoja",
+  "mete": "ok 2",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 11.6,
+  "texto": "Pásasela a alguien que imprime en casa Verificado por Kop Tu hoja está lista Sale 1 hoja Guardar el PDF Al imprimir, elige «Tamaño real». Después mide la línea de 5 cm del pie: si mide 5, salió bien. Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "f1-para-imprimir.pdf",
+    "PDF 1 paginas, 426 KB, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/imprimir-imagen-en-varias-hojas",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 11.2,
+  "texto": "Pásasela a alguien que imprime en casa Verificado por Kop Tu cartel está listo Salen 2 hojas Guardar el PDF Al imprimir, elige «Tamaño real». Corta por las marcas y pega cada hoja sobre la vecina. Empieza por A1. Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "grande-cartel.pdf",
+    "PDF 2 paginas, 1921 KB, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/etiqueta-de-envio-a-10x15",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 10.9,
+  "texto": "Pásasela a alguien que hace envíos Verificado por Kop Tus etiquetas están listas 4 etiquetas Guardar el PDF Al imprimir, elige «Tamaño real». Imprime una y léela con el celular antes de sacar el resto. Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "guia-etiqueta.pdf",
+    "PDF 4 paginas, 6 KB, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/extraer-imagenes-de-powerpoint",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 8.1,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tus imágenes están listas 3 imágenes Quitar todas Diapositivas 1, 2 Diapositiva 2 Diapositiva 3 Guardar las 3 Empezar de nuevo",
+  "sale": [
+   [
+    "charla-diapositiva-01-01.jpg",
+    "JPEG 1600x2000, 743 KB, exif 0"
    ],
    [
-    "ancha-04.jpg",
-    "JPEG 1080x1350, 432 KB, exif 1"
+    "charla-diapositiva-02-02.jpg",
+    "JPEG 1600x1200, 511 KB, exif 0"
    ],
    [
-    "ancha-05.jpg",
-    "JPEG 1080x1350, 448 KB, exif 1"
+    "charla-diapositiva-03-03.png",
+    "PNG 300x200, 1 KB, exif 0"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/extraer-imagenes-de-un-gif",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 11.0,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop +11 Tus 14 cuadros están listos Guardar los 14 Cambiar algo Uno por uno Empezar de nuevo",
+  "sale": [
+   [
+    "anima-01.png",
+    "PNG 320x240, 3 KB, exif 1"
+   ],
+   [
+    "anima-02.png",
+    "PNG 320x240, 3 KB, exif 1"
+   ],
+   [
+    "anima-03.png",
+    "PNG 320x240, 3 KB, exif 1"
+   ],
+   [
+    "anima-04.png",
+    "PNG 320x240, 3 KB, exif 1"
+   ],
+   [
+    "anima-05.png",
+    "PNG 320x240, 3 KB, exif 1"
+   ],
+   [
+    "anima-06.png",
+    "PNG 320x240, 4 KB, exif 1"
+   ],
+   [
+    "anima-07.png",
+    "PNG 320x240, 3 KB, exif 1"
+   ],
+   [
+    "anima-08.png",
+    "PNG 320x240, 4 KB, exif 1"
+   ],
+   [
+    "anima-09.png",
+    "PNG 320x240, 4 KB, exif 1"
+   ],
+   [
+    "anima-10.png",
+    "PNG 320x240, 4 KB, exif 1"
+   ],
+   [
+    "anima-11.png",
+    "PNG 320x240, 3 KB, exif 1"
+   ],
+   [
+    "anima-12.png",
+    "PNG 320x240, 3 KB, exif 1"
+   ],
+   [
+    "anima-13.png",
+    "PNG 320x240, 4 KB, exif 1"
+   ],
+   [
+    "anima-14.png",
+    "PNG 320x240, 3 KB, exif 1"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/leer-qr-de-una-imagen",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 6.1,
+  "texto": "Pásasela a alguien que la necesite Esto dice tu QR Enlace Lleva a koptiva.com La dirección completa: https://koptiva.com/quitar-ia?de=qr Ábrelo solo si reconoces ese nombre. Copiar el enlace Abrir koptiva.com Leer otro",
+  "copia": [
+   "https://koptiva.com/quitar-ia?de=qr"
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/leer-qr-de-una-imagen-dos",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 6.1,
+  "texto": "Pásasela a alguien que la necesite Esto dicen tus códigos 12 Los números están sobre la imagen. 1 Wifi Red Cafe;Luna Clave clave-inventada Copiar la clave Copiar la red 2 Pago Comercio TIENDA LUNA Ciudad PEREIRA Valor 25000 Para pagar, abre la app de tu banco ",
+  "copia": [],
+  "errores": [],
+  "sobra": 0,
+  "ok": false
+ },
+ {
+  "ruta": "/abrir-winmail-dat",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.5,
+  "texto": "Pásasela a alguien que la necesite Esto venía adentro PDF contrato.pdf 3 kB Guardar JPG foto.jpg 50 kB Guardar Guardar los 2 Ver el mensaje Abrir otro",
+  "sale": [
+   [
+    "contrato.pdf",
+    "PDF 3 paginas, 3 KB, autor anonymous"
+   ],
+   [
+    "foto.jpg",
+    "JPEG 1124x1124, 49 KB, exif 0"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/csv-a-excel",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 10.2,
+  "texto": "Pásasela a alguien que usa Excel Verificado por Kop Tu Excel está listo 3 filas y 4 columnas · 17 kB Guardar el Excel Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "punto.xlsx",
+    "Excel A1:D3, autor openpyxl"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-fondo-negro-pdf",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 11.2,
+  "texto": "Pásasela a alguien que imprime apuntes Verificado por Kop Tu PDF está listo 2 páginas cambiadas Guardar el PDF Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "oscuro-fondo-blanco.pdf",
+    "PDF 3 paginas, 642 KB, autor anonymous"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/cambiar-tamano-de-foto",
+  "mete": "ok 2",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 10.9,
+  "texto": "Pásasela a alguien que sube fotos Verificado por Kop Tus 2 fotos están listas Guardar las 2 Cambiar algo Una por una Empezar de nuevo",
+  "sale": [
+   [
+    "f1-1080x1350.jpg",
+    "JPEG 1080x1350, 449 KB, exif 1"
+   ],
+   [
+    "f2-1080x810.jpg",
+    "JPEG 1080x810, 308 KB, exif 1"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/cambiar-tamano-de-foto-doce",
+  "mete": "ok 12",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 21.4,
+  "texto": "Pásasela a alguien que sube fotos Verificado por Kop +9 Tus 12 fotos están listas Guardar las 12 Cambiar algo Una por una Empezar de nuevo",
+  "sale": [
+   [
+    "IMG_1000-1080x810.jpg",
+    "JPEG 1080x810, 191 KB, exif 1"
+   ],
+   [
+    "IMG_1001-1080x810.jpg",
+    "JPEG 1080x810, 198 KB, exif 1"
+   ],
+   [
+    "IMG_1002-1080x810.jpg",
+    "JPEG 1080x810, 190 KB, exif 1"
+   ],
+   [
+    "IMG_1003-1080x810.jpg",
+    "JPEG 1080x810, 187 KB, exif 1"
+   ],
+   [
+    "IMG_1004-1080x810.jpg",
+    "JPEG 1080x810, 193 KB, exif 1"
+   ],
+   [
+    "IMG_1005-1080x810.jpg",
+    "JPEG 1080x810, 191 KB, exif 1"
+   ],
+   [
+    "IMG_1006-1080x810.jpg",
+    "JPEG 1080x810, 193 KB, exif 1"
+   ],
+   [
+    "IMG_1007-1080x810.jpg",
+    "JPEG 1080x810, 194 KB, exif 1"
+   ],
+   [
+    "IMG_1008-1080x810.jpg",
+    "JPEG 1080x810, 194 KB, exif 1"
+   ],
+   [
+    "IMG_1009-1080x810.jpg",
+    "JPEG 1080x810, 200 KB, exif 1"
+   ],
+   [
+    "IMG_1010-1080x810.jpg",
+    "JPEG 1080x810, 196 KB, exif 1"
+   ],
+   [
+    "IMG_1011-1080x810.jpg",
+    "JPEG 1080x810, 193 KB, exif 1"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-audio",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 12.2,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 289 kB Guardar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "nota-recorte.mp3",
+    "MP3 12.0 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-audio-m4a",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 10.8,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Guardar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "nota-recorte.mp3",
+    "MP3 12.0 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-audio-mp3",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 10.1,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Guardar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "nota-recorte.mp3",
+    "MP3 12.0 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-audio-wav",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 10.0,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Guardar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "nota-recorte.mp3",
+    "MP3 12.0 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-audio-larga",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 17.5,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo larga-recorte.mp3 10:00 · 14,4 MB Guardar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "larga-recorte.mp3",
+    "mp3 14401 KB, empieza b'\\xff\\xfb\\xb4\\xc4\\x00'"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/opus-a-mp3",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 6.9,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 145 kB Guardar el MP3 Convertir otro",
+  "sale": [
+   [
+    "a.mp3",
+    "MP3 6.0 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/m4a-a-mp3",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 6.9,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 145 kB Guardar el MP3 Convertir otro",
+  "sale": [
+   [
+    "a.mp3",
+    "MP3 6.0 s"
    ]
   ],
   "errores": [],

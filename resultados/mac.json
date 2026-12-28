@@ -1,10 +1,10 @@
 [
  {
-  "ruta": "/webp-a-jpg",
+  "ruta": "/quitar-fondo-a-firma",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 4.7,
-  "texto": "No se pudo convertir No se pudo con t.webp: es demasiado grande para este dispositivo: prueba en un computador. Convertir otra",
+  "s": 5.7,
+  "texto": "No se pudo No se pudo con firma.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
   "sale": [],
   "errores": [],
   "sobra": -8,
@@ -12,15 +12,36 @@
   "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
  },
  {
-  "ruta": "/quitar-ia",
+  "ruta": "/firma-10-a-20-kb",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 5.6,
-  "texto": "Pásasela a alguien antes de que sea tarde Verificado por Kop Tu foto está lista Kop quitó: EXIF y GPS Descargar Probado en Instagram: limpia, la foto salió sin la etiqueta. Instagram puede cambiar sus métodos. Ver la prueba Ver lo que quitó Kop Limpiar otros a",
+  "s": 4.0,
+  "texto": "No se pudo No se pudo con firma.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/dividir-pdf-por-tamano",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 9.5,
+  "texto": "Pásasela a alguien que envía documentos Verificado por Kop Tus 3 partes están listas pesado10-parte-01.pdf Páginas 1 a 6 · 4,1 MB Descargar pesado10-parte-02.pdf Páginas 7 a 11 · 4,2 MB Descargar pesado10-parte-03.pdf Página 12 · 1,4 MB Descargar Descargar las",
   "sale": [
    [
-    "gps.jpg",
-    "JPEG 1600x1200, 126 KB, exif 0"
+    "pesado10-parte-01.pdf",
+    "PDF 6 paginas, 4102 KB, autor None"
+   ],
+   [
+    "pesado10-parte-02.pdf",
+    "PDF 5 paginas, 4180 KB, autor None"
+   ],
+   [
+    "pesado10-parte-03.pdf",
+    "PDF 1 paginas, 1410 KB, autor None"
    ]
   ],
   "errores": [],
@@ -28,36 +49,45 @@
   "ok": true
  },
  {
-  "ruta": "/recortar-foto-en-circulo",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.6,
-  "texto": "No se pudo No se pudo con alta.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/poner-precio-a-fotos",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.4,
-  "texto": "No se pudo Letras para copiar y pegar Escribe algo y te lo doy en 26 estilos para copiar y pegar. Espacios para Instagram Dame tu texto y te lo doy con los espacios que Instagram no borra. Ordenar hashtags Dame tus hashtags y te los doy limpios, sin repetidos ",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/reducir-pdf-a-1-mb",
+  "ruta": "/dividir-pdf",
   "mete": "ok 1",
   "sobra_antes": -8,
   "fin": "listo",
-  "s": 12.3,
-  "texto": "Pásasela a alguien que hace trámites No llegó a tu límite Convertir cada hoja en imagen Baja más, pero el texto ya no se podrá buscar ni copiar. 9,6 MB 9,6 MB Llegamos a 9,6 MB y tu límite es 1 MB. Casi todo es texto, o sus fotos ya venían comprimidas. Descarg",
+  "s": 8.5,
+  "texto": "Pásasela a alguien que envía documentos Verificado por Kop Tus PDF están listos pesado10-parte-01.pdf 1 página · 292 kB Descargar el PDF Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "pesado10-parte-01.pdf",
+    "PDF 1 paginas, 291 KB, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/separar-paginas-dobles-pdf",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 56.4,
+  "texto": "Pásasela a alguien que escanea libros Verificado por Kop Tu PDF está listo libro-separado.pdf 9 páginas · 1,3 MB Descargar el PDF Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "libro-separado.pdf",
+    "PDF 9 paginas, 1252 KB, autor anonymous"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/separar-paginas-dobles-pdf-foto",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 19.0,
+  "texto": "Ninguna hoja se va a cortar. No se pudo con doble.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
   "sale": [],
   "errores": [],
   "sobra": -8,
@@ -65,11 +95,11 @@
   "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
  },
  {
-  "ruta": "/en/crop-image-to-circle",
+  "ruta": "/imprimir-imagen-tamano-exacto",
   "mete": "ok 1",
   "fin": "listo",
-  "s": 20.4,
-  "texto": "It didn't work Fancy Text Copy and Paste Type something and I'll give it to you in 26 styles to copy and paste. Instagram Line Breaks Give me your text and I'll give it back with spaces Instagram won't remove. Hashtag Organizer Give me your hashtags and I'll g",
+  "s": 4.2,
+  "texto": "No se pudo No se pudo con f1.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
   "sale": [],
   "errores": [],
   "sobra": -8,
@@ -77,15 +107,294 @@
   "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
  },
  {
-  "ruta": "/pt/carrossel-continuo-instagram",
-  "mete": "ok 1",
+  "ruta": "/varias-fotos-3x4-en-una-hoja",
+  "mete": "ok 2",
   "fin": "listo",
-  "s": 4.3,
-  "texto": "Não foi possível Letras para copiar e colar Escreva algo e a gente te dá em 26 estilos para copiar e colar. Espaços para Instagram Manda seu texto e eu te devolvo com os espaços que o Instagram não apaga. Organizar hashtags Manda suas hashtags e a gente devolv",
+  "s": 4.1,
+  "texto": "No se pudo 2 fotos no se pudieron abrir. Empezar de nuevo",
   "sale": [],
   "errores": [],
   "sobra": -8,
   "ok": false,
   "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/imprimir-imagen-en-varias-hojas",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.1,
+  "texto": "No se pudo No se pudo con grande.jpg: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/etiqueta-de-envio-a-10x15",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.0,
+  "texto": "No se pudo No se pudo con guia.pdf: no es un PDF o está dañado: pide que te lo manden de nuevo. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/extraer-imagenes-de-powerpoint",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.9,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tus imágenes están listas 3 imágenes Quitar todas Diapositivas 1, 2 Diapositiva 2 Diapositiva 3 Descargar las 3 Empezar de nuevo",
+  "sale": [
+   [
+    "charla-diapositiva-01-01.jpg",
+    "JPEG 1600x2000, 743 KB, exif 0"
+   ],
+   [
+    "charla-diapositiva-02-02.jpg",
+    "JPEG 1600x1200, 511 KB, exif 0"
+   ],
+   [
+    "charla-diapositiva-03-03.png",
+    "PNG 300x200, 1 KB, exif 0"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/extraer-imagenes-de-un-gif",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.0,
+  "texto": "No se pudo No se pudo con anima.gif: es demasiado grande para este dispositivo: prueba en un computador. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/leer-qr-de-una-imagen",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.9,
+  "texto": "No encontramos el QR No se pudo con captura.png: es demasiado grande para este dispositivo: prueba en un computador. Leer otro",
+  "copia": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/leer-qr-de-una-imagen-dos",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.6,
+  "texto": "No encontramos el QR No se pudo con dosqr.png: es demasiado grande para este dispositivo: prueba en un computador. Leer otro",
+  "copia": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/abrir-winmail-dat",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.0,
+  "texto": "Pásasela a alguien que la necesite Esto venía adentro PDF contrato.pdf 3 kB Descargar JPG foto.jpg 50 kB Descargar Descargar los 2 Ver el mensaje Abrir otro",
+  "sale": [
+   [
+    "contrato.pdf",
+    "PDF 3 paginas, 3 KB, autor anonymous"
+   ],
+   [
+    "foto.jpg",
+    "JPEG 1124x1124, 49 KB, exif 0"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/csv-a-excel",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 8.1,
+  "texto": "Pásasela a alguien que usa Excel Verificado por Kop Tu Excel está listo 3 filas y 4 columnas · 17 kB Descargar el Excel Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "punto.xlsx",
+    "Excel A1:D3, autor openpyxl"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/quitar-fondo-negro-pdf",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 7.2,
+  "texto": "Pásasela a alguien que imprime apuntes Tu PDF está listo 1 página cambiada Descargar el PDF Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "oscuro-fondo-blanco.pdf",
+    "PDF 3 paginas, 641 KB, autor anonymous"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/cambiar-tamano-de-foto",
+  "mete": "ok 2",
+  "fin": "listo",
+  "s": 4.0,
+  "texto": "No se pudo 2 fotos no se pudieron abrir. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/cambiar-tamano-de-foto-doce",
+  "mete": "ok 12",
+  "fin": "listo",
+  "s": 4.5,
+  "texto": "No se pudo 12 fotos no se pudieron abrir. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
+  "ruta": "/recortar-audio",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 8.6,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Descargar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "nota-recorte.mp3",
+    "MP3 12.0 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-audio-m4a",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 8.7,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Descargar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "nota-recorte.mp3",
+    "MP3 12.0 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-audio-mp3",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 8.4,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 289 kB Descargar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "nota-recorte.mp3",
+    "MP3 12.0 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-audio-wav",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 8.1,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Descargar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "nota-recorte.mp3",
+    "MP3 12.0 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/recortar-audio-larga",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 24.6,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo larga-recorte.mp3 10:00 · 14,4 MB Descargar el MP3 Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "larga-recorte.mp3",
+    "mp3 14402 KB, empieza b'\\xff\\xfb\\xb0\\xc4\\x00'"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/opus-a-mp3",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 5.2,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
+  "sale": [
+   [
+    "a.mp3",
+    "MP3 6.1 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/m4a-a-mp3",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.7,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu MP3 está listo a.mp3 0:06 · 146 kB Descargar el MP3 Convertir otro",
+  "sale": [
+   [
+    "a.mp3",
+    "MP3 6.1 s"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
  }
 ]
