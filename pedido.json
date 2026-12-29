@@ -1,21 +1,20 @@
 [
  {
-  "ruta": "/en/remove-signature-background",
+  "ruta": "/recortar-audio",
   "f": [
-   "firma.jpg"
+   "nota.m4a"
   ]
  },
  {
-  "ruta": "/en/scan-qr-code-from-image",
+  "ruta": "/separar-paginas-dobles-pdf",
   "f": [
-   "captura.png"
-  ],
-  "copiar": 1
+   "libro.pdf"
+  ]
  },
  {
-  "ruta": "/pt/cortar-audio",
+  "ruta": "/etiqueta-de-envio-a-10x15",
   "f": [
-   "nota.m4a"
+   "guia.pdf"
   ]
  },
  {
@@ -25,27 +24,10 @@
   ]
  },
  {
-  "ruta": "/pt/dividir-pdf",
+  "ruta": "/cedula-en-una-hoja",
   "f": [
-   "pesado10.pdf"
-  ]
- },
- {
-  "ruta": "/en/passport-photos-on-4x6-sheet",
-  "f": [
-   "f1.jpg"
-  ]
- },
- {
-  "ruta": "/pt/etiqueta-de-envio-10x15",
-  "f": [
-   "guia.pdf"
-  ]
- },
- {
-  "ruta": "/firma-10-a-20-kb",
-  "f": [
-   "firma.jpg"
+   "f1.jpg",
+   "f2.jpg"
   ]
  }
 ]
