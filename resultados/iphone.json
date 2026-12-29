@@ -1,40 +1,11 @@
 [
  {
-  "ruta": "/en/remove-signature-background",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 9.1,
-  "texto": "Pass it on to someone who signs documents Verified by Kop Your signature is ready Signature Ink color Original Black Blue Cleanup 60 % More strokes Cleaner Save the signature Signature 10 KB to 20 KB Give me your signature and I'll give it back as a JPG at the",
-  "sale": [
-   [
-    "firma-sin-fondo.png",
-    "PNG 1028x459, 120 KB, exif 1"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/en/scan-qr-code-from-image",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 6.6,
-  "texto": "Pass it on to someone who needs it This is what your QR code says Link It leads to koptiva.com The full address: https://koptiva.com/quitar-ia?de=qr Open it only if you recognize that name. Copy the link Open koptiva.com Read another",
-  "copia": [
-   "https://koptiva.com/quitar-ia?de=qr"
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/pt/cortar-audio",
+  "ruta": "/recortar-audio",
   "mete": "ok 1",
   "sobra_antes": 0,
   "fin": "listo",
-  "s": 11.0,
-  "texto": "Passe para quem precisar Verificado por Kop Seu áudio está pronto nota-recorte.mp3 0:12 · 290 kB Salvar o MP3 Mudar algo Começar de novo",
+  "s": 14.5,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Guardar el MP3 Cambiar algo Empezar de nuevo",
   "sale": [
    [
     "nota-recorte.mp3",
@@ -46,11 +17,45 @@
   "ok": true
  },
  {
+  "ruta": "/separar-paginas-dobles-pdf",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 13.2,
+  "texto": "Pásasela a alguien que escanea libros Verificado por Kop Tu PDF está listo libro-separado.pdf 9 páginas · 1,3 MB Guardar el PDF Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "libro-separado.pdf",
+    "PDF 9 paginas, 1252 KB, autor anonymous"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
+  "ruta": "/etiqueta-de-envio-a-10x15",
+  "mete": "ok 1",
+  "sobra_antes": 0,
+  "fin": "listo",
+  "s": 10.9,
+  "texto": "Pásasela a alguien que hace envíos Verificado por Kop Tus etiquetas están listas 4 etiquetas Guardar el PDF Al imprimir, elige «Tamaño real». Imprime una y léela con el celular antes de sacar el resto. Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "guia-etiqueta.pdf",
+    "PDF 4 paginas, 6 KB, autor None"
+   ]
+  ],
+  "errores": [],
+  "sobra": 0,
+  "ok": true
+ },
+ {
   "ruta": "/en/csv-to-excel",
   "mete": "ok 1",
   "sobra_antes": 0,
   "fin": "listo",
-  "s": 10.1,
+  "s": 11.3,
   "texto": "Pass it on to someone who uses Excel Verified by Kop Your Excel file is ready 3 rows and 4 columns · 17 kB Save the Excel file Change something Start over",
   "sale": [
    [
@@ -63,67 +68,16 @@
   "ok": true
  },
  {
-  "ruta": "/pt/dividir-pdf",
-  "mete": "ok 1",
+  "ruta": "/cedula-en-una-hoja",
+  "mete": "ok 2",
   "sobra_antes": 0,
   "fin": "listo",
-  "s": 12.8,
-  "texto": "Mande para alguém que envia documentos Verificado por Kop Seus PDFs estão prontos pesado10-parte-01.pdf 1 página · 292 kB Salvar o PDF Assinatura sem fundo Envie a foto da sua assinatura no papel e você recebe sem fundo, pronta para o Word. Assinatura de 10 a ",
+  "s": 14.2,
+  "texto": "Pásasela a alguien que hace trámites Verificado por Kop Tu hoja está lista Guardar el PDF Al imprimir, elige «tamaño real» o «100 %». Con «ajustar a la página» cambia la medida. Firma sin fondo Dame la foto de tu firma en papel y te la doy sin fondo, lista par",
   "sale": [
    [
-    "pesado10-parte-01.pdf",
-    "PDF 1 paginas, 291 KB, autor None"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/en/passport-photos-on-4x6-sheet",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 11.8,
-  "texto": "Pass it on to someone who prints at home Verified by Kop Your page is ready You'll get 1 page Save the PDF When printing, choose \"Actual size\". Then measure the 5 cm line at the bottom: if it's 5, it came out right. Change something Start over",
-  "sale": [
-   [
-    "f1-para-imprimir.pdf",
-    "PDF 1 paginas, 177 KB, autor None"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/pt/etiqueta-de-envio-10x15",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 10.9,
-  "texto": "Mande para alguém que faz envios Verificado por Kop Suas etiquetas estão prontas 4 etiquetas Salvar o PDF Ao imprimir, escolha «Tamanho real». Imprima uma e leia com o celular antes de imprimir o resto. Mudar algo Começar de novo",
-  "sale": [
-   [
-    "guia-etiqueta.pdf",
-    "PDF 4 paginas, 6 KB, autor None"
-   ]
-  ],
-  "errores": [],
-  "sobra": 0,
-  "ok": true
- },
- {
-  "ruta": "/firma-10-a-20-kb",
-  "mete": "ok 1",
-  "sobra_antes": 0,
-  "fin": "listo",
-  "s": 10.5,
-  "texto": "Pásasela a alguien que firma documentos Verificado por Kop Tu firma está lista 19,8 KB 968 × 645 píxeles · Pediste entre 10 y 20 KB Guardar la firma Firma sin fondo Dame la foto de tu firma en papel y te la doy sin fondo, lista para Word. Dividir PDF por tamañ",
-  "sale": [
-   [
-    "firma-firma.jpg",
-    "JPEG 968x645, 19 KB, exif 1"
+    "documento.pdf",
+    "PDF 1 paginas, 756 KB, autor None"
    ]
   ],
   "errores": [],

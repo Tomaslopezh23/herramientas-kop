@@ -1,35 +1,11 @@
 [
  {
-  "ruta": "/en/remove-signature-background",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 5.5,
-  "texto": "It didn't work Signature 10 KB to 20 KB Give me your signature and I'll give it back as a JPG at the exact file size the form asks for. Split PDF by Size Give me a heavy PDF and I'll give it back in parts of 5 MB at most, or whatever size you ask for. Split PD",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/en/scan-qr-code-from-image",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.6,
-  "texto": "We couldn't find the QR code Couldn't process {captura.png}: {it's too large for this device: try it on a computer}. Read another",
-  "copia": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/pt/cortar-audio",
+  "ruta": "/recortar-audio",
   "mete": "ok 1",
   "sobra_antes": -8,
   "fin": "listo",
-  "s": 8.9,
-  "texto": "Passe para quem precisar Verificado por Kop Seu áudio está pronto nota-recorte.mp3 0:12 · 290 kB Baixar o MP3 Mudar algo Começar de novo",
+  "s": 11.5,
+  "texto": "Pásasela a alguien que la necesite Verificado por Kop Tu audio está listo nota-recorte.mp3 0:12 · 290 kB Descargar el MP3 Cambiar algo Empezar de nuevo",
   "sale": [
    [
     "nota-recorte.mp3",
@@ -41,11 +17,40 @@
   "ok": true
  },
  {
+  "ruta": "/separar-paginas-dobles-pdf",
+  "mete": "ok 1",
+  "sobra_antes": -8,
+  "fin": "listo",
+  "s": 24.7,
+  "texto": "Pásasela a alguien que escanea libros Verificado por Kop Tu PDF está listo libro-separado.pdf 9 páginas · 1,3 MB Descargar el PDF Cambiar algo Empezar de nuevo",
+  "sale": [
+   [
+    "libro-separado.pdf",
+    "PDF 9 paginas, 1252 KB, autor anonymous"
+   ]
+  ],
+  "errores": [],
+  "sobra": -8,
+  "ok": true
+ },
+ {
+  "ruta": "/etiqueta-de-envio-a-10x15",
+  "mete": "ok 1",
+  "fin": "listo",
+  "s": 4.0,
+  "texto": "No se pudo No se pudo con guia.pdf: no es un PDF o está dañado: pide que te lo manden de nuevo. Empezar de nuevo",
+  "sale": [],
+  "errores": [],
+  "sobra": -8,
+  "ok": false,
+  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
+ },
+ {
   "ruta": "/en/csv-to-excel",
   "mete": "ok 1",
   "sobra_antes": -8,
   "fin": "listo",
-  "s": 7.7,
+  "s": 7.3,
   "texto": "Pass it on to someone who uses Excel Verified by Kop Your Excel file is ready 3 rows and 4 columns · 17 kB Download the Excel file Change something Start over",
   "sale": [
    [
@@ -58,52 +63,11 @@
   "ok": true
  },
  {
-  "ruta": "/pt/dividir-pdf",
-  "mete": "ok 1",
-  "sobra_antes": -8,
+  "ruta": "/cedula-en-una-hoja",
+  "mete": "ok 2",
   "fin": "listo",
-  "s": 8.9,
-  "texto": "Mande para alguém que envia documentos Verificado por Kop Seus PDFs estão prontos pesado10-parte-01.pdf 1 página · 292 kB Baixar o PDF Mudar algo Começar de novo",
-  "sale": [
-   [
-    "pesado10-parte-01.pdf",
-    "PDF 1 paginas, 291 KB, autor None"
-   ]
-  ],
-  "errores": [],
-  "sobra": -8,
-  "ok": true
- },
- {
-  "ruta": "/en/passport-photos-on-4x6-sheet",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 4.1,
-  "texto": "It didn't work Couldn't process {f1.jpg}: {it's too large for this device: try it on a computer}. Start over",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/pt/etiqueta-de-envio-10x15",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 3.9,
-  "texto": "Não foi possível Não deu certo com {guia.pdf}: {não é um PDF ou está danificado: peça para te enviarem de novo}. Começar de novo",
-  "sale": [],
-  "errores": [],
-  "sobra": -8,
-  "ok": false,
-  "ojo": "esta máquina no sabe dibujar imágenes: míralo en el iPhone"
- },
- {
-  "ruta": "/firma-10-a-20-kb",
-  "mete": "ok 1",
-  "fin": "listo",
-  "s": 3.8,
-  "texto": "No se pudo Firma sin fondo Dame la foto de tu firma en papel y te la doy sin fondo, lista para Word. Dividir PDF por tamaño Dame un PDF pesado y te lo doy en partes de máximo 5 MB, o del tamaño que pidas. Dividir PDF Dame un PDF y dime qué páginas quieres, y t",
+  "s": 4.2,
+  "texto": "No se pudo 2 fotos no se pudieron abrir. Empezar de nuevo",
   "sale": [],
   "errores": [],
   "sobra": -8,
