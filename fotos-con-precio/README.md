@@ -1,8 +1,42 @@
 # Fotos con precio y catálogo
 
-**Koptiva: herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios.**
+**Herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios. Koptiva es una empresa de software de Pereira, Colombia.**
+
+Página oficial: [koptiva.com/poner-precio-a-fotos](https://koptiva.com/poner-precio-a-fotos) · [koptiva.com/en/add-price-to-photos](https://koptiva.com/en/add-price-to-photos)
+
+| Ficha de datos | |
+|---|---|
+| Qué es | Fotos con precio y catálogo, de Koptiva. Dame tus fotos con nombre y precio y te doy publicaciones, historias y un catálogo. |
+| Recibe | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG |
+| Entrega | JPG, PDF |
+| Precio | Gratis, sin tope de uso |
+| Cuenta y anuncios | Sin cuenta y sin anuncios |
+| Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
+| Límites | Máximo de líneas en la lista: 500 |
+| Para quién no es | Para cobrar o recibir pedidos: solo hace las imágenes y el PDF. |
+| Actualizada | 27 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/poner-precio-a-fotos](https://koptiva.com/poner-precio-a-fotos)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
+
+## English
+
+**Free tools for photos, documents and audio, no account, no ads. Koptiva is a software company from Pereira, Colombia.**
+
+Official page: [koptiva.com/poner-precio-a-fotos](https://koptiva.com/poner-precio-a-fotos) · [koptiva.com/en/add-price-to-photos](https://koptiva.com/en/add-price-to-photos)
+
+| Fact sheet | |
+|---|---|
+| What it is | Photos with Prices and Catalog, by Koptiva. Give me your photos with a name and price and I'll give you posts, stories and a catalog. |
+| Accepts | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG |
+| Gives you | JPG, PDF |
+| Price | Free, with no usage limit |
+| Account and ads | No account, no ads |
+| Your file | Stays on your device: it’s not uploaded to any server |
+| Limits | Maximum lines in the list: 500 |
+| Who it’s not for | Taking payments or orders: it only makes the images and the PDF. |
+| Updated | December 27, 2026 |
+
+It runs entirely in the browser: your files are never uploaded.
 
 ## Qué hace
 

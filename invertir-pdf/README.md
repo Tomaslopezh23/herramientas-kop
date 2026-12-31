@@ -1,8 +1,40 @@
 # Quitar fondo negro de un PDF
 
-**Koptiva: herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios.**
+**Herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios. Koptiva es una empresa de software de Pereira, Colombia.**
+
+Página oficial: [koptiva.com/quitar-fondo-negro-pdf](https://koptiva.com/quitar-fondo-negro-pdf) · [koptiva.com/en/invert-pdf-colors](https://koptiva.com/en/invert-pdf-colors)
+
+| Ficha de datos | |
+|---|---|
+| Qué es | Quitar fondo negro de un PDF, de Koptiva. Dame un PDF de fondo negro y te lo doy en blanco, para imprimir sin gastar tinta. |
+| Recibe | PDF |
+| Entrega | PDF |
+| Precio | Gratis, sin tope de uso |
+| Cuenta y anuncios | Sin cuenta y sin anuncios |
+| Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
+| Para quién no es | Para cambiar un solo color o borrar un fondo con dibujos. |
+| Actualizada | 28 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/quitar-fondo-negro-pdf](https://koptiva.com/quitar-fondo-negro-pdf)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
+
+## English
+
+**Free tools for photos, documents and audio, no account, no ads. Koptiva is a software company from Pereira, Colombia.**
+
+Official page: [koptiva.com/quitar-fondo-negro-pdf](https://koptiva.com/quitar-fondo-negro-pdf) · [koptiva.com/en/invert-pdf-colors](https://koptiva.com/en/invert-pdf-colors)
+
+| Fact sheet | |
+|---|---|
+| What it is | Invert PDF Colors, by Koptiva. Give me a PDF with a black background and I'll give it back with a white one, to print without wasting ink. |
+| Accepts | PDF |
+| Gives you | PDF |
+| Price | Free, with no usage limit |
+| Account and ads | No account, no ads |
+| Your file | Stays on your device: it’s not uploaded to any server |
+| Who it’s not for | People who want to change a single color or erase a background with drawings. |
+| Updated | December 28, 2026 |
+
+It runs entirely in the browser: your files are never uploaded.
 
 ## Qué hace
 
