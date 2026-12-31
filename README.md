@@ -2,11 +2,11 @@
 
 **Koptiva: herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios.**
 
-El código abierto de las herramientas de [koptiva.com/herramientas](https://koptiva.com/herramientas) que corren en tu navegador: tus archivos no se suben a ningún servidor, y aquí puedes comprobarlo. Cada carpeta es un motor, el mismo que corre en koptiva.com.
+El código abierto de las herramientas de [koptiva.com](https://koptiva.com) que corren en tu navegador: tus archivos no se suben a ningún servidor, y aquí puedes comprobarlo. Cada carpeta es un motor, el mismo que corre en koptiva.com.
 
 | Herramienta | Qué hace | Código |
 |---|---|---|
-| [Quitar marcas de IA](https://koptiva.com/quitar-ia) | Quita de una foto o un video las marcas que dicen que se usó IA, sin tocar la imagen. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
+| [Quitar etiqueta de IA](https://koptiva.com/quitar-ia) | Quita de una foto o un video las marcas que dicen que se usó IA, sin tocar la imagen. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
 | [Quitar metadatos](https://koptiva.com/quitar-metadatos) | Quita el autor, la empresa, el programa y otros datos ocultos de cualquier documento. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
 | [Quitar metadatos de PDF](https://koptiva.com/quitar-metadatos/pdf) | Quita el autor, las fechas y el programa que guarda un PDF, sin cambiar sus páginas. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
 | [Quitar metadatos de Word](https://koptiva.com/quitar-metadatos/word) | Quita de un Word el autor, la empresa y los nombres en los comentarios. | [ver](https://github.com/Tomaslopezh23/quitar-metadatos) |
