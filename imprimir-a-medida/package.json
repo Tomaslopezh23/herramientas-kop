@@ -1,0 +1,21 @@
+{
+  "name": "kop-imprimir-a-medida",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame tus fotos de carné y te doy la hoja llena, lista para imprimir y cortar.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/varias-fotos-3x4-en-una-hoja",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "imprimir-a-medida"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "pdf-lib": "^1.17.1"
+  }
+}

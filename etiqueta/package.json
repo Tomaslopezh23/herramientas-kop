@@ -1,0 +1,22 @@
+{
+  "name": "kop-etiqueta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame la guía de envío en hoja carta y te la doy en 10 × 15 para tu térmica.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/etiqueta-de-envio-a-10x15",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "etiqueta"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

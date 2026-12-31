@@ -1,11 +1,12 @@
-# Tabla de ChatGPT a Excel
+# CSV a Excel en columnas
 
 **Koptiva: herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios.**
 
-Es el motor de código abierto de **[koptiva.com/tabla-de-chatgpt-a-excel](https://koptiva.com/tabla-de-chatgpt-a-excel)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
+Es el motor de código abierto de **[koptiva.com/csv-a-excel](https://koptiva.com/csv-a-excel)**, **[koptiva.com/tabla-de-chatgpt-a-excel](https://koptiva.com/tabla-de-chatgpt-a-excel)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
 ## Qué hace
 
+- [CSV a Excel en columnas](https://koptiva.com/csv-a-excel): Dame el CSV que se abre en una sola columna y te doy un Excel bien separado.
 - [Tabla de ChatGPT a Excel](https://koptiva.com/tabla-de-chatgpt-a-excel): Pega una tabla de ChatGPT y te doy un Excel con cada dato en su celda.
 
 ## Qué no hace
@@ -14,6 +15,7 @@ Es el motor de código abierto de **[koptiva.com/tabla-de-chatgpt-a-excel](https
 
 Y para quién no es:
 
+- Para limpiar, cruzar o corregir los datos.
 - Para tablas en foto o en PDF.
 
 ## Cómo se usa

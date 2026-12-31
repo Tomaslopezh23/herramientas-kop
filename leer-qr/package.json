@@ -1,0 +1,21 @@
+{
+  "name": "kop-leer-qr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame una captura con un QR y te digo qué trae, antes de abrirlo.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/leer-qr-de-una-imagen",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "leer-qr"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "jsqr": "^1.4.0"
+  }
+}

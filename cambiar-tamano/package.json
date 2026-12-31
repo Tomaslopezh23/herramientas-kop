@@ -1,0 +1,20 @@
+{
+  "name": "kop-cambiar-tamano",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame tus fotos y la medida que necesitas, y te las doy de ese tamaño.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/cambiar-tamano-de-foto",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "cambiar-tamano"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4"
+  }
+}

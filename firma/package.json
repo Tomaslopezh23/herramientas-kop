@@ -1,0 +1,20 @@
+{
+  "name": "kop-firma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame tu firma y te la doy en JPG con el peso exacto que pide el formulario.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/firma-10-a-20-kb",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "firma"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4"
+  }
+}

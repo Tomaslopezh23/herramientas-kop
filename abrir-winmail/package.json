@@ -1,0 +1,20 @@
+{
+  "name": "kop-abrir-winmail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame el winmail.dat que te llegó y te doy los archivos que venían adentro.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/abrir-winmail-dat",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "abrir-winmail"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4"
+  }
+}

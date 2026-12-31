@@ -1,0 +1,21 @@
+{
+  "name": "kop-sacar-imagenes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame un GIF y te doy cada cuadro como una imagen aparte.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/extraer-imagenes-de-un-gif",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "sacar-imagenes"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "jszip": "^3.10.2"
+  }
+}

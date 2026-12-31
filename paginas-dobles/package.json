@@ -1,0 +1,22 @@
+{
+  "name": "kop-paginas-dobles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame un libro escaneado de a dos páginas y te lo doy con una por hoja.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/separar-paginas-dobles-pdf",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "paginas-dobles"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}
