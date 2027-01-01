@@ -15,7 +15,7 @@ Página oficial: [koptiva.com/ver-metadatos](https://koptiva.com/ver-metadatos) 
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Quien necesite un peritaje. Kop lee lo que dice el archivo, y esos datos se pueden cambiar. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Revisar marcas de IA
 
@@ -30,7 +30,7 @@ Página oficial: [koptiva.com/revisar-ia](https://koptiva.com/revisar-ia) · [ko
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Quien necesite validar la firma de las credenciales o un peritaje. Para la firma está contentcredentials.org/verify. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Revisar marcas de IA en documentos
 
@@ -45,7 +45,7 @@ Página oficial: [koptiva.com/revisar-ia/documentos](https://koptiva.com/revisar
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Quien quiera saber si un texto lo escribió una IA. Kop no lee ni juzga lo escrito, solo los datos del archivo. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Ver metadatos de PDF
 
@@ -60,7 +60,7 @@ Página oficial: [koptiva.com/ver-metadatos/pdf](https://koptiva.com/ver-metadat
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Quien necesite probar de quién es un PDF. El autor es un campo de texto que cualquiera puede escribir. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/ver-metadatos](https://koptiva.com/ver-metadatos)**, **[koptiva.com/revisar-ia](https://koptiva.com/revisar-ia)**, **[koptiva.com/revisar-ia/documentos](https://koptiva.com/revisar-ia/documentos)**, **[koptiva.com/ver-metadatos/pdf](https://koptiva.com/ver-metadatos/pdf)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -81,7 +81,7 @@ Official page: [koptiva.com/ver-metadatos](https://koptiva.com/ver-metadatos) ·
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone who needs a forensic analysis. Kop reads what the file says, and that data can be changed. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### Check AI Marks
 
@@ -96,7 +96,7 @@ Official page: [koptiva.com/revisar-ia](https://koptiva.com/revisar-ia) · [kopt
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone who needs to validate the credentials’ signature, or who needs a forensic analysis. For the signature, there’s contentcredentials.org/verify. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### Check Documents for AI Marks
 
@@ -111,7 +111,7 @@ Official page: [koptiva.com/revisar-ia/documentos](https://koptiva.com/revisar-i
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone who wants to know if AI wrote a text. Kop doesn't read or judge the writing, only the file's data. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### View PDF Metadata
 
@@ -126,7 +126,7 @@ Official page: [koptiva.com/ver-metadatos/pdf](https://koptiva.com/ver-metadatos
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone who needs to prove who a PDF belongs to. The author is a text field anyone can fill in. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

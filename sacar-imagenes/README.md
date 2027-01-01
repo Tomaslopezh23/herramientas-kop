@@ -15,7 +15,7 @@ Página oficial: [koptiva.com/extraer-imagenes-de-un-gif](https://koptiva.com/ex
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para sacar fotos de un video. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Imágenes de un PowerPoint
 
@@ -31,7 +31,7 @@ Página oficial: [koptiva.com/extraer-imagenes-de-powerpoint](https://koptiva.co
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Máximo ya descomprimido: 1,5 GB |
 | Para quién no es | Para convertir cada diapositiva completa en una imagen. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/extraer-imagenes-de-un-gif](https://koptiva.com/extraer-imagenes-de-un-gif)**, **[koptiva.com/extraer-imagenes-de-powerpoint](https://koptiva.com/extraer-imagenes-de-powerpoint)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -52,7 +52,7 @@ Official page: [koptiva.com/extraer-imagenes-de-un-gif](https://koptiva.com/extr
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | People who want to take photos out of a video. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 ### Extract Images from PowerPoint
 
@@ -68,7 +68,7 @@ Official page: [koptiva.com/extraer-imagenes-de-powerpoint](https://koptiva.com/
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Maximum once unzipped: 1.5 GB |
 | Who it’s not for | People who want to turn each whole slide into an image. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

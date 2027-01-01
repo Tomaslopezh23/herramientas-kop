@@ -15,7 +15,7 @@ Página oficial: [koptiva.com/dividir-pdf](https://koptiva.com/dividir-pdf) · [
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para separar en dos una hoja escaneada con dos páginas: hay otra para eso. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Dividir PDF por tamaño
 
@@ -31,7 +31,7 @@ Página oficial: [koptiva.com/dividir-pdf-por-tamano](https://koptiva.com/dividi
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Peso mínimo que puedes pedir: 50 kB |
 | Para quién no es | Para un PDF que debe llegar en un solo archivo: en ese caso, redúcelo. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/dividir-pdf](https://koptiva.com/dividir-pdf)**, **[koptiva.com/dividir-pdf-por-tamano](https://koptiva.com/dividir-pdf-por-tamano)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -52,7 +52,7 @@ Official page: [koptiva.com/dividir-pdf](https://koptiva.com/dividir-pdf) · [ko
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | People who need to cut a scanned sheet with two pages in half: there's another tool for that. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 ### Split PDF by Size
 
@@ -68,7 +68,7 @@ Official page: [koptiva.com/dividir-pdf-por-tamano](https://koptiva.com/dividir-
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Smallest size you can ask for: 50 kB |
 | Who it’s not for | People whose PDF has to arrive as a single file: in that case, compress it. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

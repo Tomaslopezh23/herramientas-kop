@@ -15,7 +15,7 @@ Página oficial: [koptiva.com/heic-a-pdf](https://koptiva.com/heic-a-pdf) · [ko
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para escanear documentos desde cero: la app Notas del iPhone endereza y recorta mejor. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### JPG a PDF
 
@@ -30,7 +30,7 @@ Página oficial: [koptiva.com/jpg-a-pdf](https://koptiva.com/jpg-a-pdf) · [kopt
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para quien necesita copiar o editar el texto de un documento escaneado. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/heic-a-pdf](https://koptiva.com/heic-a-pdf)**, **[koptiva.com/jpg-a-pdf](https://koptiva.com/jpg-a-pdf)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -51,7 +51,7 @@ Official page: [koptiva.com/heic-a-pdf](https://koptiva.com/heic-a-pdf) · [kopt
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone scanning documents from scratch: the iPhone's Notes app straightens and crops better. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### JPG to PDF
 
@@ -66,7 +66,7 @@ Official page: [koptiva.com/jpg-a-pdf](https://koptiva.com/jpg-a-pdf) · [koptiv
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone who needs to copy or edit the text in a scanned document. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

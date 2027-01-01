@@ -16,7 +16,7 @@ Página oficial: [koptiva.com/avif-a-jpg](https://koptiva.com/avif-a-jpg) · [ko
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Máximo de píxeles por imagen: 67.108.864 |
 | Para quién no es | Para fotos HDR que deben conservar todo su brillo. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### JFIF a JPG
 
@@ -31,7 +31,7 @@ Página oficial: [koptiva.com/jfif-a-jpg](https://koptiva.com/jfif-a-jpg) · [ko
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para quien solo tiene una: cambiarle el nombre a mano es igual de bueno. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### PNG a JPG
 
@@ -47,7 +47,7 @@ Página oficial: [koptiva.com/png-a-jpg](https://koptiva.com/png-a-jpg) · [kopt
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Máximo de píxeles por imagen: 67.108.864 |
 | Para quién no es | Para logos o imágenes con fondo transparente. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### SVG a PNG
 
@@ -62,7 +62,7 @@ Página oficial: [koptiva.com/svg-a-png](https://koptiva.com/svg-a-png) · [kopt
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para quien va a imprimir en gran formato: ahí conviene el SVG. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### WebP a JPG
 
@@ -78,7 +78,7 @@ Página oficial: [koptiva.com/webp-a-jpg](https://koptiva.com/webp-a-jpg) · [ko
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Máximo de píxeles por imagen: 67.108.864 |
 | Para quién no es | Para quien necesita conservar la transparencia o la animación. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/avif-a-jpg](https://koptiva.com/avif-a-jpg)**, **[koptiva.com/jfif-a-jpg](https://koptiva.com/jfif-a-jpg)**, **[koptiva.com/png-a-jpg](https://koptiva.com/png-a-jpg)**, **[koptiva.com/svg-a-png](https://koptiva.com/svg-a-png)**, **[koptiva.com/webp-a-jpg](https://koptiva.com/webp-a-jpg)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -100,7 +100,7 @@ Official page: [koptiva.com/avif-a-jpg](https://koptiva.com/avif-a-jpg) · [kopt
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Maximum pixels per image: 67,108,864 |
 | Who it’s not for | Anyone with HDR photos that need to keep all their brightness. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### JFIF to JPG
 
@@ -115,7 +115,7 @@ Official page: [koptiva.com/jfif-a-jpg](https://koptiva.com/jfif-a-jpg) · [kopt
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone with just one: renaming it by hand works just as well. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### PNG to JPG
 
@@ -131,7 +131,7 @@ Official page: [koptiva.com/png-a-jpg](https://koptiva.com/png-a-jpg) · [koptiv
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Maximum pixels per image: 67,108,864 |
 | Who it’s not for | Anyone with logos or images that have a transparent background. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### SVG to PNG
 
@@ -146,7 +146,7 @@ Official page: [koptiva.com/svg-a-png](https://koptiva.com/svg-a-png) · [koptiv
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone printing in large format: SVG is the better choice there. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### WebP to JPG
 
@@ -162,7 +162,7 @@ Official page: [koptiva.com/webp-a-jpg](https://koptiva.com/webp-a-jpg) · [kopt
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Maximum pixels per image: 67,108,864 |
 | Who it’s not for | Anyone who needs to keep the transparency or the animation. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

@@ -16,7 +16,7 @@ Página oficial: [koptiva.com/varias-fotos-3x4-en-una-hoja](https://koptiva.com/
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Máximo de hojas: 100 |
 | Para quién no es | Para hacer la foto de carné desde cero. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Imagen en varias hojas
 
@@ -32,7 +32,7 @@ Página oficial: [koptiva.com/imprimir-imagen-en-varias-hojas](https://koptiva.c
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Máximo de hojas: 100 |
 | Para quién no es | Para lonas o impresión profesional en una sola pieza. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Imprimir a tamaño exacto
 
@@ -48,7 +48,7 @@ Página oficial: [koptiva.com/imprimir-imagen-tamano-exacto](https://koptiva.com
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Máximo de hojas: 100 |
 | Para quién no es | Para carteles más grandes que la hoja: usa Imprimir en varias hojas. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/varias-fotos-3x4-en-una-hoja](https://koptiva.com/varias-fotos-3x4-en-una-hoja)**, **[koptiva.com/imprimir-imagen-en-varias-hojas](https://koptiva.com/imprimir-imagen-en-varias-hojas)**, **[koptiva.com/imprimir-imagen-tamano-exacto](https://koptiva.com/imprimir-imagen-tamano-exacto)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -70,7 +70,7 @@ Official page: [koptiva.com/varias-fotos-3x4-en-una-hoja](https://koptiva.com/va
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Maximum sheets: 100 |
 | Who it’s not for | People who need to make the ID photo from scratch. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 ### Large Image on Multiple Pages
 
@@ -86,7 +86,7 @@ Official page: [koptiva.com/imprimir-imagen-en-varias-hojas](https://koptiva.com
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Maximum sheets: 100 |
 | Who it’s not for | People who need a banner or professional printing in one piece. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 ### Print Image at Exact Size
 
@@ -102,7 +102,7 @@ Official page: [koptiva.com/imprimir-imagen-tamano-exacto](https://koptiva.com/i
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Maximum sheets: 100 |
 | Who it’s not for | People making posters bigger than the page: use Large Image on Multiple Pages. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

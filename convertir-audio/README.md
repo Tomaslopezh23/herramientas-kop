@@ -15,7 +15,7 @@ Página oficial: [koptiva.com/m4a-a-mp3](https://koptiva.com/m4a-a-mp3) · [kopt
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para canciones de Apple Music u otras con protección. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### MP4 a MP3
 
@@ -30,7 +30,7 @@ Página oficial: [koptiva.com/mp4-a-mp3](https://koptiva.com/mp4-a-mp3) · [kopt
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para descargar música o videos de YouTube, TikTok u otras páginas. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### OGG a MP3
 
@@ -45,7 +45,7 @@ Página oficial: [koptiva.com/ogg-a-mp3](https://koptiva.com/ogg-a-mp3) · [kopt
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para editar audio profesional: conviene WAV. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Opus a MP3
 
@@ -60,7 +60,7 @@ Página oficial: [koptiva.com/opus-a-mp3](https://koptiva.com/opus-a-mp3) · [ko
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para mejorar el sonido o quitar ruido. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/m4a-a-mp3](https://koptiva.com/m4a-a-mp3)**, **[koptiva.com/mp4-a-mp3](https://koptiva.com/mp4-a-mp3)**, **[koptiva.com/ogg-a-mp3](https://koptiva.com/ogg-a-mp3)**, **[koptiva.com/opus-a-mp3](https://koptiva.com/opus-a-mp3)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -81,7 +81,7 @@ Official page: [koptiva.com/m4a-a-mp3](https://koptiva.com/m4a-a-mp3) · [koptiv
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone with songs from Apple Music or other protected music. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### MP4 to MP3
 
@@ -96,7 +96,7 @@ Official page: [koptiva.com/mp4-a-mp3](https://koptiva.com/mp4-a-mp3) · [koptiv
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone who wants to download music or videos from YouTube, TikTok or other sites. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### OGG to MP3
 
@@ -111,7 +111,7 @@ Official page: [koptiva.com/ogg-a-mp3](https://koptiva.com/ogg-a-mp3) · [koptiv
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone doing professional audio editing: WAV is the better choice. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### Opus to MP3
 
@@ -126,7 +126,7 @@ Official page: [koptiva.com/opus-a-mp3](https://koptiva.com/opus-a-mp3) · [kopt
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone who wants to improve the sound or remove noise. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

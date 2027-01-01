@@ -14,7 +14,7 @@ Página oficial: [koptiva.com/poner-precio-a-fotos](https://koptiva.com/poner-pr
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Máximo de líneas en la lista: 500 |
 | Para quién no es | Para cobrar o recibir pedidos: solo hace las imágenes y el PDF. |
-| Actualizada | 27 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/poner-precio-a-fotos](https://koptiva.com/poner-precio-a-fotos)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -34,7 +34,7 @@ Official page: [koptiva.com/poner-precio-a-fotos](https://koptiva.com/poner-prec
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Maximum lines in the list: 500 |
 | Who it’s not for | Taking payments or orders: it only makes the images and the PDF. |
-| Updated | December 27, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

@@ -15,7 +15,7 @@ Página oficial: [koptiva.com/espacios-para-instagram](https://koptiva.com/espac
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para dar formato a un correo o un documento. |
-| Actualizada | 27 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Letras para copiar y pegar
 
@@ -30,7 +30,7 @@ Página oficial: [koptiva.com/letras-para-copiar-y-pegar](https://koptiva.com/le
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para cambiar la letra de un documento o de un diseño. |
-| Actualizada | 27 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Ordenar hashtags
 
@@ -45,7 +45,7 @@ Página oficial: [koptiva.com/ordenar-hashtags](https://koptiva.com/ordenar-hash
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para quien busca hashtags nuevos o de moda. |
-| Actualizada | 27 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/espacios-para-instagram](https://koptiva.com/espacios-para-instagram)**, **[koptiva.com/letras-para-copiar-y-pegar](https://koptiva.com/letras-para-copiar-y-pegar)**, **[koptiva.com/ordenar-hashtags](https://koptiva.com/ordenar-hashtags)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -66,7 +66,7 @@ Official page: [koptiva.com/espacios-para-instagram](https://koptiva.com/espacio
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Formatting an email or a document. |
-| Updated | December 27, 2026 |
+| Updated | December 31, 2026 |
 
 ### Fancy Text Copy and Paste
 
@@ -81,7 +81,7 @@ Official page: [koptiva.com/letras-para-copiar-y-pegar](https://koptiva.com/letr
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Changing the font in a document or a design. |
-| Updated | December 27, 2026 |
+| Updated | December 31, 2026 |
 
 ### Hashtag Organizer
 
@@ -96,7 +96,7 @@ Official page: [koptiva.com/ordenar-hashtags](https://koptiva.com/ordenar-hashta
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone looking for new or trending hashtags. |
-| Updated | December 27, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

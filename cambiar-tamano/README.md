@@ -14,7 +14,7 @@ Página oficial: [koptiva.com/cambiar-tamano-de-foto](https://koptiva.com/cambia
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Máximo de píxeles por imagen: 16.777.216 |
 | Para quién no es | Para aumentar la resolución o recuperar una foto borrosa. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/cambiar-tamano-de-foto](https://koptiva.com/cambiar-tamano-de-foto)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -34,7 +34,7 @@ Official page: [koptiva.com/cambiar-tamano-de-foto](https://koptiva.com/cambiar-
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Maximum pixels per image: 16,777,216 |
 | Who it’s not for | People who want to increase the resolution or rescue a blurry photo. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

@@ -16,7 +16,7 @@ Página oficial: [koptiva.com/reducir-foto-a-100-kb](https://koptiva.com/reducir
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Peso mínimo que puedes pedir: 5 kB |
 | Para quién no es | Para fotos que vas a imprimir en grande. |
-| Actualizada | 27 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Comprimir PDF a 1 MB o menos
 
@@ -32,7 +32,7 @@ Página oficial: [koptiva.com/reducir-pdf-a-1-mb](https://koptiva.com/reducir-pd
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Peso mínimo que puedes pedir: 20 kB |
 | Para quién no es | Para documentos con firma digital. |
-| Actualizada | 27 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/reducir-foto-a-100-kb](https://koptiva.com/reducir-foto-a-100-kb)**, **[koptiva.com/reducir-pdf-a-1-mb](https://koptiva.com/reducir-pdf-a-1-mb)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -54,7 +54,7 @@ Official page: [koptiva.com/reducir-foto-a-100-kb](https://koptiva.com/reducir-f
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Smallest size you can ask for: 5 kB |
 | Who it’s not for | Photos you're going to print large. |
-| Updated | December 27, 2026 |
+| Updated | December 31, 2026 |
 
 ### Compress PDF to 1MB or less
 
@@ -70,7 +70,7 @@ Official page: [koptiva.com/reducir-pdf-a-1-mb](https://koptiva.com/reducir-pdf-
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Smallest size you can ask for: 20 kB |
 | Who it’s not for | Digitally signed documents. |
-| Updated | December 27, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

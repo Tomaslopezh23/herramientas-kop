@@ -13,7 +13,7 @@ Página oficial: [koptiva.com/abrir-winmail-dat](https://koptiva.com/abrir-winma
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para otros archivos .dat, como los de juegos o videos. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/abrir-winmail-dat](https://koptiva.com/abrir-winmail-dat)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -32,7 +32,7 @@ Official page: [koptiva.com/abrir-winmail-dat](https://koptiva.com/abrir-winmail
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | People with other .dat files, like the ones from games or videos. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

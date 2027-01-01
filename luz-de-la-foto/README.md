@@ -15,7 +15,7 @@ Página oficial: [koptiva.com/enderezar-fotos](https://koptiva.com/enderezar-fot
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para corregir edificios que se ven inclinados hacia atrás. |
-| Actualizada | 27 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Quitar HDR a una foto
 
@@ -30,7 +30,7 @@ Página oficial: [koptiva.com/quitar-hdr-a-una-foto](https://koptiva.com/quitar-
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para quien quiere conservar el brillo HDR en pantallas compatibles. |
-| Actualizada | 27 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/enderezar-fotos](https://koptiva.com/enderezar-fotos)**, **[koptiva.com/quitar-hdr-a-una-foto](https://koptiva.com/quitar-hdr-a-una-foto)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -51,7 +51,7 @@ Official page: [koptiva.com/enderezar-fotos](https://koptiva.com/enderezar-fotos
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Fixing buildings that look like they're leaning back. |
-| Updated | December 27, 2026 |
+| Updated | December 31, 2026 |
 
 ### HDR to SDR Photo
 
@@ -66,7 +66,7 @@ Official page: [koptiva.com/quitar-hdr-a-una-foto](https://koptiva.com/quitar-hd
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone who wants to keep the HDR brightness on compatible screens. |
-| Updated | December 27, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

@@ -15,7 +15,7 @@ Página oficial: [koptiva.com/girar-pdf](https://koptiva.com/girar-pdf) · [kopt
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para enderezar escaneos que quedaron unos grados torcidos. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Numerar PDF
 
@@ -30,7 +30,7 @@ Página oficial: [koptiva.com/numerar-pdf](https://koptiva.com/numerar-pdf) · [
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para documentos que ya tienen números y necesitan reemplazarlos. |
-| Actualizada | 26 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Unir PDF
 
@@ -66,7 +66,7 @@ Official page: [koptiva.com/girar-pdf](https://koptiva.com/girar-pdf) · [koptiv
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone who needs to straighten scans that came out a few degrees crooked. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### Add Page Numbers to PDF
 
@@ -81,7 +81,7 @@ Official page: [koptiva.com/numerar-pdf](https://koptiva.com/numerar-pdf) · [ko
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | Anyone whose document already has page numbers that need replacing. |
-| Updated | December 26, 2026 |
+| Updated | December 31, 2026 |
 
 ### Merge PDF
 

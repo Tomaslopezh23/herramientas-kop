@@ -14,7 +14,7 @@ Página oficial: [koptiva.com/cedula-en-una-hoja](https://koptiva.com/cedula-en-
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Fotos por vez: 1–2 |
 | Para quién no es | Para pasaportes o documentos que no miden como una cédula. |
-| Actualizada | 30 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/cedula-en-una-hoja](https://koptiva.com/cedula-en-una-hoja)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -34,7 +34,7 @@ Official page: [koptiva.com/cedula-en-una-hoja](https://koptiva.com/cedula-en-un
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Photos at a time: 1–2 |
 | Who it’s not for | Passports, or documents that aren't the size of an ID card. |
-| Updated | December 30, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 

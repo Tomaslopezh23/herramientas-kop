@@ -16,7 +16,7 @@ Página oficial: [koptiva.com/firma-10-a-20-kb](https://koptiva.com/firma-10-a-2
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Límites | Peso mínimo que puedes pedir: 2 kB |
 | Para quién no es | Para firmas digitales con certificado. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 ### Firma sin fondo
 
@@ -31,7 +31,7 @@ Página oficial: [koptiva.com/quitar-fondo-a-firma](https://koptiva.com/quitar-f
 | Cuenta y anuncios | Sin cuenta y sin anuncios |
 | Tu archivo | Se queda en tu dispositivo: no se sube a ningún servidor |
 | Para quién no es | Para firmar con certificado digital o para usar la firma de otra persona sin su permiso. |
-| Actualizada | 28 de diciembre de 2026 |
+| Actualizada | 31 de diciembre de 2026 |
 
 Es el motor de código abierto de **[koptiva.com/firma-10-a-20-kb](https://koptiva.com/firma-10-a-20-kb)**, **[koptiva.com/quitar-fondo-a-firma](https://koptiva.com/quitar-fondo-a-firma)**: es gratis e ilimitado, sin cuenta ni anuncios. Todo se procesa en tu dispositivo y **el archivo no se sube a ningún servidor**: este código no hace ninguna petición con él.
 
@@ -53,7 +53,7 @@ Official page: [koptiva.com/firma-10-a-20-kb](https://koptiva.com/firma-10-a-20-
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Limits | Smallest size you can ask for: 2 kB |
 | Who it’s not for | People who need certificate-based digital signatures. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 ### Remove Signature Background
 
@@ -68,7 +68,7 @@ Official page: [koptiva.com/quitar-fondo-a-firma](https://koptiva.com/quitar-fon
 | Account and ads | No account, no ads |
 | Your file | Stays on your device: it’s not uploaded to any server |
 | Who it’s not for | People who need to sign with a digital certificate, or who want to use someone else's signature without permission. |
-| Updated | December 28, 2026 |
+| Updated | December 31, 2026 |
 
 It runs entirely in the browser: your files are never uploaded.
 
