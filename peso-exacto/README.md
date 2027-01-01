@@ -1,14 +1,14 @@
-# Reducir foto a un peso exacto
+# Reducir foto a 100 KB o menos
 
 **Herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios. Koptiva es una empresa de software de Pereira, Colombia.**
 
-### Reducir foto a un peso exacto
+### Reducir foto a 100 KB o menos
 
 Página oficial: [koptiva.com/reducir-foto-a-100-kb](https://koptiva.com/reducir-foto-a-100-kb) · [koptiva.com/en/compress-image-to-100kb](https://koptiva.com/en/compress-image-to-100kb)
 
 | Ficha de datos | |
 |---|---|
-| Qué es | Reducir foto a un peso exacto, de Koptiva. Dame una foto y el peso máximo y te la doy por debajo. |
+| Qué es | Reducir foto a 100 KB o menos, de Koptiva. Dame una foto y el peso máximo y te la doy por debajo. |
 | Recibe | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG |
 | Entrega | JPG |
 | Precio | Gratis, sin tope de uso |
@@ -18,13 +18,13 @@ Página oficial: [koptiva.com/reducir-foto-a-100-kb](https://koptiva.com/reducir
 | Para quién no es | Para fotos que vas a imprimir en grande. |
 | Actualizada | 27 de diciembre de 2026 |
 
-### Reducir PDF a un peso exacto
+### Comprimir PDF a 1 MB o menos
 
 Página oficial: [koptiva.com/reducir-pdf-a-1-mb](https://koptiva.com/reducir-pdf-a-1-mb) · [koptiva.com/en/compress-pdf-to-1mb](https://koptiva.com/en/compress-pdf-to-1mb)
 
 | Ficha de datos | |
 |---|---|
-| Qué es | Reducir PDF a un peso exacto, de Koptiva. Dame un PDF y el peso máximo y te lo doy por debajo, si se puede sin dañarlo. |
+| Qué es | Comprimir PDF a 1 MB o menos, de Koptiva. Dame un PDF y el peso máximo y te lo doy por debajo, si se puede sin dañarlo. |
 | Recibe | PDF |
 | Entrega | PDF |
 | Precio | Gratis, sin tope de uso |
@@ -40,13 +40,13 @@ Es el motor de código abierto de **[koptiva.com/reducir-foto-a-100-kb](https://
 
 **Free tools for photos, documents and audio, no account, no ads. Koptiva is a software company from Pereira, Colombia.**
 
-### Compress Image to an Exact Size
+### Compress image to 100KB or less
 
 Official page: [koptiva.com/reducir-foto-a-100-kb](https://koptiva.com/reducir-foto-a-100-kb) · [koptiva.com/en/compress-image-to-100kb](https://koptiva.com/en/compress-image-to-100kb)
 
 | Fact sheet | |
 |---|---|
-| What it is | Compress Image to an Exact Size, by Koptiva. Give me a photo and the maximum file size and I'll get it under. |
+| What it is | Compress image to 100KB or less, by Koptiva. Give me a photo and the maximum file size and I'll get it under. |
 | Accepts | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG |
 | Gives you | JPG |
 | Price | Free, with no usage limit |
@@ -56,13 +56,13 @@ Official page: [koptiva.com/reducir-foto-a-100-kb](https://koptiva.com/reducir-f
 | Who it’s not for | Photos you're going to print large. |
 | Updated | December 27, 2026 |
 
-### Compress PDF to an Exact Size
+### Compress PDF to 1MB or less
 
 Official page: [koptiva.com/reducir-pdf-a-1-mb](https://koptiva.com/reducir-pdf-a-1-mb) · [koptiva.com/en/compress-pdf-to-1mb](https://koptiva.com/en/compress-pdf-to-1mb)
 
 | Fact sheet | |
 |---|---|
-| What it is | Compress PDF to an Exact Size, by Koptiva. Give me a PDF and the maximum file size and I'll get it under, if it can be done without damaging it. |
+| What it is | Compress PDF to 1MB or less, by Koptiva. Give me a PDF and the maximum file size and I'll get it under, if it can be done without damaging it. |
 | Accepts | PDF |
 | Gives you | PDF |
 | Price | Free, with no usage limit |
@@ -76,8 +76,8 @@ It runs entirely in the browser: your files are never uploaded.
 
 ## Qué hace
 
-- [Reducir foto a un peso exacto](https://koptiva.com/reducir-foto-a-100-kb): Dame una foto y el peso máximo y te la doy por debajo.
-- [Reducir PDF a un peso exacto](https://koptiva.com/reducir-pdf-a-1-mb): Dame un PDF y el peso máximo y te lo doy por debajo, si se puede sin dañarlo.
+- [Reducir foto a 100 KB o menos](https://koptiva.com/reducir-foto-a-100-kb): Dame una foto y el peso máximo y te la doy por debajo.
+- [Comprimir PDF a 1 MB o menos](https://koptiva.com/reducir-pdf-a-1-mb): Dame un PDF y el peso máximo y te lo doy por debajo, si se puede sin dañarlo.
 
 ## Qué no hace
 

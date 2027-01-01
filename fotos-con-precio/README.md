@@ -1,4 +1,4 @@
-# Fotos con precio y catálogo
+# Catálogo con precios
 
 **Herramientas gratuitas para fotos, documentos y audios, sin cuenta ni anuncios. Koptiva es una empresa de software de Pereira, Colombia.**
 
@@ -6,7 +6,7 @@ Página oficial: [koptiva.com/poner-precio-a-fotos](https://koptiva.com/poner-pr
 
 | Ficha de datos | |
 |---|---|
-| Qué es | Fotos con precio y catálogo, de Koptiva. Dame tus fotos con nombre y precio y te doy publicaciones, historias y un catálogo. |
+| Qué es | Catálogo con precios, de Koptiva. Dame tus fotos con nombre y precio y te doy publicaciones, historias y un catálogo. |
 | Recibe | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG |
 | Entrega | JPG, PDF |
 | Precio | Gratis, sin tope de uso |
@@ -26,7 +26,7 @@ Official page: [koptiva.com/poner-precio-a-fotos](https://koptiva.com/poner-prec
 
 | Fact sheet | |
 |---|---|
-| What it is | Photos with Prices and Catalog, by Koptiva. Give me your photos with a name and price and I'll give you posts, stories and a catalog. |
+| What it is | Product catalog with prices, by Koptiva. Give me your photos with a name and price and I'll give you posts, stories and a catalog. |
 | Accepts | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG |
 | Gives you | JPG, PDF |
 | Price | Free, with no usage limit |
@@ -40,7 +40,7 @@ It runs entirely in the browser: your files are never uploaded.
 
 ## Qué hace
 
-- [Fotos con precio y catálogo](https://koptiva.com/poner-precio-a-fotos): Dame tus fotos con nombre y precio y te doy publicaciones, historias y un catálogo.
+- [Catálogo con precios](https://koptiva.com/poner-precio-a-fotos): Dame tus fotos con nombre y precio y te doy publicaciones, historias y un catálogo.
 
 ## Qué no hace
 

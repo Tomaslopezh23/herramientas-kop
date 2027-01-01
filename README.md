@@ -46,11 +46,11 @@ El código abierto de las herramientas de [koptiva.com](https://koptiva.com) que
 | [Quitar fondo negro de un PDF](https://koptiva.com/quitar-fondo-negro-pdf) | Dame un PDF de fondo negro y te lo doy en blanco, para imprimir sin gastar tinta. | PDF | PDF | [ver](./invertir-pdf) |
 | [Dividir foto en cuadrícula](https://koptiva.com/dividir-foto-en-cuadricula) | Dame una foto y te doy las piezas para armarla en tu perfil, en orden de subida. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [ver](./ajustar-foto) |
 | [Foto en círculo](https://koptiva.com/recortar-foto-en-circulo) | Dame una foto o un logo y te lo doy listo para el círculo del perfil. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG, PNG | [ver](./ajustar-foto) |
-| [Reducir foto a un peso exacto](https://koptiva.com/reducir-foto-a-100-kb) | Dame una foto y el peso máximo y te la doy por debajo. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [ver](./peso-exacto) |
+| [Reducir foto a 100 KB o menos](https://koptiva.com/reducir-foto-a-100-kb) | Dame una foto y el peso máximo y te la doy por debajo. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [ver](./peso-exacto) |
 | [Quitar HDR a una foto](https://koptiva.com/quitar-hdr-a-una-foto) | Dame una foto que brilla de más o se ve oscura y te la doy normal. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [ver](./luz-de-la-foto) |
 | [Foto completa sin recortar](https://koptiva.com/foto-completa-instagram) | Dame tus fotos y te las doy enteras, con el formato de Instagram. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [ver](./ajustar-foto) |
 | [Fotos 3×4 en una hoja](https://koptiva.com/varias-fotos-3x4-en-una-hoja) | Dame tus fotos de carné y te doy la hoja llena, lista para imprimir y cortar. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | PDF | [ver](./imprimir-a-medida) |
-| [Fotos con precio y catálogo](https://koptiva.com/poner-precio-a-fotos) | Dame tus fotos con nombre y precio y te doy publicaciones, historias y un catálogo. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG, PDF | [ver](./fotos-con-precio) |
+| [Catálogo con precios](https://koptiva.com/poner-precio-a-fotos) | Dame tus fotos con nombre y precio y te doy publicaciones, historias y un catálogo. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG, PDF | [ver](./fotos-con-precio) |
 | [Gemini a Word](https://koptiva.com/gemini-a-word) | Pega lo que te respondió Gemini y te doy un Word bien hecho. | Texto pegado | DOCX, PDF | [ver](https://github.com/Tomaslopezh23/chatgpt-a-word) |
 | [Girar PDF](https://koptiva.com/girar-pdf) | Dame un PDF torcido y te lo doy derecho, y se queda así. | PDF | PDF | [ver](./editar-pdf) |
 | [HEIC a PDF](https://koptiva.com/heic-a-pdf) | Dame las fotos HEIC de tu iPhone y te doy un solo PDF. | HEIC, JPG, PNG, WebP | PDF | [ver](./fotos-a-pdf) |
@@ -71,7 +71,7 @@ El código abierto de las herramientas de [koptiva.com](https://koptiva.com) que
 | [Opus a MP3](https://koptiva.com/opus-a-mp3) | Dame una nota de voz en Opus y te doy un MP3 que suena en todo. | OPUS, OGG | MP3 | [ver](./convertir-audio) |
 | [Ordenar hashtags](https://koptiva.com/ordenar-hashtags) | Dame tus hashtags y te los doy limpios, sin repetidos y en grupos de cinco. | El texto que escribas | Texto para copiar | [ver](./texto-para-copiar) |
 | [PDF a JPG](https://koptiva.com/pdf-a-jpg) | Dame un PDF y te doy cada página como una imagen JPG. | PDF | JPG | [ver](./pdf-a-jpg) |
-| [Reducir PDF a un peso exacto](https://koptiva.com/reducir-pdf-a-1-mb) | Dame un PDF y el peso máximo y te lo doy por debajo, si se puede sin dañarlo. | PDF | PDF | [ver](./peso-exacto) |
+| [Comprimir PDF a 1 MB o menos](https://koptiva.com/reducir-pdf-a-1-mb) | Dame un PDF y el peso máximo y te lo doy por debajo, si se puede sin dañarlo. | PDF | PDF | [ver](./peso-exacto) |
 | [PNG a JPG](https://koptiva.com/png-a-jpg) | Dame una imagen PNG y te doy un JPG, casi siempre más liviano. | PNG | JPG | [ver](./convertir-imagen) |
 | [Portada para Reels](https://koptiva.com/portada-para-reels) | Dame una foto y un título y te doy la portada del Reel, sin que el perfil la corte. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [ver](./ajustar-foto) |
 | [Portadas para destacadas](https://koptiva.com/portadas-para-historias-destacadas) | Dame los nombres de tus destacadas y te doy todas las portadas iguales. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | PNG | [ver](./ajustar-foto) |
@@ -133,11 +133,11 @@ Open-source engines behind [koptiva.com/en/tools](https://koptiva.com/en/tools).
 | [Invert PDF Colors](https://koptiva.com/en/invert-pdf-colors) | Give me a PDF with a black background and I'll give it back with a white one, to print without wasting ink. | PDF | PDF | [code](./invertir-pdf) |
 | [Instagram Grid Maker](https://koptiva.com/en/instagram-grid-maker) | Give me a photo and I'll give you the pieces to build it on your profile, in upload order. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [code](./ajustar-foto) |
 | [Crop Image to Circle](https://koptiva.com/en/crop-image-to-circle) | Give me a photo or a logo and I'll get it ready for the profile circle. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG, PNG | [code](./ajustar-foto) |
-| [Compress Image to an Exact Size](https://koptiva.com/en/compress-image-to-100kb) | Give me a photo and the maximum file size and I'll get it under. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [code](./peso-exacto) |
+| [Compress image to 100KB or less](https://koptiva.com/en/compress-image-to-100kb) | Give me a photo and the maximum file size and I'll get it under. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [code](./peso-exacto) |
 | [HDR to SDR Photo](https://koptiva.com/en/hdr-to-sdr-photo) | Give me a photo that's too bright or looks dark and I'll give it back normal. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [code](./luz-de-la-foto) |
 | [No Crop for Instagram](https://koptiva.com/en/no-crop-instagram) | Give me your photos and I'll give them back whole, in Instagram's format. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [code](./ajustar-foto) |
 | [Passport Photos on One Sheet](https://koptiva.com/en/passport-photos-on-4x6-sheet) | Give me your ID photos and I'll give you a full sheet, ready to print and cut. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | PDF | [code](./imprimir-a-medida) |
-| [Photos with Prices and Catalog](https://koptiva.com/en/add-price-to-photos) | Give me your photos with a name and price and I'll give you posts, stories and a catalog. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG, PDF | [code](./fotos-con-precio) |
+| [Product catalog with prices](https://koptiva.com/en/add-price-to-photos) | Give me your photos with a name and price and I'll give you posts, stories and a catalog. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG, PDF | [code](./fotos-con-precio) |
 | [Gemini to Word](https://koptiva.com/en/gemini-to-word) | Paste Gemini's answer and I'll give you a properly formatted Word document. | Pasted text | DOCX, PDF | [code](https://github.com/Tomaslopezh23/chatgpt-a-word) |
 | [Rotate PDF](https://koptiva.com/en/rotate-pdf) | Give me a sideways PDF and I'll give it back the right way up, and it stays that way. | PDF | PDF | [code](./editar-pdf) |
 | [HEIC to PDF](https://koptiva.com/en/heic-to-pdf) | Give me the HEIC photos from your iPhone and I'll give you a single PDF. | HEIC, JPG, PNG, WebP | PDF | [code](./fotos-a-pdf) |
@@ -158,7 +158,7 @@ Open-source engines behind [koptiva.com/en/tools](https://koptiva.com/en/tools).
 | [Opus to MP3](https://koptiva.com/en/opus-to-mp3) | Give me a voice message in Opus and I'll give you an MP3 that plays on everything. | OPUS, OGG | MP3 | [code](./convertir-audio) |
 | [Hashtag Organizer](https://koptiva.com/en/hashtag-organizer) | Give me your hashtags and I'll give them back clean, with no repeats and in groups of five. | The text you type | Text to copy | [code](./texto-para-copiar) |
 | [PDF to JPG](https://koptiva.com/en/pdf-to-jpg) | Give me a PDF and I'll give you each page as a JPG image. | PDF | JPG | [code](./pdf-a-jpg) |
-| [Compress PDF to an Exact Size](https://koptiva.com/en/compress-pdf-to-1mb) | Give me a PDF and the maximum file size and I'll get it under, if it can be done without damaging it. | PDF | PDF | [code](./peso-exacto) |
+| [Compress PDF to 1MB or less](https://koptiva.com/en/compress-pdf-to-1mb) | Give me a PDF and the maximum file size and I'll get it under, if it can be done without damaging it. | PDF | PDF | [code](./peso-exacto) |
 | [PNG to JPG](https://koptiva.com/en/png-to-jpg) | Give me a PNG image and I'll give you a JPG, almost always a smaller file. | PNG | JPG | [code](./convertir-imagen) |
 | [Reels Cover](https://koptiva.com/en/reels-cover-safe-zone) | Give me a photo and a title and I'll give you a Reel cover your profile won't cut off. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | JPG | [code](./ajustar-foto) |
 | [Instagram Highlight Covers](https://koptiva.com/en/instagram-highlight-covers) | Give me the names of your highlights and I'll give you matching covers for all of them. | JPG, PNG, WebP, HEIC, AVIF, GIF, SVG | PNG | [code](./ajustar-foto) |
