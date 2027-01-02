@@ -1,0 +1,17 @@
+{
+  "name": "kop-cuentas-de-precio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame lo que tienes y qué lleva cada combo y te digo cuántos puedes vender sin quedarte corto.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/calculadora-de-combos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "cuentas-de-precio"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {}
+}

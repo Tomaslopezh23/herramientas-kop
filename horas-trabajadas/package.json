@@ -1,0 +1,17 @@
+{
+  "name": "kop-horas-trabajadas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame tus horas de entrada y salida y te doy el total de la semana, sin los descansos.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/calcular-horas-trabajadas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "horas-trabajadas"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {}
+}

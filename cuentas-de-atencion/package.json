@@ -1,0 +1,17 @@
+{
+  "name": "kop-cuentas-de-atencion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dime cuántas veces escribes lo mismo y te digo cuánto tiempo ahorras si lo guardas.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/tiempo-que-ahorra-una-respuesta",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "cuentas-de-atencion"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {}
+}
