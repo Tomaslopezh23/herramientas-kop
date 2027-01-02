@@ -1,0 +1,20 @@
+{
+  "name": "kop-firma-de-correo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame tu nombre y tus datos y te doy tu firma lista para pegar en Gmail u Outlook.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/crear-firma-de-correo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "firma-de-correo"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4"
+  }
+}

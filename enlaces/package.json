@@ -1,0 +1,23 @@
+{
+  "name": "kop-enlaces",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame tu página y tu lista de creadores y te doy un enlace UTM para cada uno.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/generador-de-utm",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "enlaces"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^1.4.4"
+  }
+}

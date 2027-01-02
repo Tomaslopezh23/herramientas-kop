@@ -1,0 +1,20 @@
+{
+  "name": "kop-colores",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame el color de la letra y el del fondo y te digo si se lee, o qué color parecido sí.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/comprobar-contraste",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "colores"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "kop-codigos-en-hoja",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame tu número o tu referencia y te doy el código de barras, uno solo o una hoja para imprimir.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/crear-codigo-de-barras",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "codigos-en-hoja"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "jsqr": "^1.4.0",
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode-generator": "^1.4.4"
+  }
+}
