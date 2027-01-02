@@ -1,0 +1,17 @@
+{
+  "name": "kop-cuentas-de-estudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame lo que respondieron dos personas y te digo en qué coinciden y en qué casos no.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/acuerdo-entre-dos-evaluadores",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "cuentas-de-estudio"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {}
+}

@@ -1,0 +1,19 @@
+{
+  "name": "kop-cuentas-de-redes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame las interacciones y el alcance de tus publicaciones y te doy su engagement, con la cuenta a la vista.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/calcular-engagement",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "cuentas-de-redes"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "mediabunny": "^1.66.8"
+  }
+}
