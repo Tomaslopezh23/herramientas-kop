@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -32,7 +53,8 @@ function pinta(x, w, h) {
     const bien = x.getImageData(w - 1, h - 1, 1, 1).data[3] === 255;
     x.clearRect(w - 1, h - 1, 1, 1);
     return bien;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -41,7 +63,8 @@ async function miniaturaDe(de, w, h, tipo = "image/jpeg") {
   try {
     c.getContext("2d").drawImage(de, 0, 0, mw, mh);
     return URL.createObjectURL(await aBlob(c, tipo, 0.82));
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   } finally {
     soltarLienzo(c);
@@ -58,7 +81,8 @@ async function reabrir(b) {
   try {
     const img = await abrirImagen(url), w = img.naturalWidth, h = img.naturalHeight;
     return w && h ? { w, h, miniatura: await miniaturaDe(img, w, h, b.type === "image/png" ? "image/png" : "image/jpeg") } : null;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   } finally {
     URL.revokeObjectURL(url);
@@ -125,7 +149,8 @@ async function convertirImagen(file, { a = "jpg", calidad = 0.92, anchoSvg = 2e3
     let img;
     try {
       img = await abrirImagen(url);
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       throw new Fallo(/avif/i.test(file.type + file.name) || /avi[fs]/.test(letras(ini, 8, 24)) ? "avif_no_compatible" : esSvg(file) || conocida(file, ini) ? "danado" : "no_compatible");
     }
     w || (w = img.naturalWidth);

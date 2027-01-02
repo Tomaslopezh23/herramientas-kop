@@ -14,6 +14,8 @@
 // worker y en Node (scripts/pruebas-kop-heic.mjs). Si algo del archivo no
 // cuadra, devuelve null y el JPG sale sin datos: nunca rompe la conversión.
 
+import { apuntar } from "../rastro";
+
 const LATIN = new TextDecoder("latin1");
 const ASCII = (b: Uint8Array, i: number, n: number) => LATIN.decode(b.subarray(i, i + n));
 
@@ -175,7 +177,7 @@ export async function exifDeHeif(archivo: Blob): Promise<Uint8Array | null> {
       p += tam;
     }
     return null;
-  } catch {
+  } catch (e_) { apuntar(e_);
     return null;
   }
 }
@@ -310,7 +312,7 @@ export function rehacerExif(tiff: Uint8Array | null, opc: OpcionesExif): Uint8Ar
       w.setUint32(p, 0, le); // sin IFD siguiente (sin miniatura)
     }
     return sal;
-  } catch {
+  } catch (e_) { apuntar(e_);
     return null;
   }
 }

@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -30,7 +51,8 @@ async function miniaturaDe(de, w, h, tipo = "image/jpeg") {
   try {
     c.getContext("2d").drawImage(de, 0, 0, mw, mh);
     return URL.createObjectURL(await aBlob(c, tipo, 0.82));
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   } finally {
     soltarLienzo(c);
@@ -47,7 +69,8 @@ async function reabrir(b) {
   try {
     const img = await abrirImagen(url), w = img.naturalWidth, h = img.naturalHeight;
     return w && h ? { w, h, miniatura: await miniaturaDe(img, w, h, b.type === "image/png" ? "image/png" : "image/jpeg") } : null;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   } finally {
     URL.revokeObjectURL(url);
@@ -213,7 +236,7 @@ async function imagenesDeOffice(f) {
   if (ini[0] === 208 && ini[1] === 207) fallar(/\.(ppt|pps|doc|xls)$/i.test(f.name) ? "formato_viejo" : "con_contrasena");
   if (ini[0] !== 80 || ini[1] !== 75) fallar("no_es_office");
   const { default: Zip } = await import("jszip");
-  const z = await Zip.loadAsync(f).catch(() => fallar("danado")), T = Object.keys(z.files);
+  const z = await Zip.loadAsync(f).catch((e_) => fallar("danado", e_)), T = Object.keys(z.files);
   const tipo = T.some((n) => n.startsWith("ppt/")) ? "ppt" : T.some((n) => n.startsWith("word/")) ? "word" : T.some((n) => n.startsWith("xl/")) ? "xl" : T.includes("content.xml") ? "odf" : fallar("no_es_office");
   const extDe = (n) => n.split(".").pop().toLowerCase();
   const media = T.filter((n) => !z.files[n].dir && (tipo === "odf" ? n.startsWith("Pictures/") : n.startsWith(tipo + "/media/")) && TIPO[extDe(n)]), uso = new Map(media.map((n) => [n, /* @__PURE__ */ new Set()])), fondo = /* @__PURE__ */ new Set();
@@ -226,7 +249,8 @@ async function imagenesDeOffice(f) {
         const n = R.get(s.getAttribute("r:id"))?.split("/").pop();
         if (n) orden.set(n, i + 1);
       });
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
     }
     for (const n of T.filter((x) => /^ppt\/(slides|slideLayouts|slideMasters)\/_rels\/.+\.rels$/.test(x))) {
       const s = await z.file(n).async("string"), enDia = n.includes("/slides/"), dia = orden.get(n.split("/").pop().replace(".rels", ""));
@@ -240,7 +264,7 @@ async function imagenesDeOffice(f) {
   const r = [];
   let peso = 0;
   for (const n of media) {
-    const u = await z.file(n).async("uint8array").catch(() => fallar("danado")), ext = extDe(n), en = [...uso.get(n) ?? []].sort((a, b) => a - b);
+    const u = await z.file(n).async("uint8array").catch((e_) => fallar("danado", e_)), ext = extDe(n), en = [...uso.get(n) ?? []].sort((a, b) => a - b);
     if ((peso += u.length) > TOPE_PESO) fallar("muy_grande");
     r.push({ blob: new Blob([u], { type: TIPO[ext] }), nombre: "", ext, en, deFondo: !en.length && fondo.has(n), seVe: !/^(emf|wmf|tiff?)$/.test(ext), original: n.split("/").pop() });
   }
@@ -267,7 +291,8 @@ var office = {
       img.src = u;
       try {
         await img.decode();
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         x.seVe = false;
         bien = false;
       } finally {

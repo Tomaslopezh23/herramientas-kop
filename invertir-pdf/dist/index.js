@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -30,7 +51,7 @@ async function abrir(f) {
     d = await PDFDocument.load(await f.arrayBuffer(), { updateMetadata: false });
     d.getPageCount();
   } catch (e) {
-    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible");
+    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible", e);
   }
   return d.getPageCount() ? d : fallar("pdf_ilegible");
 }
@@ -38,7 +59,8 @@ var guardarPdf = async (d) => new Blob([await d.save()], { type: "application/pd
 async function tienePaginas(salida, n) {
   try {
     return (await abrir(salida)).getPageCount() === n;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -61,7 +83,8 @@ function pinta(x, w, h) {
     const bien = x.getImageData(w - 1, h - 1, 1, 1).data[3] === 255;
     x.clearRect(w - 1, h - 1, 1, 1);
     return bien;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -216,10 +239,10 @@ async function invertirPdf(f, paginas, aNegro = false) {
     if (!p) fallar("rango_malo");
     const b = p.getMediaBox(), n = p.node;
     n.normalize?.();
-    const re = n.getInheritableAttribute(N("Resources")), rec = ((re && x.lookup(re, PDFDict)) ?? x.obj({})).clone(x), eg = rec.lookup(N("ExtGState")), g = eg instanceof PDFDict ? eg.clone(x) : x.obj({});
-    g.set(N("KopInv"), inv);
-    g.set(N("KopSube"), sub);
-    rec.set(N("ExtGState"), g);
+    const re = n.getInheritableAttribute(N("Resources")), rec = ((re && x.lookup(re, PDFDict)) ?? x.obj({})).clone(x), eg = rec.lookup(N("ExtGState")), g2 = eg instanceof PDFDict ? eg.clone(x) : x.obj({});
+    g2.set(N("KopInv"), inv);
+    g2.set(N("KopSube"), sub);
+    rec.set(N("ExtGState"), g2);
     n.set(N("Resources"), rec);
     const caja = `${b.x} ${b.y} ${b.width} ${b.height} re f`, c = n.get(N("Contents")), k = c && x.lookup(c), l = PDFArray.withContext(x);
     l.push(trazo(`q 1 g ${caja} Q q

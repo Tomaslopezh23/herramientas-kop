@@ -1,0 +1,22 @@
+{
+  "name": "kop-documento-con-diseno",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame las noticias y fotos de la familia y te doy una hoja con letra grande para la nevera.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/boletin-familiar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "documento-con-diseno"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "pdf-lib": "^1.17.1"
+  }
+}

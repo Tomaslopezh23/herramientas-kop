@@ -3,6 +3,7 @@
 //
 // El trabajo corre en un trabajador. Si no arranca o se cae, se hace en la página con el mismo código (./trabajo.ts).
 
+import { apuntar, sumarCausas } from "../rastro";
 import type { MotorArchivo } from "../contrato";
 import type { Leido } from "./leer";
 import type { CodigoVer, Respuesta } from "./trabajo";
@@ -18,10 +19,10 @@ function abrir(): Worker | null {
   if (obrero || typeof Worker === "undefined") return obrero;
   try {
     obrero = new Worker(new URL("./trabajador.ts", import.meta.url));
-    obrero.onmessage = (e) => { esperan.get(e.data.id)?.(e.data.r); esperan.delete(e.data.id); };
+    obrero.onmessage = (e) => { sumarCausas(e.data.causas); esperan.get(e.data.id)?.(e.data.r); esperan.delete(e.data.id); };
     // Se cayó: los que esperaban lo intentan en la página.
-    obrero.onerror = () => { obrero?.terminate(); obrero = null; const l = [...esperan.values()]; esperan.clear(); for (const f of l) f(null); };
-  } catch { obrero = null; }
+    obrero.onerror = (e) => { apuntar(e); obrero?.terminate(); obrero = null; const l = [...esperan.values()]; esperan.clear(); for (const f of l) f(null); };
+  } catch (e_) { apuntar(e_); obrero = null; }
   return obrero;
 }
 async function pedir<T>(que: "leer" | "quitar", archivo: Blob, nombre: string): Promise<Respuesta<T>> {
@@ -31,7 +32,7 @@ async function pedir<T>(que: "leer" | "quitar", archivo: Blob, nombre: string): 
   try {
     const t = await trabajo();
     return (que === "leer" ? await t.hacerLeer(archivo) : await t.hacerQuitar(archivo, nombre)) as unknown as Respuesta<T>;
-  } catch { return { ok: false, codigo: "carga" }; }
+  } catch (e_) { apuntar(e_); return { ok: false, codigo: "carga" }; }
 }
 
 export const motor: MotorArchivo<null, Revisado, CodigoVer> = {
@@ -52,7 +53,7 @@ export async function quitar(archivo: File): Promise<({ ok: true } & Limpio) | {
       fuente = await heicTo({ blob: archivo, type: "image/jpeg", quality: 0.92 });
       nombre = nombre.replace(/\.(heic|heif|avif)$/i, "") + ".jpg";
       convertida = true;
-    } catch { return { ok: false, codigo: "heic" }; }
+    } catch (e_) { apuntar(e_); return { ok: false, codigo: "heic" }; }
     r = await pedir<{ blob: Blob; queda: Leido }>("quitar", fuente, nombre);
   }
   if (!r.ok) return r;

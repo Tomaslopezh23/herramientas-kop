@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -125,7 +146,8 @@ async function comprobarLibro(salida, { hojas }) {
         return typeof c.v === "number" ? typeof x?.v === "number" && Math.abs(x.v - c.v) <= Math.abs(c.v) * 1e-12 : String(x?.v).replace(/\r\n?/g, "\n") === c.v;
       }));
     });
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }

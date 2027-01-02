@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -32,7 +53,8 @@ function pinta(x, w, h) {
     const bien = x.getImageData(w - 1, h - 1, 1, 1).data[3] === 255;
     x.clearRect(w - 1, h - 1, 1, 1);
     return bien;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -102,7 +124,8 @@ async function convertirImagen(file, { a = "jpg", calidad = 0.92, anchoSvg = 2e3
     let img;
     try {
       img = await abrirImagen(url);
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       throw new Fallo(/avif/i.test(file.type + file.name) || /avi[fs]/.test(letras(ini, 8, 24)) ? "avif_no_compatible" : esSvg(file) || conocida(file, ini) ? "danado" : "no_compatible");
     }
     w || (w = img.naturalWidth);
@@ -273,7 +296,8 @@ async function exifDeHeif(archivo) {
       p += tam;
     }
     return null;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   }
 }
@@ -389,7 +413,8 @@ async function convertir(archivo, a = "jpg") {
       try {
         const f = await cargarHeicTo();
         jpg = await aImagen(await f({ blob: archivo, type: "bitmap" }), false, a);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -397,7 +422,8 @@ async function convertir(archivo, a = "jpg") {
       try {
         via = "navegador";
         jpg = await aImagen(await createImageBitmap(archivo), !heif && a === "jpg", a);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -412,7 +438,8 @@ async function convertir(archivo, a = "jpg") {
           comprobable = false;
           via = "heic2any";
         }
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -421,7 +448,8 @@ async function convertir(archivo, a = "jpg") {
     if (!cabecera) return { ok: false, codigo: "no_se_pudo" };
     const tiff = heif ? await exifDeHeif(archivo) : esJpeg ? exifDeJpeg(await cabeceraJpeg(archivo) ?? new Uint8Array()) : null;
     return { ok: true, base: jpg.blob, cabecera, tiff, ancho: jpg.ancho, alto: jpg.alto, yaEraJpg: false, a, via, comprobable, nombre: nombreNuevo(archivo.name, a), fecha };
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return { ok: false, codigo: "no_se_pudo" };
   }
 }
@@ -471,7 +499,7 @@ async function abrir(f) {
     if (!w || !h) fallar("danado");
     return { img, w, h, f, real: { w, h } };
   } catch (e) {
-    throw e instanceof Fallo ? e : new Fallo("danado");
+    throw e instanceof Fallo ? e : new Fallo("danado", e);
   } finally {
     setTimeout(() => URL.revokeObjectURL(u), 0);
   }
@@ -519,7 +547,7 @@ async function abrir2(f) {
     d = await PDFDocument.load(await f.arrayBuffer(), { updateMetadata: false });
     d.getPageCount();
   } catch (e) {
-    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible");
+    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible", e);
   }
   return d.getPageCount() ? d : fallar("pdf_ilegible");
 }
@@ -542,7 +570,8 @@ function jpgLimpio(b) {
       try {
         const t = o + 10, le = v.getUint16(t) === 18761, d = t + v.getUint32(t + 4, le);
         for (let i = 0, c = v.getUint16(d, le); i < c; i++) if (v.getUint16(d + 2 + i * 12, le) === 274) orientacion = v.getUint16(d + 10 + i * 12, le);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
       }
     }
     const icc = m === 226 && letras2(seg, 4, 11) === "ICC_PROFILE";
@@ -580,14 +609,16 @@ async function fotosAPdf(fotos, { hoja = "carta", margen = 24, heicAJpg, avance 
         img = await redibujar();
       } else try {
         img = await pdf.embedJpg(l.bytes);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         img = null;
       }
     } else if (b[0] === 137) {
       try {
         img = await pdf.embedPng(b);
         await img.embed();
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         img = null;
       }
     } else img = await redibujar();
@@ -740,8 +771,8 @@ function bloques(c, { hueco = 0.035, minimo = 0.05 } = {}) {
       for (let p = a; p <= z; p++) {
         if (vacia(eje, p, k)) ini ?? (ini = p);
         else if (ini !== null) {
-          const g = (p - ini) / (eje ? H : W);
-          if (g > hueco && (!mejor || g > mejor.g)) mejor = { g, eje, en: p + ini >> 1 };
+          const g2 = (p - ini) / (eje ? H : W);
+          if (g2 > hueco && (!mejor || g2 > mejor.g)) mejor = { g: g2, eje, en: p + ini >> 1 };
           ini = null;
         }
       }
@@ -823,7 +854,8 @@ var motor = {
     try {
       const P = (await abrir2(salida)).getPages();
       return { completa: P.length === h.paginas && P.every((p) => Math.abs(p.getWidth() - h.W) < 0.1 && Math.abs(p.getHeight() - h.H) < 0.1), miniatura: null };
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       return { completa: false, miniatura: null };
     }
   }

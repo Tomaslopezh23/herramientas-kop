@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -54,7 +75,8 @@ async function duracionDe(b) {
   try {
     const p = await e.getPrimaryAudioTrack();
     return p ? await dura(p) : null;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   } finally {
     e.dispose();
@@ -67,13 +89,14 @@ async function aMp3(file, { desde, hasta, avance, kbps = KBPS, sinCodecs = false
     let p = null;
     try {
       p = await input.getPrimaryAudioTrack();
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       fallar(/\.(m4p|amr|wma|wmv|avi|3gp|aiff?|mid)$/i.test(file.name) ? "audio_no_compatible" : "danado");
     }
     if (!p) fallar(await input.getPrimaryVideoTrack().catch(() => null) ? "sin_audio" : "danado");
     const pista = p, et = await input.getMetadataTags().catch(() => ({}));
     const tags = { title: et.title, artist: et.artist, album: et.album };
-    const todo = await dura(pista).catch(() => fallar("danado")), tramo2 = desde !== void 0 || hasta !== void 0 ? { a: Math.max(0, desde ?? 0), z: Math.min(todo, hasta ?? todo) } : null;
+    const todo = await dura(pista).catch((e_) => fallar("danado", e_)), tramo2 = desde !== void 0 || hasta !== void 0 ? { a: Math.max(0, desde ?? 0), z: Math.min(todo, hasta ?? todo) } : null;
     const segundos = tramo2 ? tramo2.z - tramo2.a : todo;
     if (tramo2 && !(segundos >= 0.2)) fallar("muy_corto");
     const target = new M.BufferTarget(), output = new M.Output({ format: new M.Mp3OutputFormat(), target }), audio = { codec: "mp3", bitrate: kbps * 1e3 };
@@ -85,7 +108,8 @@ async function aMp3(file, { desde, hasta, avance, kbps = KBPS, sinCodecs = false
       if (avance) c.onProgress = avance;
       try {
         await c.execute();
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         fallar("danado");
       }
     } else {
@@ -132,7 +156,8 @@ async function soloAudio(M, input, ogg) {
     if (!c.isValid) return null;
     await c.execute();
     return new Blob([target.buffer]);
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   }
 }
@@ -175,7 +200,8 @@ async function* pedazos(M, file, input, pista, segundos, tope) {
   let b;
   try {
     b = await new OfflineAudioContext(canales, 1, 44100).decodeAudioData(datos);
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     throw new Fallo("audio_no_compatible");
   }
   const paso = b.sampleRate * 10, ch = Array.from({ length: Math.min(2, b.numberOfChannels) }, (_, k) => b.getChannelData(k));
@@ -191,11 +217,12 @@ async function picosDe(file, n, { avance, sinCodecs = false, tope = TOPE_MEMORIA
     let p = null;
     try {
       p = await input.getPrimaryAudioTrack();
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       fallar(/\.(m4p|amr|wma|wmv|avi|3gp|aiff?|mid)$/i.test(file.name) ? "audio_no_compatible" : "danado");
     }
     if (!p) fallar(await input.getPrimaryVideoTrack().catch(() => null) ? "sin_audio" : "danado");
-    const pista = p, duracion = await dura(pista).catch(() => fallar("danado")), R = new Float32Array(n);
+    const pista = p, duracion = await dura(pista).catch((e_) => fallar("danado", e_)), R = new Float32Array(n);
     const mira = (c, hz, t) => {
       for (let i = 0; i < c.length; i += 16) {
         const k = Math.floor((t + i / hz) / duracion * n), v = Math.abs(c[i]);
@@ -213,7 +240,8 @@ async function picosDe(file, n, { avance, sinCodecs = false, tope = TOPE_MEMORIA
           avance?.(Math.min(1, t / duracion));
           if (vigente && !vigente()) break;
         }
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         fallar("danado");
       }
     } else {

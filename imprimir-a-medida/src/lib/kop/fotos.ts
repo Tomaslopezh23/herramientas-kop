@@ -54,7 +54,7 @@ export async function abrir(f: File): Promise<Foto> {
     const img = await abrirImagen(u), w = img.naturalWidth, h = img.naturalHeight;
     if (!w || !h) fallar("danado");
     return { img, w, h, f, real: { w, h } };
-  } catch (e) { throw e instanceof Fallo ? e : new Fallo("danado"); } finally { setTimeout(() => URL.revokeObjectURL(u), 0); }
+  } catch (e) { throw e instanceof Fallo ? e : new Fallo("danado", e); } finally { setTimeout(() => URL.revokeObjectURL(u), 0); }
 }
 /** Una copia de hasta `lado` píxeles, en un lienzo: para juntar varias en una sola imagen sin tener todas las grandes abiertas. */
 export async function abrirReducida(f: File, lado = 2400): Promise<Foto & { img: HTMLCanvasElement }> {

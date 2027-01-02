@@ -1,13 +1,14 @@
 // src/lib/kop/abrir-winmail/abrir.ts — hk10 · Un winmail.dat (TNEF, de Outlook) → el mensaje y sus archivos.
 // El formato: [MS-OXTNEF] para el sobre, [MS-OXRTFCP] para el RTF comprimido. Lanza Fallo con su código.
 
+import { apuntar } from "../rastro";
 import { fallar } from "../fallo";
 
 export interface Adjunto { nombre: string; blob: Blob; /** Un logo de la firma del correo. */ oculto: boolean; /** Un programa: se confirma antes de guardarlo. */ peligroso: boolean }
 export interface Mensaje { asunto?: string; de?: string; texto?: string; html?: string; rtf?: Uint8Array | null; /** El archivo llegó incompleto. */ cortado?: boolean }
 interface Crudo { nombre?: string; datos?: Uint8Array; mime?: string; oculto?: boolean }
 
-const decir = (q: Uint8Array, e: string) => { let t: string; try { t = new TextDecoder(e).decode(q); } catch { t = new TextDecoder("windows-1252").decode(q); } return t.replace(/\0+$/, ""); };
+const decir = (q: Uint8Array, e: string) => { let t: string; try { t = new TextDecoder(e).decode(q); } catch (e_) { apuntar(e_); t = new TextDecoder("windows-1252").decode(q); } return t.replace(/\0+$/, ""); };
 const PELIGROSOS = /\.(exe|js|jse|vbs|vbe|wsf|scr|bat|cmd|com|pif|lnk|msi|jar|hta|ps1|reg|cpl)$/i;
 
 export async function abrirWinmail(f: Blob): Promise<{ archivos: Adjunto[]; mensaje: Mensaje }> {
@@ -80,7 +81,7 @@ function mapi(d: Uint8Array, cp: string): Record<number, unknown> {
       }
       r[id] = val;
     }
-  } catch { /* hasta donde se pudo */ }
+  } catch (e_) { apuntar(e_); /* hasta donde se pudo */ }
   return r;
 }
 

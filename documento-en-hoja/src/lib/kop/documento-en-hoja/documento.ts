@@ -3,6 +3,7 @@
 // Encontrar las esquinas, enderezar la foto y ponerla en el PDF. Las esquinas van en fracciones de la foto, siempre en el orden
 // [arriba-izquierda, arriba-derecha, abajo-derecha, abajo-izquierda].
 
+import { apuntar } from "../rastro";
 import { fallar } from "../fallo";
 import { cabe, cx, lz, suelta, type Foto } from "../fotos";
 import { aBlob } from "../lienzo";
@@ -133,5 +134,5 @@ export async function medirHoja(b: Blob): Promise<{ paginas: number; lados: [num
     // pdf-lib escribe cada imagen como: mover · girar · escalar «w 0 0 h 0 0 cm» · dibujar «/Image… Do».
     const lados = [...t.matchAll(/([\d.]+) 0 0 ([\d.]+) 0 0 cm\s+(?:1 0 0 1 0 0 cm\s+)?\/\S+ Do/g)].map((m): [number, number] => [Number(m[1]) / PT, Number(m[2]) / PT]);
     return { paginas: d.getPageCount(), lados };
-  } catch { return null; }
+  } catch (e_) { apuntar(e_); return null; }
 }

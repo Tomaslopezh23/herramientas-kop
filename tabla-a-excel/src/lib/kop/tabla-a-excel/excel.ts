@@ -1,6 +1,7 @@
 // src/lib/kop/tabla-a-excel/excel.ts — hk8 · Las tablas en un .xlsx, cada una en su hoja, y la comprobación: se vuelve a abrir y se
 // compara celda por celda. Lanza Fallo("sin_tablas") si no hay ninguna.
 
+import { apuntar } from "../rastro";
 import { fallar } from "../fallo";
 import { masAncha, valores, type Celda, type Lectura, type Tabla } from "./tablas";
 
@@ -39,5 +40,5 @@ export async function comprobarLibro(salida: Blob, { hojas }: Libro): Promise<bo
         return typeof c.v === "number" ? typeof x?.v === "number" && Math.abs(x.v - c.v) <= Math.abs(c.v) * 1e-12 : String(x?.v).replace(/\r\n?/g, "\n") === c.v;
       }));
     });
-  } catch { return false; }
+  } catch (e_) { apuntar(e_); return false; }
 }

@@ -1,6 +1,7 @@
 // src/lib/kop/ver-metadatos/trabajo.ts — hk6 · Lo que hace el motor con un archivo: leerlo, o quitarle los datos y volver a
 // leerlo. Lo usan el trabajador (./trabajador.ts) y, si no arranca, la página (./motor.ts).
 
+import { apuntar } from "../rastro";
 import { leer, type CodigoLeer, type Leido, type Libs } from "./leer";
 
 const libs: Partial<Record<keyof Libs, Promise<unknown>>> = {};
@@ -14,6 +15,7 @@ const nucleo = () => import("../../limpiador/nucleo");
 export type CodigoVer = CodigoLeer | "tiff" | "heic" | "no_se_pudo";
 export type Respuesta<T> = ({ ok: true } & T) | { ok: false; codigo: CodigoVer };
 const codigoDe = (e: unknown): CodigoVer => {
+  apuntar(e);
   const x = e as { codigo?: string; heif?: boolean };
   return x?.heif ? "heic" : ((x?.codigo as CodigoVer) ?? "no_se_pudo");
 };
@@ -27,11 +29,11 @@ export async function hacerLeer(archivo: Blob): Promise<Respuesta<{ leido: Leido
 /** Limpia con el motor de Quitar IA (nucleo.js) y vuelve a leer lo que salió: `queda` es lo que de verdad quedó. */
 export async function hacerQuitar(archivo: Blob, nombre: string): Promise<Respuesta<{ blob: Blob; queda: Leido }>> {
   try {
-    const n = await nucleo().catch(() => { throw { codigo: "carga" }; });
+    const n = await nucleo().catch((e_) => { apuntar(e_); throw { codigo: "carga" }; });
     const tipo = n.detectar(new Uint8Array(await archivo.slice(0, 1024).arrayBuffer()));
     const con = {
-      ...(tipo === "zip" ? { JSZip: await cargar("JSZip").catch(() => { throw { codigo: "carga" }; }) } : {}),
-      ...(tipo === "pdf" ? { PDFLib: await cargar("PDFLib").catch(() => { throw { codigo: "carga" }; }) } : {}),
+      ...(tipo === "zip" ? { JSZip: await cargar("JSZip").catch((e_) => { apuntar(e_); throw { codigo: "carga" }; }) } : {}),
+      ...(tipo === "pdf" ? { PDFLib: await cargar("PDFLib").catch((e_) => { apuntar(e_); throw { codigo: "carga" }; }) } : {}),
     };
     const r = await n.limpiarArchivo(archivo, nombre, con, { conservar: false });
     return { ok: true, blob: r.blob, queda: await leer(r.blob, cargar) };

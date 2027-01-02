@@ -1,0 +1,22 @@
+{
+  "name": "kop-documento-de-negocio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame lo que vendes y sus precios y te doy la cotización en PDF con las cuentas hechas.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/crear-cotizacion",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "documento-de-negocio"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "pdfjs-dist": "^6.5.438",
+    "pdfmake": "^0.3.15"
+  }
+}

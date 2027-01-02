@@ -1,4 +1,5 @@
 // src/lib/kop/ver-metadatos/c2pa.ts — hk6 · Lo que dicen las credenciales C2PA de un archivo. No se comprueba su firma.
+import { apuntar } from "../rastro";
 import { asc, be16, be32, cajas, limpio, unir, utf8 } from "./bytes";
 
 export interface Manifiesto { generador: string; programa?: string; acciones: string[]; fuentes: string[]; fecha: string }
@@ -61,7 +62,7 @@ export function leerC2PA(b: Uint8Array): Manifiesto[] | null {
         if (h.t === "jumb") { ver(jumb(h.d), hondo + 1); continue; }
         if (h.t !== "cbor") continue;
         let v: any;
-        try { v = cbor(h.d); } catch { continue; }
+        try { v = cbor(h.d); } catch (e_) { apuntar(e_); continue; }
         if (/^c2pa\.claim/.test(n.etiqueta)) { const g = [].concat(v?.claim_generator_info ?? [])[0] as any; x.generador = limpio(g?.name || v?.claim_generator || ""); }
         if (/^c2pa\.actions/.test(n.etiqueta) && Array.isArray(v?.actions)) for (const a of v.actions) {
           x.acciones.push(limpio(a?.action));

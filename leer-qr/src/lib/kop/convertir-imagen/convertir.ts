@@ -6,6 +6,7 @@
 //   - un SVG se dibuja directo a la medida final, y dentro de <img> no puede ejecutar código ni traer nada de internet.
 // Lanza Fallo con su código; quien lo envuelve en el contrato es ./motor.ts.
 
+import { apuntar } from "../rastro";
 import { Fallo, fallar } from "../fallo";
 import { TOPE, aBlob, abrirImagen, lienzo, pinta, soltarLienzo } from "../lienzo";
 
@@ -73,7 +74,7 @@ export async function convertirImagen(file: File, { a = "jpg", calidad = 0.92, a
   let c: HTMLCanvasElement | null = null;
   try {
     let img: HTMLImageElement;
-    try { img = await abrirImagen(url); } catch {
+    try { img = await abrirImagen(url); } catch (e_) { apuntar(e_);
       throw new Fallo(/avif/i.test(file.type + file.name) || /avi[fs]/.test(letras(ini, 8, 24)) ? "avif_no_compatible" : esSvg(file) || conocida(file, ini) ? "danado" : "no_compatible");
     }
     w ||= img.naturalWidth; h ||= img.naturalHeight;

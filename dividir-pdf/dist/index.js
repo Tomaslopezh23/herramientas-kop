@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -30,7 +51,7 @@ async function abrir(f) {
     d = await PDFDocument.load(await f.arrayBuffer(), { updateMetadata: false });
     d.getPageCount();
   } catch (e) {
-    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible");
+    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible", e);
   }
   return d.getPageCount() ? d : fallar("pdf_ilegible");
 }
@@ -38,7 +59,8 @@ var guardarPdf = async (d) => new Blob([await d.save()], { type: "application/pd
 async function tienePaginas(salida, n) {
   try {
     return (await abrir(salida)).getPageCount() === n;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -160,13 +182,13 @@ async function trozo(d, idx) {
 var dos = (n, t) => String(n).padStart(Math.max(2, String(t).length), "0");
 var desde = (i, n) => Array.from({ length: n }, (_, k) => i + k);
 function leerRangos(s, total) {
-  const g = String(s).split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean).map((x) => {
+  const g2 = String(s).split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean).map((x) => {
     const m = x.match(/^(\d+)?\s*(?:([-–—a])\s*(\d+)?)?$/i);
     if (!m || !m[1] && !m[3]) return fallar("rango_malo");
     const a = m[1] ? +m[1] : 1, b = m[2] ? m[3] ? +m[3] : total : a;
     return a < 1 || b > total || a > b ? fallar("rango_malo") : desde(a - 1, b - a + 1);
   });
-  return g.length ? g : fallar("rango_malo");
+  return g2.length ? g2 : fallar("rango_malo");
 }
 var cadaTantas = (total, cada) => Array.from({ length: Math.ceil(total / cada) }, (_, i) => desde(i * cada, Math.min(cada, total - i * cada)));
 var ultimo = null;

@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -32,7 +53,8 @@ function pinta(x, w, h) {
     const bien = x.getImageData(w - 1, h - 1, 1, 1).data[3] === 255;
     x.clearRect(w - 1, h - 1, 1, 1);
     return bien;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -48,7 +70,7 @@ async function abrir(f) {
     d = await PDFDocument.load(await f.arrayBuffer(), { updateMetadata: false });
     d.getPageCount();
   } catch (e) {
-    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible");
+    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible", e);
   }
   return d.getPageCount() ? d : fallar("pdf_ilegible");
 }
@@ -56,7 +78,8 @@ var guardarPdf = async (d) => new Blob([await d.save()], { type: "application/pd
 async function tienePaginas(salida, n) {
   try {
     return (await abrir(salida)).getPageCount() === n;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -194,8 +217,8 @@ async function unirPdf(files, avance) {
 async function girarPdf(f, giros) {
   const { degrees } = await cargarPdfLib(), d = await abrir(f);
   d.getPages().forEach((p, i) => {
-    const g = giros[i + 1] ?? giros.todas ?? 0;
-    if (g) p.setRotation(degrees(((p.getRotation().angle + g) % 360 + 360) % 360));
+    const g2 = giros[i + 1] ?? giros.todas ?? 0;
+    if (g2) p.setRotation(degrees(((p.getRotation().angle + g2) % 360 + 360) % 360));
   });
   return guardarPdf(d);
 }
@@ -210,10 +233,10 @@ async function numerarPdf(f, o = {}) {
     const k = numeroDe(i + 1, ps.length, o);
     if (k === null) return;
     const t = String(k), tw = fu.widthOfTextAtSize(t, tam);
-    const g = (p.getRotation().angle % 360 + 360) % 360, c = p.getCropBox(), W = g % 180 ? c.height : c.width, H = g % 180 ? c.width : c.height;
+    const g2 = (p.getRotation().angle % 360 + 360) % 360, c = p.getCropBox(), W = g2 % 180 ? c.height : c.width, H = g2 % 180 ? c.width : c.height;
     const vx = h === "izquierda" ? margen : h === "derecha" ? W - margen - tw : (W - tw) / 2, vy = v === "abajo" ? margen : H - margen - tam * 0.72;
-    const [x, y] = { 0: [vx, vy], 90: [c.width - vy, vx], 180: [c.width - vx, c.height - vy], 270: [vy, c.height - vx] }[g] ?? [vx, vy];
-    p.drawText(t, { x: c.x + x, y: c.y + y, size: tam, font: fu, color: rgb(0.1, 0.1, 0.1), rotate: degrees(g) });
+    const [x, y] = { 0: [vx, vy], 90: [c.width - vy, vx], 180: [c.width - vx, c.height - vy], 270: [vy, c.height - vx] }[g2] ?? [vx, vy];
+    p.drawText(t, { x: c.x + x, y: c.y + y, size: tam, font: fu, color: rgb(0.1, 0.1, 0.1), rotate: degrees(g2) });
   });
   return guardarPdf(d);
 }

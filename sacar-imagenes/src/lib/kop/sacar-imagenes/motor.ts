@@ -2,6 +2,7 @@
 // Office da un informe: las imágenes ya están hechas y se guardan las que la persona marque. Del GIF se ven todos los cuadros en
 // chico, y los elegidos se vuelven a sacar completos, uno por trabajo: así nunca están todos en memoria.
 
+import { apuntar } from "../rastro";
 import type { MotorArchivo, Visto } from "../contrato";
 import { fallar, sinLanzar } from "../fallo";
 import { cx, lz, nom, suelta } from "../fotos";
@@ -21,7 +22,7 @@ export const office: MotorArchivo<Record<string, never>, Office, Codigo> = {
     for (const x of h.imagenes.filter((i) => i.seVe)) {
       const u = URL.createObjectURL(x.blob), img = new Image();
       img.src = u;
-      try { await img.decode(); } catch { x.seVe = false; bien = false; } finally { URL.revokeObjectURL(u); }
+      try { await img.decode(); } catch (e_) { apuntar(e_); x.seVe = false; bien = false; } finally { URL.revokeObjectURL(u); }
     }
     return { completa: bien, miniatura: null };
   },

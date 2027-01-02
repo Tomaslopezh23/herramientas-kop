@@ -1,0 +1,21 @@
+{
+  "name": "kop-tarjeta-de-evento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame lo que quieres avisar, o lo que cambió, y te doy el aviso listo para enviar o imprimir.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/crear-aviso",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "tarjeta-de-evento"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "pdf-lib": "^1.17.1"
+  }
+}

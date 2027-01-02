@@ -3,6 +3,7 @@
 // La medida va en el PDF (en puntos: 72 por pulgada), no en los píxeles. `acomodar` y `planCartel` deciden dónde va cada cosa: con
 // ellas se dibujan la vista y el PDF, así lo que se ve es lo que se imprime. Lanza Fallo con su código.
 
+import { apuntar } from "../rastro";
 import { fallar } from "../fallo";
 import { abrir, blobDe, cx, lz, nom, suelta, type Foto } from "../fotos";
 import { jpgLimpio } from "../fotos-a-pdf/armar";
@@ -54,7 +55,7 @@ export function acomodar(piezas: Medida[], { hoja = "carta", margen = margenDe(h
 /** Cuántas copias de la pieza `i` llenan la hoja sin pasar a otra. */
 export function paraLlenar(piezas: Medida[], i: number, o: Acomodo): number {
   let n = 1;
-  for (let k = 2; k <= 400; k++) { let caben1 = false; try { caben1 = acomodar(piezas.map((p, j) => (j === i ? { ...p, copias: k } : p)), o).hojas.length === 1; } catch { /* no cabe */ } if (caben1) n = k; else if (k > n + 40) break; }
+  for (let k = 2; k <= 400; k++) { let caben1 = false; try { caben1 = acomodar(piezas.map((p, j) => (j === i ? { ...p, copias: k } : p)), o).hojas.length === 1; } catch (e_) { apuntar(e_); /* no cabe */ } if (caben1) n = k; else if (k > n + 40) break; }
   return n;
 }
 
@@ -70,7 +71,7 @@ type Doc = import("pdf-lib").PDFDocument;
 async function incrustar(d: Doc, f: File, recorte?: { /** cm */ w: number; h: number; fx?: number; fy?: number }) {
   if (!recorte) {
     const b = new Uint8Array(await (await blobDe(f)).arrayBuffer());
-    if (b[0] === 0xff && b[1] === 0xd8) { const l = jpgLimpio(b); if (l.orientacion === 1) try { return await d.embedJpg(l.bytes); } catch { /* se pinta */ } }
+    if (b[0] === 0xff && b[1] === 0xd8) { const l = jpgLimpio(b); if (l.orientacion === 1) try { return await d.embedJpg(l.bytes); } catch (e_) { apuntar(e_); /* se pinta */ } }
   }
   const a: Foto = await abrir(f), r = recorte ? recorte.w / recorte.h : a.w / a.h;
   let sw = a.w, sh = a.h;

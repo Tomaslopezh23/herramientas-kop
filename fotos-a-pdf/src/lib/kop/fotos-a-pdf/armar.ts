@@ -4,6 +4,7 @@
 // no se vuelve a comprimir. Una foto acostada del iPhone trae su giro en el EXIF: aquí se gira la página, no la foto.
 // Lanza Fallo con su código; el contrato está en ./motor.ts.
 
+import { apuntar } from "../rastro";
 import { convertirImagen } from "../convertir-imagen/convertir";
 import { fallar } from "../fallo";
 import { cargarPdfLib, guardarPdf } from "../pdf/pdf-lib";
@@ -23,7 +24,7 @@ export function jpgLimpio(b: Uint8Array): { bytes: Uint8Array; orientacion: numb
       try {
         const t = o + 10, le = v.getUint16(t) === 0x4949, d = t + v.getUint32(t + 4, le);
         for (let i = 0, c = v.getUint16(d, le); i < c; i++) if (v.getUint16(d + 2 + i * 12, le) === 0x0112) orientacion = v.getUint16(d + 10 + i * 12, le);
-      } catch { /* EXIF roto: se ignora */ }
+      } catch (e_) { apuntar(e_); /* EXIF roto: se ignora */ }
     }
     const icc = m === 0xe2 && letras(seg, 4, 11) === "ICC_PROFILE";
     if (!(m === 0xfe || (m >= 0xe1 && m <= 0xef && m !== 0xee && !icc))) partes.push(seg);
@@ -58,8 +59,8 @@ export async function fotosAPdf(fotos: File[], { hoja = "carta", margen = 24, he
       o = l.orientacion;
       // Las orientaciones en espejo (2, 4, 5, 7) son rarísimas: se redibujan.
       if ([2, 4, 5, 7].includes(o)) { o = 1; img = await redibujar(); }
-      else try { img = await pdf.embedJpg(l.bytes); } catch { img = null; }
-    } else if (b[0] === 0x89) { try { img = await pdf.embedPng(b); await img.embed(); } catch { img = null; } }
+      else try { img = await pdf.embedJpg(l.bytes); } catch (e_) { apuntar(e_); img = null; }
+    } else if (b[0] === 0x89) { try { img = await pdf.embedPng(b); await img.embed(); } catch (e_) { apuntar(e_); img = null; } }
     else img = await redibujar();
     if (!img) img = await redibujar(); // un JPG o PNG raro que pdf-lib no entiende y el navegador sí
     await img.embed();

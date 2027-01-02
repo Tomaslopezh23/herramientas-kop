@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -32,7 +53,8 @@ function pinta(x, w, h) {
     const bien = x.getImageData(w - 1, h - 1, 1, 1).data[3] === 255;
     x.clearRect(w - 1, h - 1, 1, 1);
     return bien;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -102,7 +124,8 @@ async function convertirImagen(file, { a = "jpg", calidad = 0.92, anchoSvg = 2e3
     let img;
     try {
       img = await abrirImagen(url);
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       throw new Fallo(/avif/i.test(file.type + file.name) || /avi[fs]/.test(letras(ini, 8, 24)) ? "avif_no_compatible" : esSvg(file) || conocida(file, ini) ? "danado" : "no_compatible");
     }
     w || (w = img.naturalWidth);
@@ -273,7 +296,8 @@ async function exifDeHeif(archivo) {
       p += tam;
     }
     return null;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   }
 }
@@ -389,7 +413,8 @@ async function convertir(archivo, a = "jpg") {
       try {
         const f = await cargarHeicTo();
         jpg = await aImagen(await f({ blob: archivo, type: "bitmap" }), false, a);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -397,7 +422,8 @@ async function convertir(archivo, a = "jpg") {
       try {
         via = "navegador";
         jpg = await aImagen(await createImageBitmap(archivo), !heif && a === "jpg", a);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -412,7 +438,8 @@ async function convertir(archivo, a = "jpg") {
           comprobable = false;
           via = "heic2any";
         }
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -421,7 +448,8 @@ async function convertir(archivo, a = "jpg") {
     if (!cabecera) return { ok: false, codigo: "no_se_pudo" };
     const tiff = heif ? await exifDeHeif(archivo) : esJpeg ? exifDeJpeg(await cabeceraJpeg(archivo) ?? new Uint8Array()) : null;
     return { ok: true, base: jpg.blob, cabecera, tiff, ancho: jpg.ancho, alto: jpg.alto, yaEraJpg: false, a, via, comprobable, nombre: nombreNuevo(archivo.name, a), fecha };
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return { ok: false, codigo: "no_se_pudo" };
   }
 }
@@ -471,7 +499,7 @@ async function abrir(f) {
     if (!w || !h) fallar("danado");
     return { img, w, h, f, real: { w, h } };
   } catch (e) {
-    throw e instanceof Fallo ? e : new Fallo("danado");
+    throw e instanceof Fallo ? e : new Fallo("danado", e);
   } finally {
     setTimeout(() => URL.revokeObjectURL(u), 0);
   }
@@ -519,7 +547,7 @@ async function abrir2(f) {
     d = await PDFDocument.load(await f.arrayBuffer(), { updateMetadata: false });
     d.getPageCount();
   } catch (e) {
-    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible");
+    return fallar(/encrypt/i.test(String(e)) ? "con_contrasena" : "pdf_ilegible", e);
   }
   return d.getPageCount() ? d : fallar("pdf_ilegible");
 }
@@ -542,7 +570,8 @@ function jpgLimpio(b) {
       try {
         const t = o + 10, le = v.getUint16(t) === 18761, d = t + v.getUint32(t + 4, le);
         for (let i = 0, c = v.getUint16(d, le); i < c; i++) if (v.getUint16(d + 2 + i * 12, le) === 274) orientacion = v.getUint16(d + 10 + i * 12, le);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
       }
     }
     const icc = m === 226 && letras2(seg, 4, 11) === "ICC_PROFILE";
@@ -568,11 +597,11 @@ var pieDe = (h) => h === "10x15" ? 0 : 20;
 function caben(w, h, { hoja = "carta", margen = margenDe(hoja), espacio = ESPACIO } = {}) {
   const [W, H] = HOJAS[hoja].map((v) => v / CM);
   const n = (a, b) => Math.max(0, Math.floor((W - 2 * margen + espacio + 1e-6) / (a + espacio))) * Math.max(0, Math.floor((H - 2 * margen + espacio + 1e-6) / (b + espacio)));
-  const p = n(w, h), g = n(h, w);
-  return { paradas: p, acostadas: g, mejor: Math.max(p, g), acostar: g > p };
+  const p = n(w, h), g2 = n(h, w);
+  return { paradas: p, acostadas: g2, mejor: Math.max(p, g2), acostar: g2 > p };
 }
 function acomodar(piezas, { hoja = "carta", margen = margenDe(hoja), espacio = ESPACIO, apretar = false } = {}) {
-  const [W, H] = HOJAS[hoja], m = margen * CM, g = espacio * CM, abajo = Math.max(m, pieDe(hoja)), hojas = [];
+  const [W, H] = HOJAS[hoja], m = margen * CM, g2 = espacio * CM, abajo = Math.max(m, pieDe(hoja)), hojas = [];
   let x = m, y = H - m, fila = 0;
   const nueva = () => {
     hojas.push([]);
@@ -588,12 +617,12 @@ function acomodar(piezas, { hoja = "carta", margen = margenDe(hoja), espacio = E
     for (let k = 0; k < z.copias; k++) {
       if (x + fw > W - m + 0.5) {
         x = m;
-        y -= fila + g;
+        y -= fila + g2;
         fila = 0;
       }
       if (y - fh < abajo - 0.5) nueva();
       hojas[hojas.length - 1].push({ i, x, y: y - fh, w: fw, h: fh, acostada });
-      x += fw + g;
+      x += fw + g2;
       fila = Math.max(fila, fh);
       if (hojas.length > 100) fallar("muchas_hojas");
     }
@@ -607,7 +636,8 @@ async function incrustar(d, f, recorte) {
       const l = jpgLimpio(b);
       if (l.orientacion === 1) try {
         return await d.embedJpg(l.bytes);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
       }
     }
   }
@@ -704,7 +734,8 @@ var motor = {
     try {
       const P = (await abrir2(salida)).getPages();
       return { completa: P.length === h.paginas && P.every((p) => Math.abs(p.getWidth() - h.W) < 0.1 && Math.abs(p.getHeight() - h.H) < 0.1), miniatura: null };
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       return { completa: false, miniatura: null };
     }
   }

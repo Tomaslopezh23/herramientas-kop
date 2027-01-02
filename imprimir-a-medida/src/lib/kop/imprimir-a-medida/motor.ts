@@ -1,6 +1,7 @@
 // src/lib/kop/imprimir-a-medida/motor.ts — hk10 · El motor de Imagen a tamaño exacto, Fotos 3×4 en una hoja e Imagen en varias
 // hojas. El trabajo está en ./hoja.ts.
 
+import { apuntar } from "../rastro";
 import type { MotorArchivo } from "../contrato";
 import { fallar, sinLanzar } from "../fallo";
 import { mirarFoto, soltarFotos, type CodigoFoto } from "../fotos";
@@ -23,6 +24,6 @@ export const motor: MotorArchivo<Opciones, Impreso, Codigo> = {
   // Se vuelve a abrir: las hojas que se prometieron, y cada una con la medida del papel.
   comprobar: async (salida, h) => {
     try { const P = (await abrirDoc(salida)).getPages(); return { completa: P.length === h.paginas && P.every((p) => Math.abs(p.getWidth() - h.W) < 0.1 && Math.abs(p.getHeight() - h.H) < 0.1), miniatura: null }; }
-    catch { return { completa: false, miniatura: null }; }
+    catch (e_) { apuntar(e_); return { completa: false, miniatura: null }; }
   },
 };

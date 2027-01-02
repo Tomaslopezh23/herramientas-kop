@@ -6,6 +6,7 @@
 // una marca, y unas credenciales de cámara tampoco.
 // Sin dependencias propias: exifr, pdf-lib y jszip llegan en `libs`, cada una solo si su formato la necesita.
 
+import { apuntar } from "../rastro";
 import { asc, be16, be32, buscar, cajas, detectar, hija, latin, le32, limpio, sinVideo, utf8, type Tipo } from "./bytes";
 import { exifDeHeif } from "../heic/exif";
 import { leerC2PA, unirApp11, type Manifiesto } from "./c2pa";
@@ -88,11 +89,11 @@ class Hallazgos {
   }
 }
 
-const c2paDe = (b: Uint8Array | null): Manifiesto[] | null => { if (!b) return null; try { return leerC2PA(b) ?? []; } catch { return []; } };
+const c2paDe = (b: Uint8Array | null): Manifiesto[] | null => { if (!b) return null; try { return leerC2PA(b) ?? []; } catch (e_) { apuntar(e_); return []; } };
 
 // ── XMP: va en texto dentro del archivo ─────────────────────────────────────
 const ESCAPES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
-const sinEscapes = (t: string): string => t.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (m, d, h, n) => (n ? ESCAPES[n] ?? m : (() => { try { return String.fromCodePoint(d ? +d : parseInt(h, 16)); } catch { return ""; } })()));
+const sinEscapes = (t: string): string => t.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (m, d, h, n) => (n ? ESCAPES[n] ?? m : (() => { try { return String.fromCodePoint(d ? +d : parseInt(h, 16)); } catch (e_) { apuntar(e_); return ""; } })()));
 /** Los prefijos que son la maquinaria del XMP, medidas técnicas o ajustes de revelado: no dicen nada de la persona. */
 const XMP_TECNICO = /^(xmlns|rdf|x|xml|stRef|stEvt|stVer|stDim|stFnt|xmpMM|xmpG|xmpTPg|xmpDM|crs|tiff|exif|exifEX|aux|crd|HDRGainMap|hdrgm|hdr_metadata|apdi|GContainer|Container|Item|GCamera|GImage|GDepth|GPano|pdfaid|pdfaExtension|pdfaSchema|pdfaProperty|pdfuaid|dcterms|xmpNote|illustrator|xmpidq|plus|Iptc4xmpExt|c2pa|pdf)$/;
 const XMP_VISTOS = new Set(["dc:creator", "dc:title", "dc:format", "dc:description", "dc:rights", "dc:subject", "dc:date", "dc:language", "xmp:CreatorTool", "xmp:CreateDate", "xmp:ModifyDate", "xmp:MetadataDate", "xmp:Rating", "xmp:Label", "photoshop:Credit", "photoshop:DateCreated", "photoshop:City", "photoshop:Country", "photoshop:State", "photoshop:ColorMode", "photoshop:ICCProfile", "photoshop:LegacyIPTCDigest", "photoshop:SidecarForExtension", "photoshop:AuthorsPosition"]);
@@ -144,7 +145,7 @@ const num = (v: unknown): number => (Array.isArray(v) ? Number(v[0]) : Number(v)
 
 async function deExif(b: Uint8Array, h: Hallazgos, exifr: any): Promise<void> {
   let x: any = null;
-  try { x = await exifr.parse(b, OPCIONES_EXIF); } catch { /* sin EXIF que se pueda leer */ }
+  try { x = await exifr.parse(b, OPCIONES_EXIF); } catch (e_) { apuntar(e_); /* sin EXIF que se pueda leer */ }
   const i0 = x?.ifd0 ?? {}, ex = x?.exif ?? {}, ip = x?.iptc ?? {};
   const marca = limpio(i0.Make), modelo = limpio(i0.Model);
   h.poner("quien", "autor", limpio(i0.Artist) || xp(i0.XPAuthor) || ip.Byline);
@@ -153,7 +154,7 @@ async function deExif(b: Uint8Array, h: Hallazgos, exifr: any): Promise<void> {
   h.poner("quien", "serie", ex.SerialNumber ?? ex.BodySerialNumber);
   h.poner("quien", "serie_lente", ex.LensSerialNumber);
   let g: any = null;
-  try { g = await exifr.gps(b); } catch { /* sin ubicación */ }
+  try { g = await exifr.gps(b); } catch (e_) { apuntar(e_); /* sin ubicación */ }
   if (g && Number.isFinite(g.latitude) && Number.isFinite(g.longitude) && (g.latitude || g.longitude)) h.poner("donde", "gps", `${g.latitude.toFixed(5)}, ${g.longitude.toFixed(5)}`);
   h.poner("donde", "lugar", [ip.City, ip.State, ip.Country].filter(Boolean).join(", "));
   h.poner("cuando", "tomada", ex.DateTimeOriginal);
@@ -190,7 +191,7 @@ function incrustado(clave: string, valor: string, h: Hallazgos): void {
   h.poner("otros", "texto_incrustado", `${clave}: ${valor}`);
 }
 async function inflar(d: Uint8Array): Promise<string> {
-  try { return utf8(new Uint8Array(await new Response(new Blob([d as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer())); } catch { return ""; }
+  try { return utf8(new Uint8Array(await new Response(new Blob([d as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer())); } catch (e_) { apuntar(e_); return ""; }
 }
 async function cabeceras(b: Uint8Array, tipo: Tipo, h: Hallazgos): Promise<Uint8Array | null> {
   let exif: Uint8Array | null = null, c2pa: Uint8Array | null = null;
@@ -308,7 +309,7 @@ async function imagenConIa(b: Uint8Array): Promise<boolean> {
     const h = new Hallazgos();
     await cabeceras(b, tipo, h); xmps(b, h);
     return /^(generada|editada|mencion)$/.test(h.cerrar(tipo).ia.estado);
-  } catch { return false; }
+  } catch (e_) { apuntar(e_); return false; }
 }
 
 // ── PDF ─────────────────────────────────────────────────────────────────────
@@ -318,12 +319,12 @@ async function fotoConDatos(b: Uint8Array, exifr: any): Promise<boolean> {
     const e = await exifr.parse(b, ["Make", "Model", "Software", "Artist", "DateTimeOriginal"]);
     if (e && Object.keys(e).length) return true;
     return !!(await exifr.gps(b).catch(() => null))?.latitude;
-  } catch { return false; }
+  } catch (e_) { apuntar(e_); return false; }
 }
 async function dePdf(b: Uint8Array, h: Hallazgos, libs: Libs): Promise<void> {
   const { PDFDocument, PDFDict, PDFName, PDFString, PDFHexString, PDFRawStream, decodePDFRawStream } = libs.PDFLib;
   let doc: any;
-  try { doc = await PDFDocument.load(b, { updateMetadata: false }); doc.getPageCount(); } catch (e) { throw fallo(/encrypt/i.test(String(e)) ? "pdf_contrasena" : "pdf_ilegible"); }
+  try { doc = await PDFDocument.load(b, { updateMetadata: false }); doc.getPageCount(); } catch (e) { apuntar(e); throw fallo(/encrypt/i.test(String(e)) ? "pdf_contrasena" : "pdf_ilegible"); }
   const ctx = doc.context, info = ctx.trailerInfo.Info && ctx.lookup(ctx.trailerInfo.Info);
   if (info instanceof PDFDict) for (const [k, v0] of info.entries()) {
     const v = ctx.lookup(v0);
@@ -342,10 +343,10 @@ async function dePdf(b: Uint8Array, h: Hallazgos, libs: Libs): Promise<void> {
     if (!(o instanceof PDFRawStream)) { if (o instanceof PDFDict && /C2PA/i.test(String(o.get(PDFName.of("AFRelationship"))))) {
         // Los PDF de ChatGPT llevan aquí su manifiesto. Si no se puede leer, al menos se dice que tiene credenciales.
         const ef = ctx.lookup(o.get(PDFName.of("EF"))), s = ef instanceof PDFDict ? ctx.lookup(ef.get(PDFName.of("F")) ?? ef.get(PDFName.of("UF"))) : null;
-        let m = null; try { if (s instanceof PDFRawStream) m = leerC2PA(decodePDFRawStream(s).decode()); } catch { /* cifrado o roto */ }
+        let m = null; try { if (s instanceof PDFRawStream) m = leerC2PA(decodePDFRawStream(s).decode()); } catch (e_) { apuntar(e_); /* cifrado o roto */ }
         h.credenciales = [...(h.credenciales ?? []), ...(m ?? [])];
       } continue; }
-    if (String(o.dict.get(PDFName.of("Type"))) === "/Metadata") { let t = ""; try { t = utf8(decodePDFRawStream(o).decode()); } catch { /* cifrado o roto */ } deXmp(t, h); }
+    if (String(o.dict.get(PDFName.of("Type"))) === "/Metadata") { let t = ""; try { t = utf8(decodePDFRawStream(o).decode()); } catch (e_) { apuntar(e_); /* cifrado o roto */ } deXmp(t, h); }
     if (String(o.dict.get(PDFName.of("Filter"))).includes("DCTDecode")) { if (await fotoConDatos(o.contents, libs.exifr)) fotos++; if (await imagenConIa(o.contents)) h.imagenesIa++; }
   }
   if (fotos) h.poner("otros", "fotos_con_datos", fotos);
@@ -354,7 +355,7 @@ async function dePdf(b: Uint8Array, h: Hallazgos, libs: Libs): Promise<void> {
 // ── Word, Excel, PowerPoint y los de LibreOffice ────────────────────────────
 async function deOffice(b: Uint8Array, h: Hallazgos, libs: Libs): Promise<void> {
   let zip: any;
-  try { zip = await libs.JSZip.loadAsync(b); } catch { throw fallo("danado"); }
+  try { zip = await libs.JSZip.loadAsync(b); } catch (e_) { apuntar(e_); throw fallo("danado"); }
   const t = async (n: string): Promise<string> => (zip.file(n) ? zip.file(n).async("string") : "");
   const et = (x: string, k: string): string => sinEscapes(new RegExp(`<(?:[\\w-]+:)?${k}\\b[^>]*>([^<]*)<`).exec(x)?.[1] ?? "");
   const [core, app, propias, odf] = await Promise.all([t("docProps/core.xml"), t("docProps/app.xml"), t("docProps/custom.xml"), t("meta.xml")]);
@@ -394,7 +395,7 @@ async function deOffice(b: Uint8Array, h: Hallazgos, libs: Libs): Promise<void> 
   if (fotos) h.poner("otros", "fotos_con_datos", fotos);
   // Las marcas de IA de los documentos: credenciales C2PA dentro del zip, y la que deja Copilot en Word, Excel y PowerPoint.
   const c2pa = zip.file("META-INF/content_credential.c2pa");
-  if (c2pa) { h.credenciales = []; try { h.credenciales = leerC2PA(await c2pa.async("uint8array")) ?? []; } catch { /* roto: queda dicho que las tiene */ } }
+  if (c2pa) { h.credenciales = []; try { h.credenciales = leerC2PA(await c2pa.async("uint8array")) ?? []; } catch (e_) { apuntar(e_); /* roto: queda dicho que las tiene */ } }
   if ((await t("docMetadata/docMark.xml")).includes(MARCA_COPILOT)) { h.programa("Microsoft Copilot"); h.poner("con_que", "creado_con", "Microsoft Copilot"); }
   for (const x of [et(core, "creator"), et(core, "lastModifiedBy"), et(odf, "initial-creator"), et(odf, "creator")]) if (AUTOR_IA.test(x.trim())) h.programa(x);
   h.mirar(core + app + propias + odf);
@@ -407,7 +408,7 @@ export async function leer(archivo: Blob, cargar: (que: keyof Libs) => Promise<a
   if (tipo === "otro") throw fallo("no_compatible");
   if (tipo === "office_viejo") throw fallo("office_viejo");
   const libs: Libs = {};
-  const pedir = async (...que: (keyof Libs)[]) => { for (const q of que) libs[q] = await cargar(q).catch(() => { throw fallo("carga"); }); };
+  const pedir = async (...que: (keyof Libs)[]) => { for (const q of que) libs[q] = await cargar(q).catch((e_) => { apuntar(e_); throw fallo("carga"); }); };
   if (tipo !== "video") await pedir("exifr");
   if (tipo === "pdf") await pedir("PDFLib");
   if (tipo === "zip") await pedir("JSZip");

@@ -1,0 +1,21 @@
+{
+  "name": "kop-tarjeta-de-venta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dime quién hizo qué y te doy los créditos listos para copiar, y en una tarjeta.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/creditos-de-una-foto",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "tarjeta-de-venta"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "jszip": "^3.10.2"
+  }
+}

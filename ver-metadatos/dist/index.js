@@ -8,6 +8,31 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
+// src/lib/kop/rastro.ts
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+var CLAVE, g, rastro, ahora, sumarCausas;
+var init_rastro = __esm({
+  "src/lib/kop/rastro.ts"() {
+    "use strict";
+    CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+    g = globalThis;
+    rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+    ahora = () => Math.round(performance.now());
+    sumarCausas = (l) => {
+      if (Array.isArray(l)) {
+        const { causas } = rastro();
+        for (const c of l.slice(-6)) if (c && typeof c === "object") causas.push({ ...c, en: ahora() });
+        while (causas.length > 12) causas.shift();
+      }
+    };
+  }
+});
+
 // src/lib/kop/ver-metadatos/bytes.ts
 function buscar(b, texto, desde = 0) {
   const t = [...texto].map((c) => c.charCodeAt(0));
@@ -229,7 +254,8 @@ async function exifDeHeif(archivo) {
       p += tam;
     }
     return null;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   }
 }
@@ -237,6 +263,7 @@ var LATIN, ASCII, esTiff;
 var init_exif = __esm({
   "src/lib/kop/heic/exif.ts"() {
     "use strict";
+    init_rastro();
     LATIN = new TextDecoder("latin1");
     ASCII = (b, i, n) => LATIN.decode(b.subarray(i, i + n));
     esTiff = (t) => t.length >= 8 && (t[0] === 73 && t[1] === 73 && t[2] === 42 && t[3] === 0 || t[0] === 77 && t[1] === 77 && t[2] === 0 && t[3] === 42);
@@ -331,20 +358,21 @@ function leerC2PA(b) {
         let v;
         try {
           v = cbor(h.d);
-        } catch {
+        } catch (e_) {
+          apuntar(e_);
           continue;
         }
         if (/^c2pa\.claim/.test(n.etiqueta)) {
-          const g = [].concat(v?.claim_generator_info ?? [])[0];
-          x.generador = limpio(g?.name || v?.claim_generator || "");
+          const g2 = [].concat(v?.claim_generator_info ?? [])[0];
+          x.generador = limpio(g2?.name || v?.claim_generator || "");
         }
         if (/^c2pa\.actions/.test(n.etiqueta) && Array.isArray(v?.actions)) for (const a of v.actions) {
           x.acciones.push(limpio(a?.action));
           if (a?.when && !x.fecha) x.fecha = limpio(a.when);
           const f = a?.digitalSourceType ?? a?.parameters?.digitalSourceType;
           if (f) x.fuentes.push(String(f).split("/").pop());
-          const g = a?.softwareAgent;
-          if (g && !x.programa) x.programa = limpio(g.name || g);
+          const g2 = a?.softwareAgent;
+          if (g2 && !x.programa) x.programa = limpio(g2.name || g2);
         }
       }
     };
@@ -369,6 +397,7 @@ function unirApp11(trozos) {
 var init_c2pa = __esm({
   "src/lib/kop/ver-metadatos/c2pa.ts"() {
     "use strict";
+    init_rastro();
     init_bytes();
   }
 });
@@ -415,7 +444,8 @@ async function deExif(b, h, exifr) {
   let x = null;
   try {
     x = await exifr.parse(b, OPCIONES_EXIF);
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
   }
   const i0 = x?.ifd0 ?? {}, ex = x?.exif ?? {}, ip = x?.iptc ?? {};
   const marca = limpio(i0.Make), modelo = limpio(i0.Model);
@@ -424,12 +454,13 @@ async function deExif(b, h, exifr) {
   h.poner("quien", "derechos", i0.Copyright || ip.CopyrightNotice);
   h.poner("quien", "serie", ex.SerialNumber ?? ex.BodySerialNumber);
   h.poner("quien", "serie_lente", ex.LensSerialNumber);
-  let g = null;
+  let g2 = null;
   try {
-    g = await exifr.gps(b);
-  } catch {
+    g2 = await exifr.gps(b);
+  } catch (e_) {
+    apuntar(e_);
   }
-  if (g && Number.isFinite(g.latitude) && Number.isFinite(g.longitude) && (g.latitude || g.longitude)) h.poner("donde", "gps", `${g.latitude.toFixed(5)}, ${g.longitude.toFixed(5)}`);
+  if (g2 && Number.isFinite(g2.latitude) && Number.isFinite(g2.longitude) && (g2.latitude || g2.longitude)) h.poner("donde", "gps", `${g2.latitude.toFixed(5)}, ${g2.longitude.toFixed(5)}`);
   h.poner("donde", "lugar", [ip.City, ip.State, ip.Country].filter(Boolean).join(", "));
   h.poner("cuando", "tomada", ex.DateTimeOriginal);
   h.poner("cuando", "modificada", i0.ModifyDate);
@@ -464,7 +495,8 @@ function incrustado(clave, valor, h) {
 async function inflar(d) {
   try {
     return utf8(new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer()));
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return "";
   }
 }
@@ -611,7 +643,8 @@ async function imagenConIa(b) {
     await cabeceras(b, tipo, h);
     xmps(b, h);
     return /^(generada|editada|mencion)$/.test(h.cerrar(tipo).ia.estado);
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -620,7 +653,8 @@ async function fotoConDatos(b, exifr) {
     const e = await exifr.parse(b, ["Make", "Model", "Software", "Artist", "DateTimeOriginal"]);
     if (e && Object.keys(e).length) return true;
     return !!(await exifr.gps(b).catch(() => null))?.latitude;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -631,6 +665,7 @@ async function dePdf(b, h, libs2) {
     doc = await PDFDocument.load(b, { updateMetadata: false });
     doc.getPageCount();
   } catch (e) {
+    apuntar(e);
     throw fallo(/encrypt/i.test(String(e)) ? "pdf_contrasena" : "pdf_ilegible");
   }
   const ctx = doc.context, info = ctx.trailerInfo.Info && ctx.lookup(ctx.trailerInfo.Info);
@@ -657,7 +692,8 @@ async function dePdf(b, h, libs2) {
         let m = null;
         try {
           if (s instanceof PDFRawStream) m = leerC2PA(decodePDFRawStream(s).decode());
-        } catch {
+        } catch (e_) {
+          apuntar(e_);
         }
         h.credenciales = [...h.credenciales ?? [], ...m ?? []];
       }
@@ -667,7 +703,8 @@ async function dePdf(b, h, libs2) {
       let t = "";
       try {
         t = utf8(decodePDFRawStream(o).decode());
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
       }
       deXmp(t, h);
     }
@@ -682,7 +719,8 @@ async function deOffice(b, h, libs2) {
   let zip;
   try {
     zip = await libs2.JSZip.loadAsync(b);
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     throw fallo("danado");
   }
   const t = async (n) => zip.file(n) ? zip.file(n).async("string") : "";
@@ -731,7 +769,8 @@ async function deOffice(b, h, libs2) {
     h.credenciales = [];
     try {
       h.credenciales = leerC2PA(await c2pa.async("uint8array")) ?? [];
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
     }
   }
   if ((await t("docMetadata/docMark.xml")).includes(MARCA_COPILOT)) {
@@ -748,7 +787,8 @@ async function leer(archivo, cargar2) {
   if (tipo === "office_viejo") throw fallo("office_viejo");
   const libs2 = {};
   const pedir2 = async (...que) => {
-    for (const q of que) libs2[q] = await cargar2(q).catch(() => {
+    for (const q of que) libs2[q] = await cargar2(q).catch((e_) => {
+      apuntar(e_);
       throw fallo("carga");
     });
   };
@@ -775,6 +815,7 @@ var fallo, fecha, FUENTE, NOMBRAN_IA, MARCA_COPILOT, AUTOR_IA, Hallazgos, c2paDe
 var init_leer = __esm({
   "src/lib/kop/ver-metadatos/leer.ts"() {
     "use strict";
+    init_rastro();
     init_bytes();
     init_exif();
     init_c2pa();
@@ -867,7 +908,8 @@ var init_leer = __esm({
       if (!b) return null;
       try {
         return leerC2PA(b) ?? [];
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         return [];
       }
     };
@@ -875,7 +917,8 @@ var init_leer = __esm({
     sinEscapes = (t) => t.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (m, d, h, n) => n ? ESCAPES[n] ?? m : (() => {
       try {
         return String.fromCodePoint(d ? +d : parseInt(h, 16));
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         return "";
       }
     })());
@@ -1379,8 +1422,8 @@ async function limpiarODF(zip, r) {
   const meta = zip.file("meta.xml") ? await zip.file("meta.xml").async("string") : null;
   if (meta) {
     buscarSenales(meta, r.ia);
-    const v = (meta.match(/office:version="([^"]+)"/) || [])[1] || "1.2", g = leerCampo(meta, "generator"), a = leerCampo(meta, "initial-creator") || leerCampo(meta, "creator");
-    r.hallazgos.push("Propiedades" + (a ? ': autor "' + a + '"' : "") + (g ? ', programa "' + g.split("/")[0] + '"' : "") + ", fechas y estad\xEDsticas");
+    const v = (meta.match(/office:version="([^"]+)"/) || [])[1] || "1.2", g2 = leerCampo(meta, "generator"), a = leerCampo(meta, "initial-creator") || leerCampo(meta, "creator");
+    r.hallazgos.push("Propiedades" + (a ? ': autor "' + a + '"' : "") + (g2 ? ', programa "' + g2.split("/")[0] + '"' : "") + ", fechas y estad\xEDsticas");
     zip.file("meta.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" office:version="' + v + '"><office:meta/></office:document-meta>');
   }
   if (zip.file("META-INF/content_credential.c2pa")) {
@@ -1785,15 +1828,18 @@ async function hacerLeer(archivo) {
 }
 async function hacerQuitar(archivo, nombre) {
   try {
-    const n = await nucleo().catch(() => {
+    const n = await nucleo().catch((e_) => {
+      apuntar(e_);
       throw { codigo: "carga" };
     });
     const tipo = n.detectar(new Uint8Array(await archivo.slice(0, 1024).arrayBuffer()));
     const con = {
-      ...tipo === "zip" ? { JSZip: await cargar("JSZip").catch(() => {
+      ...tipo === "zip" ? { JSZip: await cargar("JSZip").catch((e_) => {
+        apuntar(e_);
         throw { codigo: "carga" };
       }) } : {},
-      ...tipo === "pdf" ? { PDFLib: await cargar("PDFLib").catch(() => {
+      ...tipo === "pdf" ? { PDFLib: await cargar("PDFLib").catch((e_) => {
+        apuntar(e_);
         throw { codigo: "carga" };
       }) } : {}
     };
@@ -1807,6 +1853,7 @@ var libs, cargar, nucleo, codigoDe, precargar;
 var init_trabajo = __esm({
   "src/lib/kop/ver-metadatos/trabajo.ts"() {
     "use strict";
+    init_rastro();
     init_leer();
     libs = {};
     cargar = (que) => libs[que] || (libs[que] = (que === "exifr" ? import("exifr").then((m) => m.default ?? m) : que === "PDFLib" ? import("pdf-lib") : import("jszip").then((m) => m.default ?? m)).catch((e) => {
@@ -1815,6 +1862,7 @@ var init_trabajo = __esm({
     }));
     nucleo = () => Promise.resolve().then(() => (init_nucleo(), nucleo_exports));
     codigoDe = (e) => {
+      apuntar(e);
       const x = e;
       return x?.heif ? "heic" : x?.codigo ?? "no_se_pudo";
     };
@@ -1826,6 +1874,7 @@ var init_trabajo = __esm({
 });
 
 // src/lib/kop/ver-metadatos/motor.ts
+init_rastro();
 var trabajo = () => Promise.resolve().then(() => (init_trabajo(), trabajo_exports));
 var obrero = null;
 var siguiente = 0;
@@ -1835,17 +1884,20 @@ function abrir() {
   try {
     obrero = new Worker(new URL("./trabajador.js", import.meta.url));
     obrero.onmessage = (e) => {
+      sumarCausas(e.data.causas);
       esperan.get(e.data.id)?.(e.data.r);
       esperan.delete(e.data.id);
     };
-    obrero.onerror = () => {
+    obrero.onerror = (e) => {
+      apuntar(e);
       obrero?.terminate();
       obrero = null;
       const l = [...esperan.values()];
       esperan.clear();
       for (const f of l) f(null);
     };
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     obrero = null;
   }
   return obrero;
@@ -1861,7 +1913,8 @@ async function pedir(que, archivo, nombre) {
   try {
     const t = await trabajo();
     return que === "leer" ? await t.hacerLeer(archivo) : await t.hacerQuitar(archivo, nombre);
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return { ok: false, codigo: "carga" };
   }
 }
@@ -1884,7 +1937,8 @@ async function quitar(archivo) {
       fuente = await heicTo({ blob: archivo, type: "image/jpeg", quality: 0.92 });
       nombre = nombre.replace(/\.(heic|heif|avif)$/i, "") + ".jpg";
       convertida = true;
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       return { ok: false, codigo: "heic" };
     }
     r = await pedir("quitar", fuente, nombre);

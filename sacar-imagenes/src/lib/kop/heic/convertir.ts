@@ -16,6 +16,7 @@
 //
 // Devuelve códigos, no textos (`no_compatible`, `no_se_pudo`): la página los traduce.
 
+import { apuntar } from "../rastro";
 import { exifDeHeif, exifDeJpeg, marcaHeif, medidasJpeg, recetaJpeg, rehacerExif, segmentosJpeg, tieneGps } from "./exif";
 
 export type Destino = "jpg" | "png";
@@ -131,7 +132,7 @@ export async function convertir(archivo: File, a: Destino = "jpg"): Promise<Resu
       try {
         const f = await cargarHeicTo();
         jpg = await aImagen(await f({ blob: archivo, type: "bitmap" }), false, a);
-      } catch {
+      } catch (e_) { apuntar(e_);
         jpg = null;
       }
     }
@@ -140,7 +141,7 @@ export async function convertir(archivo: File, a: Destino = "jpg"): Promise<Resu
       try {
         via = "navegador";
         jpg = await aImagen(await createImageBitmap(archivo), !heif && a === "jpg", a);
-      } catch {
+      } catch (e_) { apuntar(e_);
         jpg = null;
       }
     }
@@ -152,7 +153,7 @@ export async function convertir(archivo: File, a: Destino = "jpg"): Promise<Resu
         const blob = Array.isArray(r) ? r[0] : r;
         const cab = await leer(blob, 0, 64 * 1024), m = a === "png" ? medidasPng(cab) : medidasJpeg(cab);
         if (m) { jpg = { blob, ...m }; comprobable = false; via = "heic2any"; }
-      } catch {
+      } catch (e_) { apuntar(e_);
         jpg = null;
       }
     }
@@ -162,7 +163,7 @@ export async function convertir(archivo: File, a: Destino = "jpg"): Promise<Resu
     if (!cabecera) return { ok: false, codigo: "no_se_pudo" };
     const tiff = heif ? await exifDeHeif(archivo) : esJpeg ? exifDeJpeg((await cabeceraJpeg(archivo)) ?? new Uint8Array()) : null;
     return { ok: true, base: jpg.blob, cabecera, tiff, ancho: jpg.ancho, alto: jpg.alto, yaEraJpg: false, a, via, comprobable, nombre: nombreNuevo(archivo.name, a), fecha };
-  } catch {
+  } catch (e_) { apuntar(e_);
     return { ok: false, codigo: "no_se_pudo" };
   }
 }
@@ -226,7 +227,7 @@ export async function comprobar(salida: Blob, c: Convertida): Promise<{ completa
     const miniatura = await new Promise<string | null>((ok) => lienzo.toBlob((b) => ok(b ? URL.createObjectURL(b) : null), "image/jpeg", 0.82));
     lienzo.width = lienzo.height = 0;
     return { completa: mide && c.comprobable, miniatura };
-  } catch {
+  } catch (e_) { apuntar(e_);
     return { completa: false, miniatura: null };
   }
 }
@@ -238,7 +239,7 @@ export async function comprobarCabecera(salida: Blob, c: Convertida): Promise<bo
     const cab = await cabeceraJpeg(salida);
     const m = cab && medidasJpeg(cab);
     return !!m && ((m.ancho === c.ancho && m.alto === c.alto) || (c.yaEraJpg && m.ancho === c.alto && m.alto === c.ancho) || c.yaEraJpg);
-  } catch {
+  } catch (e_) { apuntar(e_);
     return false;
   }
 }

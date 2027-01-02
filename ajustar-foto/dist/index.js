@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -32,7 +53,8 @@ function pinta(x, w, h) {
     const bien = x.getImageData(w - 1, h - 1, 1, 1).data[3] === 255;
     x.clearRect(w - 1, h - 1, 1, 1);
     return bien;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -41,7 +63,8 @@ async function miniaturaDe(de, w, h, tipo = "image/jpeg") {
   try {
     c.getContext("2d").drawImage(de, 0, 0, mw, mh);
     return URL.createObjectURL(await aBlob(c, tipo, 0.82));
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   } finally {
     soltarLienzo(c);
@@ -58,7 +81,8 @@ async function reabrir(b) {
   try {
     const img = await abrirImagen(url), w = img.naturalWidth, h = img.naturalHeight;
     return w && h ? { w, h, miniatura: await miniaturaDe(img, w, h, b.type === "image/png" ? "image/png" : "image/jpeg") } : null;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   } finally {
     URL.revokeObjectURL(url);
@@ -124,7 +148,8 @@ async function convertirImagen(file, { a = "jpg", calidad = 0.92, anchoSvg = 2e3
     let img;
     try {
       img = await abrirImagen(url);
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       throw new Fallo(/avif/i.test(file.type + file.name) || /avi[fs]/.test(letras(ini, 8, 24)) ? "avif_no_compatible" : esSvg(file) || conocida(file, ini) ? "danado" : "no_compatible");
     }
     w || (w = img.naturalWidth);
@@ -295,7 +320,8 @@ async function exifDeHeif(archivo) {
       p += tam;
     }
     return null;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   }
 }
@@ -411,7 +437,8 @@ async function convertir(archivo, a = "jpg") {
       try {
         const f = await cargarHeicTo();
         jpg = await aImagen(await f({ blob: archivo, type: "bitmap" }), false, a);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -419,7 +446,8 @@ async function convertir(archivo, a = "jpg") {
       try {
         via = "navegador";
         jpg = await aImagen(await createImageBitmap(archivo), !heif && a === "jpg", a);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -434,7 +462,8 @@ async function convertir(archivo, a = "jpg") {
           comprobable = false;
           via = "heic2any";
         }
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -443,7 +472,8 @@ async function convertir(archivo, a = "jpg") {
     if (!cabecera) return { ok: false, codigo: "no_se_pudo" };
     const tiff = heif ? await exifDeHeif(archivo) : esJpeg ? exifDeJpeg(await cabeceraJpeg(archivo) ?? new Uint8Array()) : null;
     return { ok: true, base: jpg.blob, cabecera, tiff, ancho: jpg.ancho, alto: jpg.alto, yaEraJpg: false, a, via, comprobable, nombre: nombreNuevo(archivo.name, a), fecha };
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return { ok: false, codigo: "no_se_pudo" };
   }
 }
@@ -496,7 +526,7 @@ async function abrir(f) {
     if (!w || !h) fallar("danado");
     return { img, w, h, f, real: { w, h } };
   } catch (e) {
-    throw e instanceof Fallo ? e : new Fallo("danado");
+    throw e instanceof Fallo ? e : new Fallo("danado", e);
   } finally {
     setTimeout(() => URL.revokeObjectURL(u), 0);
   }
@@ -643,9 +673,9 @@ function lugar(a, W, H, modo, fx, fy) {
   return { e, w, h, ox: todo ? (W - w) / 2 : (W - w) * fx, oy: todo ? (H - h) / 2 : (H - h) * fy };
 }
 function pintarLamina(x, a, i, { n, prop = "4:5", modo = "recortar", fondo = "#ffffff", fx = 0.5, fy = 0.5 }) {
-  const [pw, ph] = medida(prop), g = lugar(a, pw * n, ph, modo, fx, fy);
+  const [pw, ph] = medida(prop), g2 = lugar(a, pw * n, ph, modo, fx, fy);
   liso(x, pw, ph, modo === "completa" ? fondo === "borroso" ? "#111" : fondo : "#ffffff");
-  x.drawImage(a.img, g.ox - i * pw, g.oy, g.w, g.h);
+  x.drawImage(a.img, g2.ox - i * pw, g2.oy, g2.w, g2.h);
 }
 var seAgranda = (a, o) => {
   const [pw, ph] = medida(o.prop ?? "4:5");
@@ -661,9 +691,9 @@ function lugarDe(subir, filas) {
   return { columna: k % 3, fila: Math.floor(k / 3) };
 }
 function pintarPieza(x, a, subir, { filas, prop = "3:4", fx = 0.5, fy = 0.5 }) {
-  const [pw, ph] = medida(prop), { columna, fila } = lugarDe(subir, filas), g = lugar(a, pw * 3, ph * filas, "recortar", fx, fy);
+  const [pw, ph] = medida(prop), { columna, fila } = lugarDe(subir, filas), g2 = lugar(a, pw * 3, ph * filas, "recortar", fx, fy);
   liso(x, pw, ph, "#ffffff");
-  x.drawImage(a.img, g.ox - columna * pw, g.oy - fila * ph, g.w, g.h);
+  x.drawImage(a.img, g2.ox - columna * pw, g2.oy - fila * ph, g2.w, g2.h);
 }
 async function pieza(a, subir, o) {
   if (!(o.filas >= 1 && o.filas <= 6)) fallar("opcion_mala");
@@ -755,9 +785,9 @@ var COLLAGES = {
   5: { mixto: [[0, 0, 0.5, 0.4], [0.5, 0, 0.5, 0.4], [0, 0.4, 1, 0.3], [0, 0.7, 0.5, 0.3], [0.5, 0.7, 0.5, 0.3]] },
   6: { cuadros: [0, 1, 2].flatMap((f) => [0, 1].map((c) => [c * 0.5, f / 3, 0.5, 1 / 3])) }
 };
-function huecos(n, { prop = "9:16", plantilla, espacio: g = 16 }) {
-  const P = COLLAGES[n] ?? fallar("cantidad"), q = P[plantilla ?? ""] ?? Object.values(P)[0], [W, H] = medida(prop), iw = W - g, ih = H - g;
-  return q.map(([a, b, w, h]) => ({ x: g + a * iw, y: g + b * ih, w: w * iw - g, h: h * ih - g }));
+function huecos(n, { prop = "9:16", plantilla, espacio: g2 = 16 }) {
+  const P = COLLAGES[n] ?? fallar("cantidad"), q = P[plantilla ?? ""] ?? Object.values(P)[0], [W, H] = medida(prop), iw = W - g2, ih = H - g2;
+  return q.map(([a, b, w, h]) => ({ x: g2 + a * iw, y: g2 + b * ih, w: w * iw - g2, h: h * ih - g2 }));
 }
 function pintarCollage(x, fotos, o = {}) {
   const [W, H] = medida(o.prop ?? "9:16"), q = huecos(fotos.length, o);

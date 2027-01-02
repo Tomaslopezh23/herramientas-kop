@@ -7,6 +7,7 @@
 //      del navegador, que necesita el audio entero en memoria. De un video se saca antes solo la pista de audio. Hay un tope.
 // El MP3 lo escribe LAME (@mediabunny/mp3-encoder), en su propio trabajador. Lanza Fallo con su código; el contrato, en ./motor.ts.
 
+import { apuntar } from "../rastro";
 import type { InputAudioTrack, Input as Entrada } from "mediabunny";
 import { Fallo, fallar } from "../fallo";
 
@@ -40,7 +41,7 @@ async function dura(p: InputAudioTrack): Promise<number> {
 /** Lo que dura un audio que ya salió (se vuelve a abrir), o null. */
 export async function duracionDe(b: Blob): Promise<number | null> {
   const M = await cargarMediabunny(), e = abrirEntrada(M, b);
-  try { const p = await e.getPrimaryAudioTrack(); return p ? await dura(p) : null; } catch { return null; } finally { e.dispose(); }
+  try { const p = await e.getPrimaryAudioTrack(); return p ? await dura(p) : null; } catch (e_) { apuntar(e_); return null; } finally { e.dispose(); }
 }
 
 export async function aMp3(file: File, { desde, hasta, avance, kbps = KBPS, sinCodecs = false, tope = TOPE_MEMORIA }: OpcionesMp3 = {}): Promise<Mp3> {
@@ -48,11 +49,11 @@ export async function aMp3(file: File, { desde, hasta, avance, kbps = KBPS, sinC
   const M = await cargarMediabunny(), input = abrirEntrada(M, file);
   try {
     let p: InputAudioTrack | null = null;
-    try { p = await input.getPrimaryAudioTrack(); } catch { fallar(/\.(m4p|amr|wma|wmv|avi|3gp|aiff?|mid)$/i.test(file.name) ? "audio_no_compatible" : "danado"); }
+    try { p = await input.getPrimaryAudioTrack(); } catch (e_) { apuntar(e_); fallar(/\.(m4p|amr|wma|wmv|avi|3gp|aiff?|mid)$/i.test(file.name) ? "audio_no_compatible" : "danado"); }
     if (!p) fallar((await input.getPrimaryVideoTrack().catch(() => null)) ? "sin_audio" : "danado");
     const pista = p!, et = await input.getMetadataTags().catch(() => ({} as { title?: string; artist?: string; album?: string }));
     const tags = { title: et.title, artist: et.artist, album: et.album };
-    const todo = await dura(pista).catch(() => fallar("danado")), tramo = desde !== undefined || hasta !== undefined ? { a: Math.max(0, desde ?? 0), z: Math.min(todo, hasta ?? todo) } : null;
+    const todo = await dura(pista).catch((e_) => fallar("danado", e_)), tramo = desde !== undefined || hasta !== undefined ? { a: Math.max(0, desde ?? 0), z: Math.min(todo, hasta ?? todo) } : null;
     const segundos = tramo ? tramo.z - tramo.a : todo;
     if (tramo && !(segundos >= 0.2)) fallar("muy_corto");
     const target = new M.BufferTarget(), output = new M.Output({ format: new M.Mp3OutputFormat(), target }), audio = { codec: "mp3" as const, bitrate: kbps * 1000 };
@@ -62,7 +63,7 @@ export async function aMp3(file: File, { desde, hasta, avance, kbps = KBPS, sinC
       const c = await M.Conversion.init({ input, output, ...(tramo ? { trim: { start: ini + tramo.a, end: ini + tramo.z } } : {}), video: { discard: true }, audio: (t) => (t.id === pista.id ? { ...audio, numberOfChannels: Math.min(2, pista.numberOfChannels), sampleRate: 44100 } : { discard: true }), tags, showWarnings: false });
       if (!c.isValid) fallar("audio_no_compatible");
       if (avance) c.onProgress = avance;
-      try { await c.execute(); } catch { fallar("danado"); }
+      try { await c.execute(); } catch (e_) { apuntar(e_); fallar("danado"); }
     } else {
       const src = new M.AudioSampleSource(audio);
       output.addAudioTrack(src);
@@ -105,7 +106,7 @@ async function soloAudio(M: typeof import("mediabunny"), input: Entrada, ogg: bo
     if (!c.isValid) return null;
     await c.execute();
     return new Blob([target.buffer!]);
-  } catch { return null; }
+  } catch (e_) { apuntar(e_); return null; }
 }
 
 /** Un pedazo de audio ya abierto: sus canales, cuántas muestras trae y por dónde va (0 a 1). */
@@ -145,7 +146,7 @@ async function* pedazos(M: typeof import("mediabunny"), file: File, input: Entra
   const conVideo = !!(await input.getPrimaryVideoTrack().catch(() => null));
   const datos = await ((conVideo && (await soloAudio(M, input, false))) || file).arrayBuffer();
   let b: AudioBuffer;
-  try { b = await new OfflineAudioContext(canales, 1, 44100).decodeAudioData(datos); } catch { throw new Fallo("audio_no_compatible"); }
+  try { b = await new OfflineAudioContext(canales, 1, 44100).decodeAudioData(datos); } catch (e_) { apuntar(e_); throw new Fallo("audio_no_compatible"); }
   const paso = b.sampleRate * 10, ch = Array.from({ length: Math.min(2, b.numberOfChannels) }, (_, k) => b.getChannelData(k));
   for (let o = 0; o < b.length; o += paso) {
     const n = Math.min(paso, b.length - o);
@@ -159,9 +160,9 @@ export async function picosDe(file: File, n: number, { avance, sinCodecs = false
   const M = await cargarMediabunny(), input = abrirEntrada(M, file);
   try {
     let p: InputAudioTrack | null = null;
-    try { p = await input.getPrimaryAudioTrack(); } catch { fallar(/\.(m4p|amr|wma|wmv|avi|3gp|aiff?|mid)$/i.test(file.name) ? "audio_no_compatible" : "danado"); }
+    try { p = await input.getPrimaryAudioTrack(); } catch (e_) { apuntar(e_); fallar(/\.(m4p|amr|wma|wmv|avi|3gp|aiff?|mid)$/i.test(file.name) ? "audio_no_compatible" : "danado"); }
     if (!p) fallar((await input.getPrimaryVideoTrack().catch(() => null)) ? "sin_audio" : "danado");
-    const pista = p!, duracion = await dura(pista).catch(() => fallar("danado")), R = new Float32Array(n);
+    const pista = p!, duracion = await dura(pista).catch((e_) => fallar("danado", e_)), R = new Float32Array(n);
     const mira = (c: Float32Array, hz: number, t: number) => { for (let i = 0; i < c.length; i += 16) { const k = Math.floor(((t + i / hz) / duracion) * n), v = Math.abs(c[i]); if (k >= 0 && k < n && v > R[k]) R[k] = v; } };
     if (!sinCodecs && typeof AudioDecoder !== "undefined" && (await pista.canDecode().catch(() => false))) {
       const ini = Math.max(0, await pista.getFirstTimestamp());
@@ -174,7 +175,7 @@ export async function picosDe(file: File, n: number, { avance, sinCodecs = false
           avance?.(Math.min(1, t / duracion));
           if (vigente && !vigente()) break;
         }
-      } catch { fallar("danado"); }
+      } catch (e_) { apuntar(e_); fallar("danado"); }
     } else {
       let va = 0;
       for await (const { canales, n: cuantas, hz, parte } of pedazos(M, file, input, pista, duracion, tope)) {

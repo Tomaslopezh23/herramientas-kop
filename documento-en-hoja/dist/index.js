@@ -1,10 +1,31 @@
+// src/lib/kop/rastro.ts
+var CLAVE = /* @__PURE__ */ Symbol.for("koptiva.rastro");
+var g = globalThis;
+var rastro = () => g[CLAVE] ?? (g[CLAVE] = { pasos: [], causas: [], senal: 0 });
+var ahora = () => Math.round(performance.now());
+function apuntar(e) {
+  const { causas } = rastro();
+  if (causas.some((c) => "e" in c && c.e === e)) return;
+  causas.push({ en: ahora(), e });
+  if (causas.length > 12) causas.shift();
+}
+
 // src/lib/kop/fallo.ts
 var Fallo = class extends Error {
+  /** `porque`: el error que lo causó. */
+  constructor(codigo, porque) {
+    super(codigo);
+    this.name = "Fallo";
+    if (porque !== void 0) this.cause = porque;
+  }
 };
-var fallar = (codigo) => {
-  throw new Fallo(codigo);
+var fallar = (codigo, porque) => {
+  throw new Fallo(codigo, porque);
 };
-var codigoDe = (e, otro) => e instanceof Fallo ? e.message : otro;
+var codigoDe = (e, otro) => {
+  apuntar(e);
+  return e instanceof Fallo ? e.message : otro;
+};
 async function sinLanzar(f, otro) {
   try {
     return { ok: true, interno: await f() };
@@ -32,7 +53,8 @@ function pinta(x, w, h) {
     const bien = x.getImageData(w - 1, h - 1, 1, 1).data[3] === 255;
     x.clearRect(w - 1, h - 1, 1, 1);
     return bien;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return false;
   }
 }
@@ -102,7 +124,8 @@ async function convertirImagen(file, { a = "jpg", calidad = 0.92, anchoSvg = 2e3
     let img;
     try {
       img = await abrirImagen(url);
-    } catch {
+    } catch (e_) {
+      apuntar(e_);
       throw new Fallo(/avif/i.test(file.type + file.name) || /avi[fs]/.test(letras(ini, 8, 24)) ? "avif_no_compatible" : esSvg(file) || conocida(file, ini) ? "danado" : "no_compatible");
     }
     w || (w = img.naturalWidth);
@@ -273,7 +296,8 @@ async function exifDeHeif(archivo) {
       p += tam;
     }
     return null;
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   }
 }
@@ -389,7 +413,8 @@ async function convertir(archivo, a = "jpg") {
       try {
         const f = await cargarHeicTo();
         jpg = await aImagen(await f({ blob: archivo, type: "bitmap" }), false, a);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -397,7 +422,8 @@ async function convertir(archivo, a = "jpg") {
       try {
         via = "navegador";
         jpg = await aImagen(await createImageBitmap(archivo), !heif && a === "jpg", a);
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -412,7 +438,8 @@ async function convertir(archivo, a = "jpg") {
           comprobable = false;
           via = "heic2any";
         }
-      } catch {
+      } catch (e_) {
+        apuntar(e_);
         jpg = null;
       }
     }
@@ -421,7 +448,8 @@ async function convertir(archivo, a = "jpg") {
     if (!cabecera) return { ok: false, codigo: "no_se_pudo" };
     const tiff = heif ? await exifDeHeif(archivo) : esJpeg ? exifDeJpeg(await cabeceraJpeg(archivo) ?? new Uint8Array()) : null;
     return { ok: true, base: jpg.blob, cabecera, tiff, ancho: jpg.ancho, alto: jpg.alto, yaEraJpg: false, a, via, comprobable, nombre: nombreNuevo(archivo.name, a), fecha };
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return { ok: false, codigo: "no_se_pudo" };
   }
 }
@@ -470,7 +498,7 @@ async function abrir(f) {
     if (!w || !h) fallar("danado");
     return { img, w, h, f, real: { w, h } };
   } catch (e) {
-    throw e instanceof Fallo ? e : new Fallo("danado");
+    throw e instanceof Fallo ? e : new Fallo("danado", e);
   } finally {
     setTimeout(() => URL.revokeObjectURL(u), 0);
   }
@@ -534,14 +562,14 @@ function aplanar(a, q, { ancho = 1400, alReves = false } = {}) {
   const W = ancho, H = Math.round(ancho * TARJETA[1] / TARJETA[0]), [p0, p1, p2, p3] = R;
   const dx1 = p1[0] - p2[0], dx2 = p3[0] - p2[0], dx3 = p0[0] - p1[0] + p2[0] - p3[0], dy1 = p1[1] - p2[1], dy2 = p3[1] - p2[1], dy3 = p0[1] - p1[1] + p2[1] - p3[1], D = dx1 * dy2 - dx2 * dy1;
   if (Math.abs(D) < 1) fallar("esquinas_malas");
-  const g = (dx3 * dy2 - dx2 * dy3) / D, h = (dx1 * dy3 - dx3 * dy1) / D, A = p1[0] - p0[0] + g * p1[0], B = p3[0] - p0[0] + h * p3[0], E = p1[1] - p0[1] + g * p1[1], F = p3[1] - p0[1] + h * p3[1];
+  const g2 = (dx3 * dy2 - dx2 * dy3) / D, h = (dx1 * dy3 - dx3 * dy1) / D, A = p1[0] - p0[0] + g2 * p1[0], B = p3[0] - p0[0] + h * p3[0], E = p1[1] - p0[1] + g2 * p1[1], F = p3[1] - p0[1] + h * p3[1];
   const m = cabe(a.w, a.h, 3e3 / Math.max(a.w, a.h)), s = lz(m.w, m.h), sx = cx(s);
   sx.drawImage(a.img, 0, 0, s.width, s.height);
   const sw = s.width, sh = s.height, ex = sw / a.w, ey = sh / a.h, sd = sx.getImageData(0, 0, sw, sh).data;
   suelta(s);
   const c = lz(W, H), x = cx(c), O = x.createImageData(W, H), o = O.data;
   for (let v = 0; v < H; v++) for (let u = 0; u < W; u++) {
-    const U = (u + 0.5) / W, Vv = (v + 0.5) / H, z = g * U + h * Vv + 1;
+    const U = (u + 0.5) / W, Vv = (v + 0.5) / H, z = g2 * U + h * Vv + 1;
     const px = Math.min(sw - 1.001, Math.max(0, (A * U + B * Vv + p0[0]) / z * ex - 0.5)), py = Math.min(sh - 1.001, Math.max(0, (E * U + F * Vv + p0[1]) / z * ey - 0.5));
     const ix = px | 0, iy = py | 0, fx = px - ix, fy = py - iy, i = (iy * sw + ix) * 4, k = (v * W + u) * 4;
     for (let n = 0; n < 3; n++) o[k + n] = (sd[i + n] * (1 - fx) + sd[i + 4 + n] * fx) * (1 - fy) + (sd[i + sw * 4 + n] * (1 - fx) + sd[i + sw * 4 + 4 + n] * fx) * fy;
@@ -559,8 +587,8 @@ function lugares(cuantos, { escala = 150, hoja = "carta" }) {
   if (cuantos < 1 || cuantos > 2) fallar("cantidad");
   const [W, H] = HOJAS[hoja] ?? fallar("opcion_mala"), w = TARJETA[0] * PT * escala / 100, h = TARJETA[1] * PT * escala / 100;
   if (w > W - 20 || 2 * h + 30 > H) fallar("no_cabe");
-  const g = Math.min(40, (H - 2 * h) / 3), T = cuantos * h + (cuantos - 1) * g;
-  return { W, H, w, h, y: Array.from({ length: cuantos }, (_, i) => H - (H - T) / 2 - (i + 1) * h - i * g), x: (W - w) / 2 };
+  const g2 = Math.min(40, (H - 2 * h) / 3), T = cuantos * h + (cuantos - 1) * g2;
+  return { W, H, w, h, y: Array.from({ length: cuantos }, (_, i) => H - (H - T) / 2 - (i + 1) * h - i * g2), x: (W - w) / 2 };
 }
 async function documentoEnHoja(lados, o = {}) {
   const r = lugares(lados.length, o), { PDFDocument, rgb } = await cargarPdfLib(), d = await PDFDocument.create(), p = d.addPage([r.W, r.H]);
@@ -580,7 +608,8 @@ async function medirHoja(b) {
     const t = partes.map((s) => s instanceof PDFRawStream ? new TextDecoder("latin1").decode(decodePDFRawStream(s).decode()) : s ? new TextDecoder("latin1").decode(s.getContents()) : "").join("\n");
     const lados = [...t.matchAll(/([\d.]+) 0 0 ([\d.]+) 0 0 cm\s+(?:1 0 0 1 0 0 cm\s+)?\/\S+ Do/g)].map((m) => [Number(m[1]) / PT, Number(m[2]) / PT]);
     return { paginas: d.getPageCount(), lados };
-  } catch {
+  } catch (e_) {
+    apuntar(e_);
     return null;
   }
 }

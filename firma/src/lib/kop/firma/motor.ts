@@ -1,6 +1,7 @@
 // src/lib/kop/firma/motor.ts — hk10 · El motor de Firma sin fondo y Firma de 10 a 20 KB, con el contrato de la caja común.
 // El trabajo está en ./limpiar.ts.
 
+import { apuntar } from "../rastro";
 import type { MotorArchivo } from "../contrato";
 import { Fallo, fallar, sinLanzar } from "../fallo";
 import { abrirReducida, cx, mirarFoto, nom, soltarFotos, suelta, type CodigoFoto, type Foto } from "../fotos";
@@ -47,7 +48,7 @@ export const motor: MotorArchivo<Opciones, Hecho, Codigo> = {
   armar: async (h, o) => {
     const pide = (h.pide = JSON.stringify(o));
     if (o.accion === "limpiar" && h.base?.w && h.hecha !== undefined && h.hecha !== pide) {
-      try { const { lienzo, ...r } = await limpiar(h.base, o); suelta(lienzo); if (h.pide === pide) Object.assign(h, r); } catch { /* la de antes */ }
+      try { const { lienzo, ...r } = await limpiar(h.base, o); suelta(lienzo); if (h.pide === pide) Object.assign(h, r); } catch (e_) { apuntar(e_); /* la de antes */ }
     }
     if (h.pide === pide) h.hecha = pide;
     return new File([h.blob], h.nombre, { type: h.blob.type });

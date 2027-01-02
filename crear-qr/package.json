@@ -1,0 +1,21 @@
+{
+  "name": "kop-crear-qr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame un enlace, un texto o tu wifi y te doy un código QR que no caduca.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/crear-codigo-qr",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "crear-qr"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "libphonenumber-js": "^1.12.41",
+    "qrcode-generator": "^1.4.4"
+  }
+}

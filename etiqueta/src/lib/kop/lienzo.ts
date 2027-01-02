@@ -1,4 +1,5 @@
 // src/lib/kop/lienzo.ts — hk8 · Lo que comparten los motores que dibujan: lienzos, sus medidas y las miniaturas.
+import { apuntar } from "./rastro";
 import { Fallo } from "./fallo";
 
 /** El lienzo máximo que aguanta un iPhone: 16,7 megapíxeles. */
@@ -19,7 +20,7 @@ export function pinta(x: CanvasRenderingContext2D, w: number, h: number): boolea
     const bien = x.getImageData(w - 1, h - 1, 1, 1).data[3] === 255;
     x.clearRect(w - 1, h - 1, 1, 1);
     return bien;
-  } catch { return false; }
+  } catch (e_) { apuntar(e_); return false; }
 }
 
 /** La miniatura (hasta 360 px de ancho) de algo ya abierto. */
@@ -28,7 +29,7 @@ export async function miniaturaDe(de: CanvasImageSource, w: number, h: number, t
   try {
     c.getContext("2d")!.drawImage(de, 0, 0, mw, mh);
     return URL.createObjectURL(await aBlob(c, tipo, 0.82));
-  } catch { return null; } finally { soltarLienzo(c); }
+  } catch (e_) { apuntar(e_); return null; } finally { soltarLienzo(c); }
 }
 
 /** Abre una imagen en un <img>, ya derecha. Lanza si el navegador no puede. */
@@ -45,7 +46,7 @@ export async function reabrir(b: Blob): Promise<{ w: number; h: number; miniatur
   try {
     const img = await abrirImagen(url), w = img.naturalWidth, h = img.naturalHeight;
     return w && h ? { w, h, miniatura: await miniaturaDe(img, w, h, b.type === "image/png" ? "image/png" : "image/jpeg") } : null;
-  } catch { return null; } finally { URL.revokeObjectURL(url); }
+  } catch (e_) { apuntar(e_); return null; } finally { URL.revokeObjectURL(url); }
 }
 
 /** «foto.webp» → «foto.jpg». */

@@ -1,0 +1,21 @@
+{
+  "name": "kop-tarjeta-de-cupos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dame la meta y cuánto van, y te doy el termómetro para publicar o imprimir.",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://koptiva.com/termometro-de-recaudacion",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomaslopezh23/herramientas-kop.git",
+    "directory": "tarjeta-de-cupos"
+  },
+  "license": "MIT",
+  "author": "Koptiva (https://koptiva.com)",
+  "dependencies": {
+    "heic-to": "^1.6.7",
+    "heic2any": "^0.0.4",
+    "pdf-lib": "^1.17.1"
+  }
+}

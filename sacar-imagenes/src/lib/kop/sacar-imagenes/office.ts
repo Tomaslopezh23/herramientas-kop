@@ -1,5 +1,6 @@
 // src/lib/kop/sacar-imagenes/office.ts — hk10 · Las imágenes de un PowerPoint, Word o Excel, tal como están guardadas adentro.
 
+import { apuntar } from "../rastro";
 import { fallar } from "../fallo";
 import { nom } from "../fotos";
 
@@ -16,7 +17,7 @@ export async function imagenesDeOffice(f: File): Promise<{ tipo: "ppt" | "word" 
   if (ini[0] === 0xd0 && ini[1] === 0xcf) fallar(/\.(ppt|pps|doc|xls)$/i.test(f.name) ? "formato_viejo" : "con_contrasena");
   if (ini[0] !== 0x50 || ini[1] !== 0x4b) fallar("no_es_office");
   const { default: Zip } = await import("jszip");
-  const z = await Zip.loadAsync(f).catch(() => fallar("danado")), T = Object.keys(z.files);
+  const z = await Zip.loadAsync(f).catch((e_) => fallar("danado", e_)), T = Object.keys(z.files);
   const tipo = T.some((n) => n.startsWith("ppt/")) ? "ppt" : T.some((n) => n.startsWith("word/")) ? "word" : T.some((n) => n.startsWith("xl/")) ? "xl" : T.includes("content.xml") ? "odf" : fallar("no_es_office");
   const extDe = (n: string) => n.split(".").pop()!.toLowerCase();
   const media = T.filter((n) => !z.files[n].dir && (tipo === "odf" ? n.startsWith("Pictures/") : n.startsWith(tipo + "/media/")) && TIPO[extDe(n)]), uso = new Map(media.map((n) => [n, new Set<number>()])), fondo = new Set<string>();
@@ -28,7 +29,7 @@ export async function imagenesDeOffice(f: File): Promise<{ tipo: "ppt" | "word" 
       const X = (s: string) => new DOMParser().parseFromString(s, "application/xml"), rel = X(await z.file("ppt/_rels/presentation.xml.rels")!.async("string"));
       const R = new Map([...rel.getElementsByTagName("Relationship")].map((r) => [r.getAttribute("Id"), r.getAttribute("Target")]));
       [...X(await z.file("ppt/presentation.xml")!.async("string")).getElementsByTagName("p:sldId")].forEach((s, i) => { const n = R.get(s.getAttribute("r:id"))?.split("/").pop(); if (n) orden.set(n, i + 1); });
-    } catch { /* sin orden: salen sin número de diapositiva */ }
+    } catch (e_) { apuntar(e_); /* sin orden: salen sin número de diapositiva */ }
     for (const n of T.filter((x) => /^ppt\/(slides|slideLayouts|slideMasters)\/_rels\/.+\.rels$/.test(x))) {
       const s = await z.file(n)!.async("string"), enDia = n.includes("/slides/"), dia = orden.get(n.split("/").pop()!.replace(".rels", ""));
       for (const m of s.matchAll(/Target="(?:\.\.|\/ppt)\/media\/([^"]+)"/g)) { const k = "ppt/media/" + decodeURIComponent(m[1]); if (!enDia) fondo.add(k); else if (dia) uso.get(k)?.add(dia); }
@@ -37,7 +38,7 @@ export async function imagenesDeOffice(f: File): Promise<{ tipo: "ppt" | "word" 
   const r: ImagenOffice[] = [];
   let peso = 0;
   for (const n of media) {
-    const u = await z.file(n)!.async("uint8array").catch(() => fallar("danado")), ext = extDe(n), en = [...(uso.get(n) ?? [])].sort((a, b) => a - b);
+    const u = await z.file(n)!.async("uint8array").catch((e_) => fallar("danado", e_)), ext = extDe(n), en = [...(uso.get(n) ?? [])].sort((a, b) => a - b);
     if ((peso += u.length) > TOPE_PESO) fallar("muy_grande");
     r.push({ blob: new Blob([u as BlobPart], { type: TIPO[ext] }), nombre: "", ext, en, deFondo: !en.length && fondo.has(n), seVe: !/^(emf|wmf|tiff?)$/.test(ext), original: n.split("/").pop()! });
   }

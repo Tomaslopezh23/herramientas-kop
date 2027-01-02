@@ -1,6 +1,7 @@
 // src/lib/kop/etiqueta/motor.ts — hk10 · El motor de Etiqueta de envío a 10 × 15. El trabajo está en ./recortar.ts.
 // Una foto o una captura entra también: se pasa a PDF (sin volver a comprimirla) y sigue el mismo camino.
 
+import { apuntar } from "../rastro";
 import type { MotorArchivo, Visto } from "../contrato";
 import { sinLanzar } from "../fallo";
 import { blobDe, cx, lz, miniDe, mirarFoto, nom, soltarFotos, suelta, type CodigoFoto } from "../fotos";
@@ -51,6 +52,6 @@ export const motor: MotorArchivo<Opciones, Hecho, Codigo> = {
   // Se vuelve a abrir: una página por etiqueta, y cada una con la medida del rollo.
   comprobar: async (salida, h) => {
     try { const P = (await abrirDoc(salida)).getPages(); return { completa: P.length === h.paginas && P.every((p) => Math.abs(p.getWidth() - h.W) < 0.1 && Math.abs(p.getHeight() - h.H) < 0.1), miniatura: null }; }
-    catch { return { completa: false, miniatura: null }; }
+    catch (e_) { apuntar(e_); return { completa: false, miniatura: null }; }
   },
 };

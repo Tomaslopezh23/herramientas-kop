@@ -7,6 +7,7 @@
 // No se tocan las fotos que el navegador no sabe volver a escribir igual: CMYK, de paleta, con Decode, las que son máscara de otra
 // y las que llevan un color transparente.
 
+import { apuntar } from "../rastro";
 import { fallar } from "../fallo";
 import { cx, lz, nom, suelta } from "../fotos";
 import { aBlob, abrirImagen } from "../lienzo";
@@ -66,7 +67,7 @@ export async function pdfAPeso(f: File, max: number, { aplanar = false, avance }
       if (/CMYK|Indexed|Separation|DeviceN|Lab/.test(cs?.toString() ?? "") || n === "4") continue;
       // Hay programas que envuelven el JPG en texto (ASCII85) o lo vuelven a comprimir: se desenvuelve antes de mirarlo.
       let crudo = o.getContents();
-      if (filtros.length > 1) { const env = o.dict.clone(d.context); env.set(N("Filter"), d.context.obj(filtros.slice(0, -1))); env.delete(N("DecodeParms")); try { crudo = decodePDFRawStream(PDFRawStream.of(env, crudo)).decode(); } catch { continue; } }
+      if (filtros.length > 1) { const env = o.dict.clone(d.context); env.set(N("Filter"), d.context.obj(filtros.slice(0, -1))); env.delete(N("DecodeParms")); try { crudo = decodePDFRawStream(PDFRawStream.of(env, crudo)).decode(); } catch (e_) { apuntar(e_); continue; } }
       const { limpio, canales } = jpgLimpio(crudo);
       if (canales !== 1 && canales !== 3) continue;
       sirven++;
@@ -83,7 +84,7 @@ export async function pdfAPeso(f: File, max: number, { aplanar = false, avance }
         nd.delete(N("DecodeParms"));
         d.context.assign(ref, PDFRawStream.of(nd, nb));
         cambio++;
-      } catch { continue; } finally { URL.revokeObjectURL(u); suelta(c); }
+      } catch (e_) { apuntar(e_); continue; } finally { URL.revokeObjectURL(u); suelta(c); }
     }
     if (!sirven) break; // no hay ninguna foto que se pueda aligerar
     if (!cambio) continue;
